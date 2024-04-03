@@ -18,6 +18,7 @@ export class ReviewComponent implements OnInit {
    pid =this.activatedRoute.snapshot.queryParams['id']
   selectedFile=null;
   setName:number;
+  isDisabled=true;
 
   constructor(private adminservice:AdminService,
     private router:Router,
@@ -62,6 +63,13 @@ export class ReviewComponent implements OnInit {
   onSelect(event){
     if(event.target.value){
       this.selectedFile = <File>event.target.files[0]
+      if(this.selectedFile.name.includes("mp4")){
+        this.toastr.success("video file")
+        this.isDisabled=true
+      }else{
+        this.isDisabled=false;        
+        this.toastr.error("please select video file")
+      }
      // this.choosen=true
     }
 

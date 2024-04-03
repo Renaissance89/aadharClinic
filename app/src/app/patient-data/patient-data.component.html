@@ -193,7 +193,7 @@
           <br>
           <span><b>Treatment :</b> {{address['Treatment']}}</span>
           <br>
-          <span> {{address['Treatment_Plan']}}</span>
+          <span><b>Treatment_Plan :</b> {{address['Treatment_Plan']}}</span>
           <br>
           <span><b></b>Points : {{address['Points']}}</span>
           <br>
@@ -209,13 +209,13 @@
           <br *ngIf="address['Time1']">
           <span><b>Session :</b> {{address['session']}}</span>
           <br>
-          <span><b>Treatment_Plan :</b>start Date : {{address['startDate'] | date:shortDate }}</span>
+          <span>start Date : {{address['startDate'] | date:shortDate }}</span>
           <br>
-          <span><b>Treatment_Plan :</b>end Date : {{address['endDate'] | date:shortDate }}</span>
+          <span>end Date : {{address['endDate'] | date:shortDate }}</span>
           <br>
-          <span><b>Treatment_Plan :</b>review : {{address['review']}}</span>
+          <span>review : {{address['review']}}</span>
           <br>
-          <span><b>Treatment_Plan :</b>history : {{address['History']}}</span>
+          <span>history : {{address['History']}}</span>
           <br>
 
           <div *ngIf="address['rBefore']  == '' ">
@@ -264,5 +264,10 @@
     <pagination-controls class="pagination" (pageChange)="p = $event"></pagination-controls>
 
   </div>
+  <div>
+    <a class="btn btn-success" routerLink="/home">
+        home
+      </a>
+</div>
   <br>
 </div>

@@ -48,9 +48,9 @@ export class PatientComponent implements OnInit {
   Address = ""
   Age:number;
   Phone:number;
-  History:string ="";
-  Disease = ""
-  Treatment_Plan="";
+  History:any;
+  Disease:any;
+  Treatment_Plan:any="";
   isPresent=false;
   rId:any;
   prop = " " ;
@@ -62,7 +62,7 @@ export class PatientComponent implements OnInit {
   time1="";
   date="";
   session="";
-  review="";
+  review:any;
   Points:string="";
 
 
@@ -142,7 +142,7 @@ export class PatientComponent implements OnInit {
   onSignup(){
     if(this.Name.length == 0){
       this.toastr.error("name is mandatory")
-    }else if(this.Address.length <= 12){
+    }else if(this.Address.length <= 2){
       this.toastr.error("address is mandatory")
     }else if(this.Disease.length == 0){
       this.toastr.error("operation is mandatory")
@@ -169,7 +169,7 @@ export class PatientComponent implements OnInit {
       this.adminService
       .signup(this.Name,this.Address,this.Age,this.Disease,this.Treatment,
         this.Treatment_Plan,this.day,this.day1,this.time,this.time1,this.date,
-        this.session,this.review,this.History,this.Points,this.Phone)
+        this.session,this.review,this.History,this.Points,this.Phone,this.review,this.History)
         .subscribe(response=>{
           if(response['status']=="success"){
             this.toastr.success("patient added","",{progressBar:true})

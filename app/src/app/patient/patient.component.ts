@@ -250,7 +250,7 @@ export class PatientComponent implements OnInit {
           //   )
             this.Treatment = []
             this.oldD = this.Disease
-            this.Disease=[]
+            this.Disease=this.oldD
           }
         })
       //   this.Treatment=Array.from(
@@ -323,7 +323,7 @@ export class PatientComponent implements OnInit {
       } else if (this.Address.length <= 12) {
         this.toastr.error("address is mandatory")
       } else if (this.Disease.length == 0) {
-        this.toastr.error("operation is mandatory")
+        this.toastr.error("Disease is mandatory")
       } else if (this.Treatment.length == 0) {
         this.toastr.error("Treatment is mandatory")
       } else if (this.Treatment_Plan.length == 0) {
@@ -391,7 +391,7 @@ export class PatientComponent implements OnInit {
       } else if (this.Address.length <= 12) {
         this.toastr.error("address is mandatory")
       } else if (this.Disease.length == 0) {
-        this.toastr.error("operation is mandatory")
+        this.toastr.error("Disease is mandatory")
       } else if (this.Treatment.length == 0) {
         this.toastr.error("Treatment is mandatory")
       } else if (this.Treatment_Plan.length == 0) {
