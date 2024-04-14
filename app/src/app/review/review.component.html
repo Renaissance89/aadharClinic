@@ -45,7 +45,7 @@
                         <vg-overlay-play></vg-overlay-play>
                         <vg-buffering></vg-buffering>
 
-                        <vg-scrub-bar [vgSlider]="true">
+                        <vg-scrub-bar class="bar"  [vgSlider]="true">
                             <vg-scrub-bar-current-time [vgSlider]="true"></vg-scrub-bar-current-time>
                             <vg-scrub-bar-buffering-time [vgSlider]="true"></vg-scrub-bar-buffering-time>
                         </vg-scrub-bar>
@@ -56,7 +56,7 @@
 
                             <vg-time-display vgProperty="current" vgFormat="mm:ss"></vg-time-display>
 
-                            <vg-scrub-bar style="pointer-events: none;"></vg-scrub-bar>
+                            <vg-scrub-bar class="bar" style="pointer-events: none;"></vg-scrub-bar>
                             <vg-time-display vgProperty="left" vgFormat="mm:ss"></vg-time-display>
                             <vg-time-display vgProperty="total" vgFormat="mm:ss"></vg-time-display>
 
