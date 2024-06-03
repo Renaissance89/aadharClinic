@@ -67,7 +67,8 @@ export class ReviewComponent implements OnInit {
         this.toastr.success("video file")
         this.isDisabled=true
       }else{
-        this.isDisabled=false;        
+        this.isDisabled=false;
+        if(this.activatedRoute.snapshot.queryParams['tag'] != "image")      
         this.toastr.error("please select video file")
       }
      // this.choosen=true
