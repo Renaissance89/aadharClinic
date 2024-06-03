@@ -22,6 +22,9 @@ img{
 #treatment{
   color:green
 }
+#disease{
+  color: #F14209;
+}
 /* .card-img-top:hover{
   transform: scale(1.5);
 } */

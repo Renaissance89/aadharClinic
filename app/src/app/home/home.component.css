@@ -28,3 +28,9 @@ div > img {
   width: max-content;
   height: 500px
 }
+
+.main{
+  color:#78cc37;
+  text-decoration-line: underline;
+  text-decoration-color: red;
+}
