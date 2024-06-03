@@ -52,6 +52,9 @@
                 <br>
                 <input *ngIf="other " required autofocus="" (change)="addDisease($event.target.value)" type="text"  class="form-control" name="Disease" id="Disease" >
                 <br>
+                <span >
+                    {{Disease}}
+                </span>
 
             </div>
             <div *ngIf="pid>0">

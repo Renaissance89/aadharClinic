@@ -631,6 +631,7 @@ export class PatientComponent implements OnInit {
           (item, index) => this.Disease.indexOf(item) === index
         );
         console.log(this.Disease);
+        this.diseaseData =this.Disease
       } else {
         console.log('before', this.Disease);
         // console.log("new",typeof(this.Disease),this.Disease);
