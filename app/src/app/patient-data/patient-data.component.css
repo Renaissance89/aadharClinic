@@ -15,6 +15,13 @@ img{
   width: 340px;
     height: 340px;
 }
+.card-img-top{
+  width: 340px;
+    height: 340px;
+}
+#treatment{
+  color:green
+}
 /* .card-img-top:hover{
   transform: scale(1.5);
 } */

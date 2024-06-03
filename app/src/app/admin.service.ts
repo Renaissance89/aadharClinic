@@ -169,6 +169,10 @@ export class AdminService {
     return this.httpClient.post(this.url1 + `/delete-review/${id}/${name}`, this.httpOptions)
   }
 
+  deleteImage(id){
+    return this.httpClient.post(this.url+ `/deleteImage/${id}`, this.httpOptions)
+  }
+
   deletePatient(id){
     return this.httpClient.delete(this.url + `/delete/${id}`, this.httpOptions)
   }
@@ -196,6 +200,7 @@ export class AdminService {
         startDate:startDate,
         endDate:endDate,
       }
+      console.log(body)
       return this.httpClient.put(this.url + `/update-patient/${id}`,body, this.httpOptions)
   }
 

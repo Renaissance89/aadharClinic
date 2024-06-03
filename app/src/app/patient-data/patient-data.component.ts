@@ -35,15 +35,19 @@ export class PatientDataComponent implements OnInit {
   ];
 
   timeSlot = [
-    { name: '9:30' },
-    { name: '10:30' },
-    { name: '11:30' },
-    { name: '12:30' },
-    { name: '1:30' },
-    { name: '3:30' },
-    { name: '4:30' },
-    { name: '5:30' },
-    // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
+    { name: '9AM' },
+    { name: '10AM' },
+    { name: '11AM' },
+    { name: '12AM' },
+    { name: '1PM' },
+    { name: '2PM' },
+    { name: '3PM' },
+    { name: '4PM' },
+    { name: '5PM' },
+    { name: '6PM' },
+    { name: '7PM' },
+    { name: '8PM' },
+  // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
   ]
 
   days = [
@@ -63,7 +67,7 @@ export class PatientDataComponent implements OnInit {
     private toastr: ToastrService
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.loadData()
   }
 
@@ -317,6 +321,16 @@ export class PatientDataComponent implements OnInit {
       })
   }
 
+  deleteImage(id) {
+    this.adminservice
+      .deleteImage(id)
+      .subscribe(response => {
+        if (response['status'] == 'success') {
+          this.data = response['data']
+          this.loadData()
+        }
+      })
+  }
   deletePatient(id) {
     this.adminservice
       .deletePatient(id)

@@ -7,14 +7,14 @@ const { request, response } = require('express')
 const multer = require('multer')
 const fs = require('fs')
 
-const upload = multer({dest:"E:\\rajeshKaradkar\\backend\\routes\\images"})
+const upload = multer({dest:"/Users/macbook/Desktop/Adhar/rajesh-karadkar_aadhar/backend/routes/images"})
 
 const router = express.Router()
 
 router.get('/image/:fileName',(request,response)=>{
   const {fileName} = request.params
   // const file= fs.readFileSync(__dirname+` '\'videos`+fileName)
-  const file= fs.readFileSync(__dirname+`\\images\\`+fileName)
+  const file= fs.readFileSync(__dirname+`\/images\/`+fileName)
   response.send(file)
 })
 
@@ -25,6 +25,17 @@ router.post('/image/:patientId',upload.single('image'),(request,response)=>{
   db.query(statement, (error, data) => {
       response.send(utils.createResult(error, data))
     })
+})
+router.post('/deleteImage/:id', (request, response) => {
+  const { id,name} = request.params
+  const statement = `update patient set image = null where patientId = ${id}`
+  db.query(statement, (error, data) => {
+    if(error) {
+      response.send(utils.createResult(error,data))
+    } else {
+      response.send(utils.createResult(error,data))
+    }
+  })
 })
 
 

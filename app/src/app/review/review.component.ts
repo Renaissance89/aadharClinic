@@ -16,6 +16,7 @@ export class ReviewComponent implements OnInit {
   data=[]
    name = this.activatedRoute.snapshot.queryParams['name']
    pid =this.activatedRoute.snapshot.queryParams['id']
+   tag=null;
   selectedFile=null;
   setName:number;
   isDisabled=true;
@@ -42,6 +43,7 @@ export class ReviewComponent implements OnInit {
     //this.getPatientData();
     const n=this.activatedRoute.snapshot.queryParams['tag']
     this.h2=n
+    this.tag=n;
     this.adminservice.getId(this.pid)
       .subscribe(response=>{
         const data=response['data']
@@ -63,13 +65,22 @@ export class ReviewComponent implements OnInit {
   onSelect(event){
     if(event.target.value){
       this.selectedFile = <File>event.target.files[0]
-      if(this.selectedFile.name.includes("mp4")){
-        this.toastr.success("video file")
-        this.isDisabled=true
+      if(this.tag!="image"){
+        if(this.selectedFile.name.includes("mp4")){
+          this.toastr.success("video file")
+          this.isDisabled=true
+        }else{
+          this.isDisabled=false;     
+          this.toastr.error("please select video file")
+        }
       }else{
-        this.isDisabled=false;
-        if(this.activatedRoute.snapshot.queryParams['tag'] != "image")      
-        this.toastr.error("please select video file")
+        if(this.selectedFile.name.includes("mp4")){
+          this.toastr.error("please select image ")
+          this.isDisabled=false
+        }else{
+          this.isDisabled=true;     
+          this.toastr.success("image file")
+        }
       }
      // this.choosen=true
     }

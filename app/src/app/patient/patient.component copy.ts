@@ -142,7 +142,7 @@ export class PatientComponent implements OnInit {
   onSignup(){
     if(this.Name.length == 0){
       this.toastr.error("name is mandatory")
-    }else if(this.Address.length <= 2){
+    }else if(this.Address.length == 0){
       this.toastr.error("address is mandatory")
     }else if(this.Disease.length == 0){
       this.toastr.error("operation is mandatory")
@@ -162,8 +162,6 @@ export class PatientComponent implements OnInit {
       this.toastr.error("date is mandatory")
     }else if(this.Treatment["name"] == "methi"  &&this.Points.length == 0){
       this.toastr.error("points are mandatory")
-    }else if(this.History.length == 0){
-      this.toastr.error("History is mandatory")
     }    
     else{
       this.adminService

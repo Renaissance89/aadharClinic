@@ -177,13 +177,13 @@
       <div class="card col-md-4"
         *ngFor="let address of data | filter:searchText |paginate: { itemsPerPage: 6, currentPage: p }; let index = index ">
         <div class="card-img-top" >
-          <img *ngIf="address['image'] != '' " src="http://localhost:3000/patient/image/{{address['image']}}"  alt="Card image cap">
+          <img *ngIf="address['image'] != '' " src="http://localhost:3000/patient/image/{{address['image']}}"  alt="image ">
         </div>
 
 
         <hr>
         <div class="card-body">
-          <span><b>Name :</b>  {{address['Name']}}</span>
+          <span id='treatment'><b id='treatment'>Name :</b>  {{address['Name']}}</span>
           <br>
           <span><b>Address :</b> {{address['Address']}}</span>
           <br>
@@ -193,7 +193,7 @@
           <br>
           <span><b>Disease : </b>{{address['Disease']}}</span>
           <br>
-          <span><b>Treatment :</b> {{address['Treatment']}}</span>
+          <span id='treatment'><b id='treatment'>Treatment :</b> {{address['Treatment']}}</span>
           <br>
           <span><b>Treatment_Plan :</b> {{address['Treatment_Plan']}}</span>
           <br>
@@ -220,38 +220,46 @@
           <span>history : {{address['History']}}</span>
           <br>
 
-          <div *ngIf="address['rBefore']  == '' ">
+          <div *ngIf="address['rBefore']  == null ">
             <label>Before Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button (click)="onUploadBefore(address['patientId'],$event)"
               class="btn btn-outline-success">Upload</button>
           </div>
           <br>
-          <div *ngIf="address['after']  == '' ">
+          <div *ngIf="address['after']  == null ">
             <label>After Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button (click)="onUploadAfter(address['patientId'])" class="btn btn-outline-success">Upload</button>
           </div>
           <br>
-          <div *ngIf="address['image']  == '' ">
-            <label>Patient Image  : </label>
-            <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
-            &nbsp;<button (click)="uploadImage(address['patientId'])" class="btn btn-outline-success">Upload</button>
-          </div>
-
-          <div *ngIf="address['rBefore']  !== '' ">
+          <div *ngIf="address['rBefore']  !== null ">
             <span>Before Treatment: <button (click)="onClick(address['rBefore'])" type="button"
                 class="btn btn-link">Link</button>
               <button (click)="deleteReviewBefore(address['patientId'])" class="btn btn-outline-danger">Delete</button>
             </span>
           </div>
           <br>
-          <div *ngIf="address['after']  !== '' ">
+          <div *ngIf="address['after']  !== null ">
             <span>After Treatment : <button (click)="onClick(address['after'])" type="button"
                 class="btn btn-link">Link</button>
               <button (click)="deleteReviewAfter(address['patientId'])" class="btn btn-outline-danger">Delete</button>
             </span>
           </div>
+          <br>
+          <br>
+          <div *ngIf="address['image']  == null ">
+            <label>Patient Image  : </label>
+            <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
+            &nbsp;<button (click)="uploadImage(address['patientId'])" class="btn btn-outline-success">Upload</button>
+          </div>
+          <br>
+          <div *ngIf="address['image']  != null ">
+            <label>Delete Image  : </label>
+            <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
+            &nbsp;<button (click)="deleteImage(address['patientId'])" class="btn btn-outline-danger">delete</button>
+          </div>
+          <br>
         </div>
         <br>
         <!-- <div class="col-md-4"> -->

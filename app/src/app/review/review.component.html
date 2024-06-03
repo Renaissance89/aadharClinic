@@ -87,7 +87,7 @@
         <div >
             <button *ngIf="setName == 1 && isDisabled " (click)="onUploadAfter()" class="btn btn-success"> Upload</button>
             <button *ngIf="setName == 0 && isDisabled " (click)="onUploadBefore()" class="btn btn-success">Upload</button>
-            <button *ngIf="setName == 2 " (click)="onUploadImage()" class="btn btn-success"> Upload</button>
+            <button *ngIf="setName == 2 && isDisabled " (click)="onUploadImage()" class="btn btn-success"> Upload</button>
         </div>
 
     </div>
