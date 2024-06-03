@@ -23,7 +23,7 @@
 
             <div class="form-group">
                 <label for="Address">Address</label>
-                <textarea class="form-control" required minlength="10" id="Address" rows="3" [(ngModel)]="Address"
+                <textarea class="form-control" required  id="Address" rows="3" [(ngModel)]="Address"
                     name="Address"></textarea>
             </div>
 
@@ -73,14 +73,14 @@
                 </div>
             </div>
             <br>
-
-
-            <label for="treatment">Treatment</label><br>
-            <div class="form-check form-check-inline" *ngFor="let item of treatmentPlan ; let i=index" >
-                <!-- <input class="form-check-input" type="checkbox"value=`{{item.name}}` id="inlineCheckbox1" ngModel [ngModelOptions]="{standalone: true}" value="option1"> -->
-                <input class="form-check-input" type="checkbox" value="{{item.name}}" id="inlineCheckbox1"
-                    (change)="addTreatment($event,item.name)">
-                <label  class="form-check-label" for="inlineCheckbox1">{{item.name}}</label>
+            <div class="Treatment">
+                <label for="treatment">Treatment</label><br>
+                <div class="form-check form-check-inline" *ngFor="let item of treatmentPlan ; let i=index" >
+                    <!-- <input class="form-check-input" type="checkbox"value=`{{item.name}}` id="inlineCheckbox1" ngModel [ngModelOptions]="{standalone: true}" value="option1"> -->
+                    <input class="form-check-input" type="checkbox" value="{{item.name}}" id="inlineCheckbox1"
+                        (change)="addTreatment($event,item.name)">
+                    <label  class="form-check-label" for="inlineCheckbox1">{{item.name}}</label>
+                </div>
             </div>
             <br>
             <div class="form-group" *ngIf="pid>0">
