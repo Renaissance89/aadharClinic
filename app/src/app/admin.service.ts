@@ -5,17 +5,20 @@ import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from
 @Injectable({
   providedIn: 'root'
 })
-export class AdminService {
+export class AdminService   implements OnInit{
+  httpOptions
+  ngOnInit(): void {
+     this.httpOptions = {
+      headers: new HttpHeaders({
+        token: localStorage['token']
+      })
+    }
+  }
 
   url = 'http://localhost:3000/patient'
 
   url1 = 'http://localhost:3000/review'
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      token: localStorage['token']
-    })
-  }
 
   constructor(
     private httpClient: HttpClient,
