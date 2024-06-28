@@ -1,25 +1,30 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AdminService {
+export class AdminService   implements OnInit{
+  httpOptions
+  ngOnInit(): void {
+     this.httpOptions = {
+      headers: new HttpHeaders({
+        token: localStorage['token']
+      })
+    }
+  }
 
   url = 'http://localhost:3000/patient'
 
   url1 = 'http://localhost:3000/review'
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      token: localStorage['token']
-    })
-  }
+
 
   constructor(
     private httpClient: HttpClient,
     private router: Router) { }
+
   
   login(email: string, password: string) {
     const body = {
