@@ -415,7 +415,9 @@ export class PatientComponent implements OnInit {
         // setTimeout(() => {
         //   window.location.reload()
         // }, 3000);
-        this.router.navigate(['/patient-data']);
+        this.router.navigate(['/patient-data']).then(() => {
+          window.location.reload();
+        });
       }
     }
   }
