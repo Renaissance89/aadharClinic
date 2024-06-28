@@ -266,7 +266,9 @@ export class PatientComponent implements OnInit {
         this.toastr.error('start Date is mandatory');
       } else if (this.endDate == null) {
         this.toastr.error('end Date is mandatory');
-      } else {
+      }else if (this.startDate > this.endDate) {
+        this.toastr.error("end date must be greater than start date ")
+      }  else {
         if (this.Treatment_Plan == 'daily') {
           this.day = '';
           this.time1 = '';
@@ -321,7 +323,9 @@ export class PatientComponent implements OnInit {
         // setTimeout(() => {
         //   window.location.reload()
         // }, 3000);
-        this.router.navigate(['/patient-data']);
+        this.router.navigate(['/patient-data']).then(() => {
+          window.location.reload();
+        });
       }
     } else {
       if (this.Name.length == 0) {
@@ -364,7 +368,9 @@ export class PatientComponent implements OnInit {
         this.toastr.error('start Date is mandatory');
       } else if (this.endDate == null) {
         this.toastr.error('end Date is mandatory');
-      } else {
+      }else if (this.startDate > this.endDate) {
+        this.toastr.error("end date must be greater than start date ")
+      }  else {
         this.adminService
           .signup(
             this.Name,

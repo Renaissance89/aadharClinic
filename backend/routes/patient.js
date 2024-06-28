@@ -98,7 +98,7 @@ router.post('/signup', (request, response) => {
    router.get('/patientData/:startDate/:endDate', ( request,response) => {
     // const userId = request.body.userId
     const {startDate,endDate} = request.params
-    const statement = ` select * from patient where startDate between "${startDate}" and "${endDate}" `
+    const statement = ` select * from patient where (startDate between "${startDate}" and "${endDate}") or (endDate between "${startDate}" and "${endDate}") `
      // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
      //         on a.id = u.id  where a.id = ${request.userId} `
      db.query(statement, (error, dbResult) => {
