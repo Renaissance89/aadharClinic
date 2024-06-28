@@ -14,6 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
+  
 
   constructor(private toastr: ToastrService) { }
 
@@ -39,12 +40,44 @@ export class ErrorInterceptor implements HttpInterceptor {
         }),catchError((error:HttpErrorResponse)=>{
                    let errorMsg = '';
             if (error.error instanceof ErrorEvent) {
+              console.log(error);
                 // console.log('This is client side error');
                 errorMsg = `Error: ${error.error.message}`;
                 this.toastr.error(` error ${error.statusText}`)
+                function reloadPage() {
+                  // The last "domLoading" Time //
+                  var currentDocumentTimestamp =
+                  new Date(performance.timing.domLoading).getTime();
+                  // Current Time //
+                  var now = Date.now();
+                  // Ten Seconds //
+                  var tenSec = 10 * 1000;
+                  // Plus Ten Seconds //
+                  var plusTenSec = currentDocumentTimestamp + tenSec;
+                  if (now > plusTenSec) {
+                  location.reload();
+                  } else {}
+                 }
+                 reloadPage();
             } else {
                 // console.log('This is server side error');
+                console.log(error);
                 errorMsg = `Error Code: ${error.status},  Message: ${error.message}`;
+                function reloadPage() {
+                  // The last "domLoading" Time //
+                  var currentDocumentTimestamp =
+                  new Date(performance.timing.domLoading).getTime();
+                  // Current Time //
+                  var now = Date.now();
+                  // Ten Seconds //
+                  var tenSec = 10 * 1000;
+                  // Plus Ten Seconds //
+                  var plusTenSec = currentDocumentTimestamp + tenSec;
+                  if (now > plusTenSec) {
+                  location.reload();
+                  } else {}
+                 }
+                 reloadPage();
                 this.toastr.error(` error ${error.statusText}`,"backend Error",)
             }
             // console.log(errorMsg);
@@ -104,4 +137,5 @@ export class ErrorInterceptor implements HttpInterceptor {
     // );
 
   }
+  
 }

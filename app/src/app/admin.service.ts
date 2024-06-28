@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 
 @Injectable({
@@ -23,6 +23,7 @@ export class AdminService   implements OnInit{
   constructor(
     private httpClient: HttpClient,
     private router: Router) { }
+
   
   login(email: string, password: string) {
     const body = {
@@ -75,6 +76,7 @@ export class AdminService   implements OnInit{
  }
 
   getData() {
+    console.log(this.httpOptions);
     return this.httpClient.get(this.url + "/patientData",this.httpOptions)
   }
   getDateFilter(startDate,endDate) {
