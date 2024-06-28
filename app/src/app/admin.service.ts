@@ -72,6 +72,7 @@ export class AdminService {
  }
 
   getData() {
+    console.log(this.httpOptions);
     return this.httpClient.get(this.url + "/patientData",this.httpOptions)
   }
   getDateFilter(startDate,endDate) {
