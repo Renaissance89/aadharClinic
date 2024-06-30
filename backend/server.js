@@ -8,13 +8,23 @@ const config = require('./config')
 const routerPatient = require('./routes/patient')
 const routerAdmin = require('./routes/admin')
 const routerReview = require('./routes/review')
+const routerAttendance = require('./routes/attendance')
 
 
 const app = express()
 app.use(cors('*'))
 
+
 // get input from user using request.body
 app.use(bodyParser.json())
+
+app.use(function(req, res, next) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Credentials', true);
+  next();
+});
 
 //request userID
 // function getPatientId(request, response, next) {
@@ -59,6 +69,7 @@ app.use(bodyParser.json())
 app.use('/patient', routerPatient)
  app.use('/admin',routerAdmin)
  app.use('/review',routerReview)
+ app.use('/attendance',routerAttendance)
 // app.use('/contactus',routerContactus)
 
 
