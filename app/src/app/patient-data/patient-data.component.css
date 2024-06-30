@@ -10,14 +10,6 @@
 .card{
   padding: 10px;
 }
-
-img{
-  width: 100%;
-}
-.card-img-top{
-  width: 340px;
-    height: 340px;
-}
 #treatment{
   color:green
 }

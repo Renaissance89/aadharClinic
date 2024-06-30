@@ -10,47 +10,48 @@ import { AdminService } from '../admin.service';
   styleUrls: ['./patient-data.component.css'],
 })
 export class PatientDataComponent implements OnInit {
+
+// [x: string]: string;
+attendanceData:any;
   data: any = [];
   filter: any = [];
   Name = '';
-  searchText: string;
-  p: number = 1;
+  searchText: any;
+  p: any = 1;
   selectedFile = null;
   bName = '';
   src = 'http://localhost:3000/patient/image/';
   name = '';
   id: any;
-  startDate: Date = null;
-  endDate: Date = null;
+  startDate: any = null;
+  endDate: any = null;
   fData: any = [];
   fPlanData: any = [];
   fTimeData: any = [];
-  isDisabled: boolean = false;
+  isDisabled: any = false;
+  totalTreatmentDays
+  presentDays
 
-  menu = [
+  menu:any = [
     { name: 'daily' },
     { name: 'weekly_2times' },
     { name: 'weekly' },
     { name: 'monthly' },
   ];
 
-  timeSlot = [
-    { name: '9AM' },
-    { name: '10AM' },
-    { name: '11AM' },
-    { name: '12AM' },
-    { name: '1PM' },
-    { name: '2PM' },
-    { name: '3PM' },
-    { name: '4PM' },
-    { name: '5PM' },
-    { name: '6PM' },
-    { name: '7PM' },
-    { name: '8PM' },
+  timeSlot:any = [
+    { name: '9:30' },
+    { name: '10:30' },
+    { name: '11:30' },
+    { name: '12:30' },
+    { name: '1:30' },
+    { name: '3:30' },
+    { name: '4:30' },
+    { name: '5:30' },
   // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
   ]
 
-  days = [
+  days:any= [
     { name: 'sunday' },
     { name: 'monday' },
     { name: 'tuesday' },
@@ -68,7 +69,12 @@ export class PatientDataComponent implements OnInit {
     private toastr: ToastrService
   ) {}
 
-  ngOnInit() {
+
+  ngOnInit():void {
+    this.totalTreatmentDays=this.activatedRoute.snapshot.queryParams['totalTreamentDays']
+    this.presentDays=this.activatedRoute.snapshot.queryParams['presentDays']
+    console.log(this.totalTreatmentDays);
+
     this.loadData()
   }
 
@@ -146,7 +152,7 @@ export class PatientDataComponent implements OnInit {
 
   //  }
 
-  filterTime(event) {
+  filterTime(event:any) {
     const n = event.target.value;
 
     // if(this.startDate != null){
@@ -194,14 +200,29 @@ export class PatientDataComponent implements OnInit {
     }
   }
 
-  onClick(name, event) {
-    console.log(event);
+  onClick(name:any) {
+  //  console.log(event);
     this.router.navigate(['/review'], { queryParams: { name: name } });
   }
+  attendance(id: any,start,end) {
+    this.adminservice.getAtttendance(id).subscribe((response) => {
+       this.attendanceData = response['data'];
+    });
 
-  //   loadTreatment_Plan() {
 
-  //  }
+      const arrayOfValues :[] = this.attendanceData.map(person => (person.day ));
+  
+
+    setTimeout(()=>{
+      console.log(arrayOfValues); 
+      // const options = {queryParams: {words: arrayOfValues}};    
+     this.router.navigate(['/attendance'], { queryParams: { id: id,start:start,end:end} });
+    },2500)
+
+    }
+    getAttendance(id){
+
+    }
   onChange(event) {
     console.log('onchange', event);
   }

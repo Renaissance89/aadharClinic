@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
 import { NgForm } from '@angular/forms';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { element } from 'protractor';
+// import { element } from 'protractor';
 
 @Component({
   selector: 'app-patient',
@@ -13,6 +13,7 @@ import { element } from 'protractor';
   styleUrls: ['./patient.component.css'],
 })
 export class PatientComponent implements OnInit {
+[x: string]: any;
   // ngOnInit(): void {
   //   throw new Error('Method not implemented.');
   // }
@@ -422,12 +423,12 @@ export class PatientComponent implements OnInit {
     }
   }
 
-  addDisease(e: string) {
+  addDisease(event: any) {
     // if(e && e!== 'other'){
 
     // }
 
-    if (e == 'Other') {
+    if (event.target.value == 'Other') {
       this.other = true;
     } else {
       if (this.pid) {
@@ -435,9 +436,9 @@ export class PatientComponent implements OnInit {
         this.currentDisease.push(this.Disease[0]);
 
   
-        if (!this.diseaseData.includes(e)) {
-          this.Disease.push(e);
-          this.toastr.success(`disease added ${e}`)
+        if (!this.diseaseData.includes(event.target.value)) {
+          this.Disease.push(event.target.value);
+          this.toastr.success(`disease added ${event.target.value}`)
         }
 
 
@@ -448,7 +449,7 @@ export class PatientComponent implements OnInit {
         this.diseaseData =this.Disease
       } else {
 
-        this.Disease.push(e);
+        this.Disease.push(event.target.value);
 
  
  
@@ -465,8 +466,8 @@ export class PatientComponent implements OnInit {
   deleteDisease(e) {
     this.diseaseData = this.diseaseData.filter(
       (i) => {
-        this.toastr.error(`disease removed ${e}`)
-       return i !== e
+        this.toastr.error(`disease removed ${e.target.value}`)
+       return i !== e.target.value
 
       }
       

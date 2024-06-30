@@ -46,11 +46,11 @@
 
             <div class="form-group">
                 <label for="Disease">Disease</label>
-                <select class="form-control" id="Disease" name="Disease" (change)="addDisease($event.target.value)">
+                <select class="form-control" id="Disease" name="Disease" (change)="addDisease($event)">
                     <option *ngFor="let item of Disease1;let i=index;"  >{{ item.name }}</option>
                 </select>
                 <br>
-                <input *ngIf="other " required autofocus="" (change)="addDisease($event.target.value)" type="text"  class="form-control" name="Disease" id="Disease" >
+                <input *ngIf="other " required autofocus="" (change)="addDisease($event)" type="text"  class="form-control" name="Disease" id="Disease" >
                 <br>
                 <span >
                     {{Disease}}
@@ -60,12 +60,12 @@
             <div *ngIf="pid>0">
                 <div class="form-group">
                     <label for="oldDisease">oldDisease</label>
-                    <select class="form-control" id="Disease" name="Disease" (change)="deleteDisease($event.target.value)">
+                    <select class="form-control" id="Disease" name="Disease" (change)="deleteDisease($event)">
                         <option value="-1"></option>
                         <option *ngFor="let item of diseaseData;let i=index;"  >{{ item }}</option>
                     </select>
                     <br>
-                    <input *ngIf="other " required autofocus="" (change)="deleteDisease($event.target.value)" type="text"  class="form-control" name="Disease" id="Disease" >
+                    <input *ngIf="other " required autofocus="" (change)="deleteDisease($event)" type="text"  class="form-control" name="Disease" id="Disease" >
                     <br>
                     <span>
                         old Disease : {{oldD}}

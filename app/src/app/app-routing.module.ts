@@ -8,6 +8,7 @@ import { PatientNewComponent } from './patient-new/patient-new.component';
 import { TreatmentChildComponent } from './treatment-child/treatment-child.component';
 import { ReviewComponent } from './review/review.component';
 import { AdminService } from './admin.service';
+import { AttendanceComponent } from './attendance/attendance.component';
 
 const routes: Routes = [
   // { path: '**', redirectTo: '/home', pathMatch: 'full' },
@@ -22,7 +23,8 @@ const routes: Routes = [
   },
   { path: 'patient-data', component: PatientDataComponent,canActivate: [AdminService]  },
   { path: 'patientNew', component: PatientNewComponent,canActivate: [AdminService]  },
-  { path: 'review', component: ReviewComponent,canActivate: [AdminService]  }
+  { path: 'review', component: ReviewComponent,canActivate: [AdminService]  },
+  { path: 'attendance', component: AttendanceComponent,canActivate: [AdminService]  }
   // { path: '', redirectTo: '/Home', pathMatch: 'full' ,component: HomeComponent},
   // { path: 'home', component: HomeComponent,
   //   children: [

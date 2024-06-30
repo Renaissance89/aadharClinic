@@ -27,9 +27,13 @@ import {VgCoreModule} from '@videogular/ngx-videogular/core';
 import {VgControlsModule} from '@videogular/ngx-videogular/controls';
 import {VgOverlayPlayModule} from '@videogular/ngx-videogular/overlay-play';
 import {VgBufferingModule} from '@videogular/ngx-videogular/buffering';
+
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ErrorInterceptor } from './error.interceptor';
+import { AttendanceComponent } from './attendance/attendance.component';
 //import {SingleMediaPlayer} from './single-media-player';
+//calender
+import { FullCalendarModule } from '@fullcalendar/angular';
  
 
 @NgModule({
@@ -42,6 +46,7 @@ import { ErrorInterceptor } from './error.interceptor';
     PatientNewComponent,
     TreatmentChildComponent,
     ReviewComponent,
+    AttendanceComponent,
    // SingleMediaPlayer
   ],
   imports: [
@@ -50,24 +55,29 @@ import { ErrorInterceptor } from './error.interceptor';
     FormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    ToastrModule.forRoot({
-      timeOut: 1800,
-      positionClass: 'toast-top-right',
-      preventDuplicates: true,
-    }),
     Ng2SearchPipeModule,
     NgxPaginationModule,
     ReactiveFormsModule,
     //datePicker
     Daterangepicker,
     //video
+    BrowserModule,
     VgCoreModule,
     VgControlsModule,
     VgOverlayPlayModule,
     VgBufferingModule,
-    NgbModule
+    
+    ToastrModule.forRoot({
+      timeOut: 1800,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+    }),
+    NgbModule,
    // MatRadioModule,
     // MatSelectModule
+
+    //calender
+    FullCalendarModule
   ],
   providers: [
     {

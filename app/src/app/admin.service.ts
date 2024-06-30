@@ -19,6 +19,8 @@ export class AdminService   implements OnInit{
 
   url1 = 'http://localhost:3000/review'
 
+  url2 = 'http://localhost:3000/attendance'
+
 
   constructor(
     private httpClient: HttpClient,
@@ -32,6 +34,25 @@ export class AdminService   implements OnInit{
     }
 
     return this.httpClient.post(this.url + '/signin', body)
+  }
+
+  addAttendance(id,title,day,pId){
+    const body={
+      id:id,
+      title:title,
+      day:day
+    }
+    console.log(this.url2+"/add/"+pId);
+    return this.httpClient.post(this.url2+"/add/"+pId,body)
+  }
+
+  getAtttendance(pId){
+    console.log(this.url2+"/all/"+pId);
+    return this.httpClient.get(this.url2+"/all/"+pId)
+  }
+
+  deleteAttendance(title){
+    return this.httpClient.delete(this.url2+"/deleteAttendance/"+title)
   }
 
   signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,

@@ -74,24 +74,34 @@
   <div class="row">
     <div class="card col-md-4">
       <div class="card-body">
-        <h3>Search </h3>
+        <h3>Search</h3>
         <div class="input-group mb-3">
           <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-default">Name</span>
+            <span class="input-group-text" id="inputGroup-sizing-default"
+              >Name</span
+            >
           </div>
-          <input type="text" [(ngModel)]="searchText" placeholder="enter name" class="form-control" aria-label="Default"
-            aria-describedby="inputGroup-sizing-default">
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="enter name"
+            class="form-control"
+            aria-label="Default"
+            aria-describedby="inputGroup-sizing-default"
+          />
         </div>
       </div>
     </div>
     <div class="card col-md-5">
       <div class="row">
         <div class="card-body">
-          <h3> Treatment Plan Filter</h3>
+          <h3>Treatment Plan Filter</h3>
           <select class="form-control" (change)="filterEvent($event)">
             <option value="-1"></option>
             <option value="0">All</option>
-            <option *ngFor="let item of menu;let i=index;">{{ item.name }}</option>
+            <option *ngFor="let item of menu; let i = index">
+              {{ item.name }}
+            </option>
           </select>
         </div>
       </div>
@@ -101,32 +111,49 @@
           <select class="form-control" (change)="filterTime($event)">
             <option value="-1"></option>
             <option value="0">All</option>
-            <option *ngFor="let item of timeSlot;let i=index;">{{ item.name }}</option>
+            <option *ngFor="let item of timeSlot; let i = index">
+              {{ item.name }}
+            </option>
           </select>
         </div>
-        <div class="card-body" *ngIf="isDisabled" >
+        <div class="card-body" *ngIf="isDisabled">
           <h3>Day Filter</h3>
           <select class="form-control" (change)="filterTime($event)">
             <option value="-1"></option>
             <option value="0">All</option>
-            <option *ngFor="let item of menu;let i=index;">{{ item.name }}</option>
+            <option *ngFor="let item of menu; let i = index">
+              {{ item.name }}
+            </option>
           </select>
         </div>
       </div>
-
     </div>
     <div class="card col-md-3">
       <div class="card-body">
         <h3>Date Range Filter</h3>
         <div>
           <label for="sdate">Treatment Start Date</label>
-          <input required="" autofocus=""  type="date" class="form-control" name="sdate"
-              id="sdate"   [(ngModel)]="startDate" >
+          <input
+            required=""
+            autofocus=""
+            type="date"
+            class="form-control"
+            name="sdate"
+            id="sdate"
+            [(ngModel)]="startDate"
+          />
         </div>
         <div>
           <label for="edate">Treatment End Date</label>
-          <input required="" autofocus="" type="date" class="form-control" name="edate"
-              id="edate" (change)="filterDateFinal($event)"  >
+          <input
+            required=""
+            autofocus=""
+            type="date"
+            class="form-control"
+            name="edate"
+            id="edate"
+            (change)="filterDateFinal($event)"
+          />
         </div>
         <!-- <select class="form-control" (change)="filterDate($event)">
           <option value="0">All</option>
@@ -136,7 +163,7 @@
     </div>
   </div>
 
-  <br>
+  <br />
   <!-- <div *ngFor="let address of data | filter:searchText |paginate: { itemsPerPage: 2, currentPage: p }; let index = index ">
     <div class="card col-md-4">
       <div class="card-body">
@@ -171,113 +198,196 @@
     <pagination-controls class = "pagination" (pageChange)="p = $event"></pagination-controls> 
   </div> -->
 
-
   <div class="col-md-12">
     <div class="row">
-      <div class="card col-md-4"
-        *ngFor="let address of data | filter:searchText |paginate: { itemsPerPage: 6, currentPage: p }; let index = index ">
-        <div class="card-img-top" >
-          <img *ngIf="address['image'] != '' " src="http://localhost:3000/patient/image/{{address['image']}}"  alt="image ">
+      <div
+        class="card col-md-4"
+        *ngFor="
+          let address of data
+            | filter : searchText
+            | paginate : { itemsPerPage: 6, currentPage: p };
+          let index = index
+        "
+      >
+        <div class="card-img-top">
+          <img
+            *ngIf="address['image'] != ''"
+            src="http://localhost:3000/patient/image/{{ address['image'] }}"
+            class="img-fluid"
+            alt="image "
+          />
         </div>
 
-
-        <hr>
+        <hr />
         <div class="card-body">
-          <span id='treatment'><b id='treatment'>Name :</b>  {{address['Name']}}</span>
+          <span id="treatment"
+            ><b id="treatment">Name :</b> {{ address["Name"] }}</span
+          >
+          <br />
+          <span><b>Address :</b> {{ address["Address"] }}</span>
+          <br />
+          <span><b>Age :</b> {{ address["Age"] }}</span>
+          <br />
+          <span><b>PhoneNo :</b> {{ address["Phone"] }}</span>
+          <br />
+          <span id="disease"><b>Disease : </b>{{ address["Disease"] }}</span>
+          <br />
+          <span id="treatment"
+            ><b id="treatment">Treatment :</b> {{ address["Treatment"] }}</span
+          >
+          <br />
+          <span><b>Treatment_Plan :</b> {{ address["Treatment_Plan"] }}</span>
+          <br />
+          <span><b></b>Points : {{ address["Points"] }}</span>
+          <br />
+          <span *ngIf="address['Date'] != ''"
+            ><b>Date :</b>{{ address["Date"] }}</span
+          >
+          <br *ngIf="address['Date'] != ''" />
+          <span *ngIf="address['Day']"><b>Day :</b> {{ address["Day"] }}</span>
+          <br *ngIf="address['Day'] != ''" />
+          <span *ngIf="address['Day1']"
+            ><b>Day1 :</b> {{ address["Day1"] }}</span
+          >
+          <br *ngIf="address['Day1']" />
+          <span *ngIf="address['Time']"
+            ><b>Time :</b> {{ address["Time"] }}</span
+          >
+          <br *ngIf="address['Time']" />
+          <span *ngIf="address['Time1']"
+            ><b>Time1 : </b>{{ address["Time1"] }}</span
+          >
+          <br *ngIf="address['Time1']" />
+          <span><b>Session :</b> {{ address["session"] }}</span>
+          <br />
+          <span
+            >start Date : {{ address["startDate"] | date : "shortDate" }}</span
+          >
+          <br />
+          <span>end Date : {{ address["endDate"] | date : "shortDate" }}</span>
+          <br />
+          <span>review : {{ address["review"] }}</span>
+          <br />
+          <span>history : {{ address["History"] }}</span>
+          <br />
+          <!-- <span *ngIf="totalTreatmentDays"><b>totalTreatmentDays : </b>{{totalTreatmentDays}}</span>
           <br>
-          <span><b>Address :</b> {{address['Address']}}</span>
-          <br>
-          <span><b>Age :</b> {{address['Age']}}</span>
-          <br>
-          <span><b>PhoneNo :</b> {{address['Phone']}}</span>
-          <br>
-          <span id="disease"><b>Disease : </b>{{address['Disease']}}</span>
-          <br>
-          <span id='treatment'><b id='treatment'>Treatment :</b> {{address['Treatment']}}</span>
-          <br>
-          <span><b>Treatment_Plan :</b> {{address['Treatment_Plan']}}</span>
-          <br>
-          <span><b></b>Points : {{address['Points']}}</span>
-          <br>
-          <span *ngIf="address['Date'] != '' "><b>Date :</b>{{address['Date']}}</span>
-          <br *ngIf="address['Date'] != '' ">
-          <span *ngIf="address['Day']"><b>Day :</b> {{address['Day']}}</span>
-          <br *ngIf="address['Day'] != '' ">
-          <span *ngIf="address['Day1']"><b>Day1 :</b> {{address['Day1']}}</span>
-          <br *ngIf="address['Day1']">
-          <span *ngIf="address['Time']"><b>Time :</b> {{address['Time']}}</span>
-          <br *ngIf="address['Time']">
-          <span *ngIf="address['Time1']"><b>Time1 : </b>{{address['Time1']}}</span>
-          <br *ngIf="address['Time1']">
-          <span><b>Session :</b> {{address['session']}}</span>
-          <br>
-          <span>start Date : {{address['startDate'] | date:shortDate }}</span>
-          <br>
-          <span>end Date : {{address['endDate'] | date:shortDate }}</span>
-          <br>
-          <span>review : {{address['review']}}</span>
-          <br>
-          <span>history : {{address['History']}}</span>
-          <br>
+          <span *ngIf="presentDays"><b>presentDays : </b>{{presentDays}}</span>
+          <br> -->
 
-          <div *ngIf="address['rBefore']  == null ">
+          <div *ngIf="address['rBefore'] == ''">
             <label>Before Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
-            &nbsp;<button (click)="onUploadBefore(address['patientId'],$event)"
-              class="btn btn-outline-success">Upload</button>
+            &nbsp;<button
+              (click)="onUploadBefore(address['patientId'], $event)"
+              class="btn btn-outline-success"
+            >
+              Upload
+            </button>
           </div>
-          <br>
-          <div *ngIf="address['after']  == null ">
+          <br />
+          <div *ngIf="address['after'] == ''">
             <label>After Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
-            &nbsp;<button (click)="onUploadAfter(address['patientId'])" class="btn btn-outline-success">Upload</button>
+            &nbsp;<button
+              (click)="onUploadAfter(address['patientId'])"
+              class="btn btn-outline-success"
+            >
+              Upload
+            </button>
           </div>
-          <br>
-          <div *ngIf="address['rBefore']  !== null ">
-            <span>Before Treatment: <button (click)="onClick(address['rBefore'])" type="button"
-                class="btn btn-link">Link</button>
-              <button (click)="deleteReviewBefore(address['patientId'])" class="btn btn-outline-danger">Delete</button>
+          <br />
+          <div *ngIf="address['rBefore'] !== ''">
+            <span
+              >Before Treatment:
+              <button
+                (click)="onClick(address['rBefore'])"
+                type="button"
+                class="btn btn-link"
+              >
+                Link
+              </button>
+              <button
+                (click)="deleteReviewBefore(address['patientId'])"
+                class="btn btn-outline-danger"
+              >
+                Delete
+              </button>
             </span>
           </div>
-          <br>
-          <div *ngIf="address['after']  !== null ">
-            <span>After Treatment : <button (click)="onClick(address['after'])" type="button"
-                class="btn btn-link">Link</button>
-              <button (click)="deleteReviewAfter(address['patientId'])" class="btn btn-outline-danger">Delete</button>
+          <br />
+          <div *ngIf="address['after'] !== ''">
+            <span
+              >After Treatment :
+              <button
+                (click)="onClick(address['after'])"
+                type="button"
+                class="btn btn-link"
+              >
+                Link
+              </button>
+              <button
+                (click)="deleteReviewAfter(address['patientId'])"
+                class="btn btn-outline-danger"
+              >
+                Delete
+              </button>
             </span>
           </div>
-          <br>
-          <br>
-          <div *ngIf="address['image']  == null ">
-            <label>Patient Image  : </label>
+          <br />
+          <br />
+          <div *ngIf="address['image'] == ''">
+            <label>Patient Image : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
-            &nbsp;<button (click)="uploadImage(address['patientId'])" class="btn btn-outline-success">Upload</button>
+            &nbsp;<button
+              (click)="uploadImage(address['patientId'])"
+              class="btn btn-outline-success"
+            >
+              Upload
+            </button>
           </div>
-          <br>
-          <div *ngIf="address['image']  != null ">
-            <label>Delete Image  : </label>
+          <br />
+          <div *ngIf="address['image'] != ''">
+            <label>Delete Image : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
-            &nbsp;<button (click)="deleteImage(address['patientId'])" class="btn btn-outline-danger">delete</button>
+            &nbsp;<button
+              (click)="deleteImage(address['patientId'])"
+              class="btn btn-outline-danger"
+            >
+              delete
+            </button>
           </div>
-          <br>
+          <br />
         </div>
-        <br>
+        <br />
         <!-- <div class="col-md-4"> -->
-        <button (click)="updatePatient(address['patientId'])" class="btn btn-outline-warning">Edit</button>
-        <br>
-        <button (click)="deletePatient(address['patientId'])" class="btn btn-outline-danger">Delete</button>
+        <button (click)="attendance(address['patientId'],address['startDate'],address['endDate'])" class="btn btn-outline-success">Attendance</button>
+        <br />
+        <button
+          (click)="updatePatient(address['patientId'])"
+          class="btn btn-outline-warning"
+        >
+          Edit
+        </button>
+        <br />
+        <button
+          (click)="deletePatient(address['patientId'])"
+          class="btn btn-outline-danger"
+        >
+          Delete
+        </button>
         <!-- </div> -->
       </div>
     </div>
 
-    <br>
-    <pagination-controls class="pagination" (pageChange)="p = $event"></pagination-controls>
-
+    <br />
+    <pagination-controls
+      class="pagination"
+      (pageChange)="p = $event"
+    ></pagination-controls>
   </div>
   <div>
-    <a class="btn btn-success" routerLink="/home">
-        home
-      </a>
-</div>
-  <br>
+    <a class="btn btn-success" routerLink="/home"> home </a>
+  </div>
+  <br />
 </div>

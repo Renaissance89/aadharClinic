@@ -31,6 +31,8 @@ div > img {
 
 .main{
   color:#78cc37;
-  text-decoration-line: underline;
+  /* text-decoration-line: underline; */
   text-decoration-color: red;
+  margin-top: 200px;
 }
+
