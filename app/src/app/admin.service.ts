@@ -36,11 +36,12 @@ export class AdminService   implements OnInit{
     return this.httpClient.post(this.url + '/signin', body)
   }
 
-  addAttendance(id,title,day,pId){
+  addAttendance(id,title,day,end,pId){
     const body={
       id:id,
       title:title,
-      day:day
+      day:day,
+      end:end
     }
     console.log(this.url2+"/add/"+pId);
     return this.httpClient.post(this.url2+"/add/"+pId,body)

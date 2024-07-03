@@ -44,6 +44,7 @@ goBack() {
     this.dateArray = this.dateArray.map((person) => ({
       title: person.title,
       start: person.day,
+      end:person.end
     }));
     // console.log(this.dateArray);
     this.presentDays= this.dateArray.filter((word) => word.title.includes('p')).length
@@ -193,17 +194,18 @@ goBack() {
     if (title) {
       let eId = uuidv4();
       let startE = selectInfo.startStr;
+      let endE = selectInfo.endStr;
       let titleE = title;
 
       calendarApi.addEvent({
         id: eId,
         title: titleE,
         start: startE,
-        end: selectInfo.endStr,
+        end: endE,
         allDay: selectInfo.allDay,
       });
       this.adminservice
-        .addAttendance(eId, title, startE, this.id)
+        .addAttendance(eId, title, startE, endE, this.id)
         .subscribe((response) => {
           if (response['status'] == 'success') {
             this.toastr.success('Attendace added', '', { progressBar: true });

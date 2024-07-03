@@ -10,9 +10,8 @@ import { AdminService } from '../admin.service';
   styleUrls: ['./patient-data.component.css'],
 })
 export class PatientDataComponent implements OnInit {
-
-// [x: string]: string;
-attendanceData:any;
+  // [x: string]: string;
+  attendanceData: any;
   data: any = [];
   filter: any = [];
   Name = '';
@@ -29,17 +28,17 @@ attendanceData:any;
   fPlanData: any = [];
   fTimeData: any = [];
   isDisabled: any = false;
-  totalTreatmentDays
-  presentDays
+  totalTreatmentDays;
+  presentDays;
 
-  menu:any = [
+  menu: any = [
     { name: 'daily' },
     { name: 'weekly_2times' },
     { name: 'weekly' },
     { name: 'monthly' },
   ];
 
-  timeSlot:any = [
+  timeSlot: any = [
     { name: '9:30' },
     { name: '10:30' },
     { name: '11:30' },
@@ -48,10 +47,10 @@ attendanceData:any;
     { name: '3:30' },
     { name: '4:30' },
     { name: '5:30' },
-  // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
-  ]
+    // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
+  ];
 
-  days:any= [
+  days: any = [
     { name: 'sunday' },
     { name: 'monday' },
     { name: 'tuesday' },
@@ -69,13 +68,13 @@ attendanceData:any;
     private toastr: ToastrService
   ) {}
 
-
-  ngOnInit():void {
-    this.totalTreatmentDays=this.activatedRoute.snapshot.queryParams['totalTreamentDays']
-    this.presentDays=this.activatedRoute.snapshot.queryParams['presentDays']
+  ngOnInit(): void {
+    this.totalTreatmentDays =
+      this.activatedRoute.snapshot.queryParams['totalTreamentDays'];
+    this.presentDays = this.activatedRoute.snapshot.queryParams['presentDays'];
     console.log(this.totalTreatmentDays);
 
-    this.loadData()
+    this.loadData();
   }
 
   onSelect(event) {
@@ -152,7 +151,7 @@ attendanceData:any;
 
   //  }
 
-  filterTime(event:any) {
+  filterTime(event: any) {
     const n = event.target.value;
 
     // if(this.startDate != null){
@@ -195,34 +194,28 @@ attendanceData:any;
             this.fData = this.data;
           });
       }
-    }else{
+    } else {
       this.ngOnInit();
     }
   }
 
-  onClick(name:any) {
-  //  console.log(event);
+  onClick(name: any) {
+    //  console.log(event);
     this.router.navigate(['/review'], { queryParams: { name: name } });
   }
-  attendance(id: any,start,end) {
+  attendance(id: any, start, end) {
     this.adminservice.getAtttendance(id).subscribe((response) => {
-       this.attendanceData = response['data'];
+      this.attendanceData = response['data'];
     });
 
+    const arrayOfValues: [] = this.attendanceData.map((person) => person.day);
 
-      const arrayOfValues :[] = this.attendanceData.map(person => (person.day ));
-  
-
-    setTimeout(()=>{
-      console.log(arrayOfValues); 
-      // const options = {queryParams: {words: arrayOfValues}};    
-     this.router.navigate(['/attendance'], { queryParams: { id: id,start:start,end:end} });
-    },2500)
-
-    }
-    getAttendance(id){
-
-    }
+    // const options = {queryParams: {words: arrayOfValues}};
+    this.router.navigate(['/attendance'], {
+      queryParams: { id: id, start: start, end: end },
+    });
+  }
+  getAttendance(id) {}
   onChange(event) {
     console.log('onchange', event);
   }
@@ -298,14 +291,12 @@ attendanceData:any;
   }
 
   deleteImage(id) {
-    this.adminservice
-      .deleteImage(id)
-      .subscribe(response => {
-        if (response['status'] == 'success') {
-          this.data = response['data']
-          this.loadData()
-        }
-      })
+    this.adminservice.deleteImage(id).subscribe((response) => {
+      if (response['status'] == 'success') {
+        this.data = response['data'];
+        this.loadData();
+      }
+    });
   }
   deletePatient(id) {
     this.adminservice.deletePatient(id).subscribe((response) => {

@@ -7,8 +7,8 @@ const router = express.Router()
 
 router.post('/add/:pId',(request,response)=>{
     const {pId}= request.params
-    const {id, title, day}  = request.body
-    const statement = `insert into attendance(id,title,day,pid) values('${id}', '${title}', '${day}', '${pId}')`
+    const {id, title, day, end}  = request.body
+    const statement = `insert into attendance(id,title,day,end,pid) values('${id}', '${title}', '${day}','${end}', '${pId}')`
 
     db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult))
