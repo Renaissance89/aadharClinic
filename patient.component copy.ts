@@ -11,6 +11,9 @@ import { NgForm } from '@angular/forms';
   styleUrls: ['./patient.component.css']
 })
 export class PatientComponent implements OnInit {
+// addTreatmentPlan() {
+// throw new Error('Method not implemented.');
+// }
   // ngOnInit(): void {
   //   throw new Error('Method not implemented.');
   // }

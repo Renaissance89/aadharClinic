@@ -86,6 +86,7 @@ export class PatientComponent implements OnInit {
     { name: 'Weekly(2 Times)' },
     { name: 'Weekly' },
     { name: 'Monthly' },
+    { name: 'Other' },
   ];
   days = [
     { name: 'sunday' },
@@ -461,6 +462,16 @@ export class PatientComponent implements OnInit {
       }
     }
  
+  }
+
+  addTreatmentPlan(event:any){
+    if(event.target.value == 'Other'){
+      this.otherTreatment_plan = true
+    }
+
+      this.Treatment_Plan=event.target.value
+
+
   }
 
   deleteDisease(e) {
