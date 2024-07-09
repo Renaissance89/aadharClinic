@@ -71,8 +71,8 @@ export class PatientComponent implements OnInit {
   pid = this.activatedRoute.snapshot.queryParams['id'];
   user: any;
   other = false;
-  startDate: Date;
-  endDate: Date;
+  startDate: any;
+  endDate: any;
 
   itemName: boolean = false;
   // Treatment: string[];
@@ -465,14 +465,36 @@ export class PatientComponent implements OnInit {
   }
 
   addTreatmentPlan(event:any){
-    if(event.target.value == 'Other'){
+    if(this.Treatment_Plan == 'other'){
       this.otherTreatment_plan = true
     }
 
-      this.Treatment_Plan=event.target.value
+      if(this.pid>0){
+        let daysToAdd=parseInt(event.target.value)
+        const result = new Date(this.endDate);
+        this.endDate=new Date(this.endDate)
+        console.log(result,"before");
+        this.endDate.setDate(result.getDate() + daysToAdd);
+        this.endDate = this.formatDate(this.endDate)
+        console.log(this.endDate);
+      }else{
+        this.Treatment_Plan=event.target.value
+        let daysToAdd=parseInt(event.target.value)
+        const result = new Date(this.startDate);
+        this.endDate=new Date(this.startDate)
+        console.log(result,"before");
+        this.endDate.setDate(result.getDate() + daysToAdd);
+       // this.endDate= this.endDate.toDateString()
+       this.endDate = this.formatDate(this.endDate)
+        console.log(this.endDate);
+      }
 
 
   }
+
+   formatDate(date: Date): string {
+    return date.toISOString().split('T')[0];
+}
 
   deleteDisease(e) {
     this.diseaseData = this.diseaseData.filter(
