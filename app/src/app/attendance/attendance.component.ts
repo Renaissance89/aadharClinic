@@ -48,6 +48,9 @@ goBack() {
     }));
     // console.log(this.dateArray);
     this.presentDays= this.dateArray.filter((word) => word.title.includes('p')).length
+   //calculate abset days
+
+
 
     // this.dateArray.forEach(element => {
     //   this.calendarOptions={
@@ -60,6 +63,28 @@ goBack() {
       events: this.dateArray,
     };
   }
+
+  updateEndDate(){
+    const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length
+    const result = new Date(this.endDate);
+    this.endDate=new Date(this.endDate)
+    console.log(result,"before");
+    this.endDate.setDate(result.getDate() + absentDays);
+    this.endDate = this.formatDate(this.endDate)
+    console.log(this.endDate);
+
+    this.adminservice.updateEndDate(this.endDate,this.id)
+      .subscribe((response) => {
+        if (response['status'] == 'success') {
+          this.toastr.success('Attendace added', '', { progressBar: true });
+        }
+      });
+  }
+
+  formatDate(date: Date): string {
+    return date.toISOString().split('T')[0];
+}
+
   eventGuid = 0;
   id: any;
   dateArray: any; //=this.activatedRoute.queryParamMap.subscribe(params=>this.dateArray=params.getAll('words').map((x)=>({title:"p",start:x})))
@@ -82,6 +107,7 @@ goBack() {
   calculateDays() {
     let date1=new Date(this.startDate)
     let date2=new Date(this.endDate)
+    // this.endDate = this.formatDate(this.endDate)
     let Difference_In_Time = date2.getTime() - date1.getTime();
 
     // Calculating the no. of days between
@@ -211,6 +237,25 @@ goBack() {
             this.toastr.success('Attendace added', '', { progressBar: true });
           }
         });
+
+        if(title == "a"){
+          // const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length
+          const result = new Date(this.endDate);
+          this.endDate=new Date(this.endDate)
+          console.log(result,"before");
+          this.endDate.setDate(result.getDate() + 1);
+          this.endDate = this.formatDate(this.endDate)
+          console.log(this.endDate);
+      
+          this.adminservice.updateEndDate(this.id,this.endDate)
+            .subscribe((response) => {
+              if (response['status'] == 'success') {
+                this.toastr.warning('endDateUpdated', '', { progressBar: true });
+              }
+            });
+        }
+
+
     }
   }
 
@@ -228,6 +273,22 @@ goBack() {
             this.toastr.error('Record Deleted', '', { progressBar: true });
           }
         });
+        if(clickInfo.event.title == "a"){
+          const result = new Date(this.endDate);
+          this.endDate=new Date(this.endDate)
+          console.log(result,"before");
+          this.endDate.setDate(result.getDate() - 1);
+          this.endDate = this.formatDate(this.endDate)
+          console.log(this.endDate);
+      
+          this.adminservice.updateEndDate(this.id,this.endDate)
+            .subscribe((response) => {
+              if (response['status'] == 'success') {
+                this.toastr.warning('endDateUpdated', '', { progressBar: true });
+              }
+            });
+        }
+
     }
   }
 

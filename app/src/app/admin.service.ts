@@ -47,6 +47,15 @@ export class AdminService   implements OnInit{
     return this.httpClient.post(this.url2+"/add/"+pId,body)
   }
 
+  updateEndDate(pId,end){
+    const body={
+      end:end
+    }
+    console.log(this.url2+"/add/"+pId);
+    return this.httpClient.put(this.url+"/endDate/"+pId,body)
+
+  }
+
   getAtttendance(pId){
     console.log(this.url2+"/all/"+pId);
     return this.httpClient.get(this.url2+"/all/"+pId)

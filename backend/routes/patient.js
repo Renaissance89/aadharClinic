@@ -185,5 +185,15 @@ router.post('/signup', (request, response) => {
      })
    })
 
+   router.put('/endDate/:pId',(request,response)=>{
+    const {pId}= request.params
+    const { end}  = request.body
+    const statement = `update patient set endDate = '${end}' where patientId=${pId}`
+  
+    db.query(statement, (error, dbResult) => {
+        response.send(utils.createResult(error, dbResult))
+      })
+  })
+
 
   module.exports = router
