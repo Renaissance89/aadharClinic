@@ -64,6 +64,12 @@ export class AdminService   implements OnInit{
     // }
     return this.httpClient.get(this.url3+"/dayIncome/"+day)
   }
+  monthIncome(month){
+    // const body={
+    //   day:day
+    // }
+    return this.httpClient.get(this.url3+"/monthIncome/"+month)
+  }
 
   updateEndDate(pId,end){
     const body={

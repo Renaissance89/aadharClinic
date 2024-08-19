@@ -10,7 +10,9 @@ import { AdminService } from '../admin.service';
 export class HomeComponent implements OnInit {
   count: any;
   no: number;
+  month:any;
   todaysIncome: number=0;
+  monthIncome:number=0;
   constructor(private router: Router, private adminService: AdminService) {}
   ngOnInit(): void {
     // this.adminService.getCount()
@@ -19,17 +21,35 @@ export class HomeComponent implements OnInit {
     //       this.count=response['data'][0]['count']
     //     }
     //   })
-    let currentDate = new Date().toJSON().slice(0, 10);
-    console.log(currentDate); // "2022-06-17"
+    this.getCount()
+    this.getIncome()
+   // this.getMonthlyIncome()    
+  }
+  getCount(){
     this.adminService.getCount().subscribe((response) => {
       console.log(response['data']);
       this.count = response['data']['count'];
       localStorage['token'] = response['data']['token'];
       // console.log(response['data']['count'])
     });
+  }
+
+  getIncome(){
+    let currentDate = new Date().toJSON().slice(0, 10);
+    console.log(currentDate); // "2022-06-17"
+    
 
     this.adminService.dayIncome(currentDate).subscribe((response) => {
       this.todaysIncome = response['data'][0]['count'];
+    });
+  }
+
+  getMonthlyIncome(){
+    console.log(this.month);
+    this.adminService.monthIncome(this.month).subscribe((response) => {
+      this.monthIncome = response['data'][0]['count'];
+      if(this.monthIncome == null)
+        this.monthIncome=0
     });
   }
 }

@@ -32,4 +32,20 @@
       <span>{{ todaysIncome }}</span>
     </div>
   </div>
+  <div class="col-md-3">
+    <div class="info info-darkblue">
+      <div class="header">Monthly Income</div>
+      <label>Select Month</label>
+      <span>{{ monthIncome }}</span>
+
+      <div class="mb-2">
+        <input
+          type="month"
+          (change)="getMonthlyIncome()"
+          [(ngModel)]="month"
+          class="form-control"
+        />
+      </div>
+    </div>
+  </div>
 </div>
