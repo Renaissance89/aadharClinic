@@ -38,18 +38,33 @@ export class PatientDataComponent implements OnInit {
     { name: 'monthly' },
   ];
 
-  timeSlot: any = [
-    { name: '9:30' },
-    { name: '10:30' },
-    { name: '11:30' },
-    { name: '12:30' },
-    { name: '1:30' },
-    { name: '3:30' },
-    { name: '4:30' },
-    { name: '5:30' },
+  timeSlot = [
+    { name: '8:30 to 9' },
+    { name: '9 to 9:30' },
+    { name: '9:30 to 10' },
+    { name: '10 to 10:30' },
+    { name: '10:30 to 11' },
+    { name: '11 to 11:30' },
+    { name: '11:30 to 12' },
+    { name: '12 to 12:30' },
+    { name: '12:30 to 1' },
+    { name: '1 to 1:30' },
+    { name: '1:30 to 2' },
+    { name: '2 to 2:30' },
+    { name: '2:30 to 3' },
+    { name: '3 to 3:30' },
+    { name: '3:30 to 4' },
+    { name: '4 to 4:30' },
+    { name: '4:30 to 5' },
+    { name: '5 to 5:30' },
+    { name: '5:30 to 6' },
+    { name: '6 to 6:30' },
+    { name: '6:30 to 7' },
+    { name: '7 to 7:30' },
+    { name: '7:30 to 8' },
+    { name: '8 to 8:30' }
     // "9:30","10:30","11:30","12:30","1:30","3:30","4:30","5:30","6:30",
   ];
-
   days: any = [
     { name: 'sunday' },
     { name: 'monday' },

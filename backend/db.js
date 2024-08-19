@@ -5,6 +5,6 @@ const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
     password: '',
-    database: 'patientData'
+    database: 'patientdata1'
   })
 module.exports = pool

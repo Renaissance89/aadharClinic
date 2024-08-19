@@ -209,7 +209,7 @@
           let index = index
         "
       >
-        <div class="card-img-top">
+        <div class="img-fluid">
           <img
             *ngIf="address['image'] != ''"
             src="http://localhost:3000/patient/image/{{ address['image'] }}"
@@ -261,10 +261,10 @@
           <span><b>Session :</b> {{ address["session"] }}</span>
           <br />
           <span
-            >start Date : {{ address["startDate"] | date : "shortDate" }}</span
+            >start Date : {{ address["startDate"] | date : "dd/MM/yyyy" }}</span
           >
           <br />
-          <span>end Date : {{ address["endDate"] | date : "shortDate" }}</span>
+          <span>end Date : {{ address["endDate"] | date : "dd/MM/yyyy" }}</span>
           <br />
           <span>review : {{ address["review"] }}</span>
           <br />
@@ -275,7 +275,7 @@
           <span *ngIf="presentDays"><b>presentDays : </b>{{presentDays}}</span>
           <br> -->
 
-          <div *ngIf="address['rBefore'] == ''">
+          <div *ngIf="address['rBefore'] == null ">
             <label>Before Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button
@@ -286,7 +286,7 @@
             </button>
           </div>
           <br />
-          <div *ngIf="address['after'] == ''">
+          <div *ngIf="address['after'] == null ">
             <label>After Treatment : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button
@@ -297,7 +297,7 @@
             </button>
           </div>
           <br />
-          <div *ngIf="address['rBefore'] !== ''">
+          <div *ngIf="address['rBefore'] !== null ">
             <span
               >Before Treatment:
               <button
@@ -316,7 +316,7 @@
             </span>
           </div>
           <br />
-          <div *ngIf="address['after'] !== ''">
+          <div *ngIf="address['after'] !== null ">
             <span
               >After Treatment :
               <button
@@ -336,7 +336,7 @@
           </div>
           <br />
           <br />
-          <div *ngIf="address['image'] == ''">
+          <div *ngIf="address['image'] == null ">
             <label>Patient Image : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button
@@ -347,7 +347,7 @@
             </button>
           </div>
           <br />
-          <div *ngIf="address['image'] != ''">
+          <div *ngIf="address['image'] != null ">
             <label>Delete Image : </label>
             <!-- <input (change)="onSelect($event)" type="file" class="form-control"> -->
             &nbsp;<button

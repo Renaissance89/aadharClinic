@@ -16,6 +16,10 @@
 #disease{
   color: #F14209;
 }
+.img-fluid{
+  width:200px;
+  height: 200px
+}
 /* .card-img-top:hover{
   transform: scale(1.5);
 } */
