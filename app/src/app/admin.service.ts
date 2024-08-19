@@ -39,36 +39,67 @@ export class AdminService   implements OnInit{
   }
 
   addAttendance(id,title,day,end,pId){
-    const body={
-      id:id,
-      title:title,
-      day:day,
-      end:end
-    }
+    let matches = parseInt(title.replace(/[^0-9]/g, ""))
+    let body
+    if(Number.isNaN(matches)){
+      body={
+       id:id,
+       title:title,
+       day:day,
+       amount:0,
+       end:end
+     }
+
+   }else{
+      body={
+       id:id,
+       title:title,
+       day:day,
+       amount:title,
+       end:end
+     }
+   }
     console.log(this.url2+"/add/"+pId);
     return this.httpClient.post(this.url2+"/add/"+pId,body)
   }
 
-  payment(amount,day,pId){
-    const body={
-      amount:amount,
-      day:day
+  payment(id,title,day,end,pId){
+    let matches = parseInt(title.replace(/[^0-9]/g, ""))
+    let body
+    if(Number.isNaN(matches)){
+       body={
+        id:id,
+        title:title,
+        day:day,
+        amount:0,
+        end:end
+      }
+
+    }else{
+       body={
+        id:id,
+        title:title,
+        day:day,
+        amount:title,
+        end:end
+      }
     }
-    console.log(this.url3+"/add/"+pId);
-    return this.httpClient.post(this.url3+"/add/"+pId,body)
+
+    console.log(this.url2+"/add/"+pId);
+    return this.httpClient.post(this.url2+"/add/"+pId,body)
   }
 
   dayIncome(day){
     // const body={
     //   day:day
     // }
-    return this.httpClient.get(this.url3+"/dayIncome/"+day)
+    return this.httpClient.get(this.url2+"/dayIncome/"+day)
   }
   monthIncome(month){
     // const body={
     //   day:day
     // }
-    return this.httpClient.get(this.url3+"/monthIncome/"+month)
+    return this.httpClient.get(this.url2+"/monthIncome/"+month)
   }
 
   updateEndDate(pId,end){
@@ -85,8 +116,8 @@ export class AdminService   implements OnInit{
     return this.httpClient.get(this.url2+"/all/"+pId)
   }
 
-  deleteAttendance(title){
-    return this.httpClient.delete(this.url2+"/deleteAttendance/"+title)
+  deleteAttendance(id){
+    return this.httpClient.delete(this.url2+"/deleteAttendance/"+id)
   }
 
   signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,

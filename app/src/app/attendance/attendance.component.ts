@@ -43,6 +43,7 @@ goBack() {
     // }, 1500);
 
     this.dateArray = this.dateArray.map((person) => ({
+      id:person.id,
       title: person.title,
       start: person.day,
       end:person.end
@@ -246,7 +247,7 @@ goBack() {
 
       // let amount=matches
        this.adminservice
-       .payment(matches,startE, this.id)
+       .addAttendance(eId, title, startE, endE, this.id)
        .subscribe((response) => {
          if (response['status'] == 'success') {
            this.toastr.success('payment successful', '', { progressBar: true });
@@ -287,7 +288,7 @@ goBack() {
     ) {
       clickInfo.event.remove();
       this.adminservice
-        .deleteAttendance(clickInfo.event.title)
+        .deleteAttendance(clickInfo.event.id)
         .subscribe((response) => {
           if (response['status'] == 'success') {
             this.toastr.error('Record Deleted', '', { progressBar: true });
