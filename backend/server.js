@@ -9,6 +9,7 @@ const routerPatient = require('./routes/patient')
 const routerAdmin = require('./routes/admin')
 const routerReview = require('./routes/review')
 const routerAttendance = require('./routes/attendance')
+const routerPayment = require('./routes/payment')
 
 
 const app = express()
@@ -70,7 +71,7 @@ app.use('/patient', routerPatient)
  app.use('/admin',routerAdmin)
  app.use('/review',routerReview)
  app.use('/attendance',routerAttendance)
-// app.use('/contactus',routerContactus)
+app.use('/payment',routerPayment)
 
 
 app.listen(3000, '0.0.0.0', () => {

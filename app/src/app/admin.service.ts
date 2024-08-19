@@ -21,6 +21,8 @@ export class AdminService   implements OnInit{
 
   url2 = 'http://localhost:3000/attendance'
 
+   url3 = 'http://localhost:3000/payment'
+
 
   constructor(
     private httpClient: HttpClient,
@@ -45,6 +47,22 @@ export class AdminService   implements OnInit{
     }
     console.log(this.url2+"/add/"+pId);
     return this.httpClient.post(this.url2+"/add/"+pId,body)
+  }
+
+  payment(amount,day,pId){
+    const body={
+      amount:amount,
+      day:day
+    }
+    console.log(this.url3+"/add/"+pId);
+    return this.httpClient.post(this.url3+"/add/"+pId,body)
+  }
+
+  dayIncome(day){
+    // const body={
+    //   day:day
+    // }
+    return this.httpClient.get(this.url3+"/dayIncome/"+day)
   }
 
   updateEndDate(pId,end){

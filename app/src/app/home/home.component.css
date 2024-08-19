@@ -2,6 +2,7 @@
 .info-green { background-image: linear-gradient(45deg,#004b91,#78cc37); }
 .info-brown { background-image: linear-gradient(45deg,#ee0979,#ff6a00); }
 .info-blue { background-image: linear-gradient(45deg,#9b3cb7,#ff396f); }
+.info-lightblue { background-image: linear-gradient(45deg,#15b3b6,#b639ff); }
 
 .info {
   position: relative;

@@ -32,6 +32,7 @@ goBack() {
 }
   totalTreamentDays;
   presentDays;
+  regex;
 
   // INITIAL_EVENTS: EventSourceInput;
   showEvents() {
@@ -99,9 +100,9 @@ goBack() {
     // this.activatedRoute.queryParamMap.subscribe(params=>this.dateArray=params.getAll('words'));
     // this.activatedRoute.queryParamMap.subscribe(params=>this.dateArray=params.getAll('words').map((x)=>({title:"p",start:x}))).unsubscribe()
 
-    this.getData();
+    //this.getData();
     //----------------------------
-    this.getAttendance();
+   // this.getAttendance();
     this.calculateDays();
   }
   calculateDays() {
@@ -230,13 +231,32 @@ goBack() {
         end: endE,
         allDay: selectInfo.allDay,
       });
+      
+    let matches = parseInt(title.replace(/[^0-9]/g, ""))
+
+    if(Number.isNaN(matches)){
       this.adminservice
-        .addAttendance(eId, title, startE, endE, this.id)
-        .subscribe((response) => {
-          if (response['status'] == 'success') {
-            this.toastr.success('Attendace added', '', { progressBar: true });
-          }
-        });
+      .addAttendance(eId, title, startE, endE, this.id)
+      .subscribe((response) => {
+        if (response['status'] == 'success') {
+          this.toastr.success('Attendace added', '', { progressBar: true });
+        }
+      });
+  }else{
+
+      // let amount=matches
+       this.adminservice
+       .payment(matches,startE, this.id)
+       .subscribe((response) => {
+         if (response['status'] == 'success') {
+           this.toastr.success('payment successful', '', { progressBar: true });
+         }
+       });
+
+  }
+    
+
+
 
         if(title == "a"){
           // const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length

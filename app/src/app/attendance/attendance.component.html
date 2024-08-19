@@ -7,7 +7,12 @@
 </button>
     <div class='demo-app-sidebar'>
       <div class='demo-app-sidebar-section'>
-        <button  class="btn btn-outline-success" (click)="goBack()">back</button>
+        <div class="nav-btn"> 
+          <button  class="btn btn-outline-success" (click)="goBack()">back</button>
+          <a class="btn  btn-outline-success" routerLink="/home"> home </a>
+        </div>
+
+
         <h2>Instructions</h2>
         <ul>
           <li>Select dates and you will be prompted to create a new event</li>
