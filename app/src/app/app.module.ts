@@ -34,6 +34,7 @@ import { AttendanceComponent } from './attendance/attendance.component';
 //import {SingleMediaPlayer} from './single-media-player';
 //calender
 import { FullCalendarModule } from '@fullcalendar/angular';
+import { ReferralComponent } from './referral/referral.component';
  
 
 @NgModule({
@@ -47,6 +48,7 @@ import { FullCalendarModule } from '@fullcalendar/angular';
     TreatmentChildComponent,
     ReviewComponent,
     AttendanceComponent,
+    ReferralComponent,
    // SingleMediaPlayer
   ],
   imports: [

@@ -382,6 +382,21 @@
           name="History"
         ></textarea>
       </div>
+      <div class="form-group" *ngIf='this.vName != "update" '>
+        <label for="Referrer">Referred By</label>
+        <select
+          class="form-control"
+          id="Referrer"
+          name="Referrer"
+          [(ngModel)]="referrer"
+        >
+        <option value="-1"></option>
+          <option *ngFor="let item of persons let i = index">
+            {{ item.name }}
+          </option>
+        </select>
+        <br />
+      </div>
       <!-- <div class="form-group">
                 <input (change)="onSelect($event)" type="file" class="form-control">
                 <br>

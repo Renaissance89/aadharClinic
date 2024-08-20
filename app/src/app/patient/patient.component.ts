@@ -14,6 +14,7 @@ import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 })
 export class PatientComponent implements OnInit {
 [x: string]: any;
+persons=[]
   // ngOnInit(): void {
   //   throw new Error('Method not implemented.');
   // }
@@ -44,7 +45,7 @@ export class PatientComponent implements OnInit {
   //   review:"";
   //   Points:string;
   // }
-
+  refferId:any;
   Name: string = '';
   treatmentType = '';
   Address = '';
@@ -73,6 +74,7 @@ export class PatientComponent implements OnInit {
   other = false;
   startDate: any;
   endDate: any;
+  referrer:any;
 
   itemName: boolean = false;
   // Treatment: string[];
@@ -192,7 +194,7 @@ export class PatientComponent implements OnInit {
   no = 1;
 
   ngOnInit(): void {
-
+    this.getAll()
     if (this.pid > 0) {
       this.vName = 'update';
       this.adminService.getId(this.pid).subscribe((response) => {
@@ -224,6 +226,7 @@ export class PatientComponent implements OnInit {
             this.Phone = this.user['Phone'];
             this.startDate = this.user['startDate'];
             this.endDate = this.user['endDate'];
+
           }
 
           this.treatmentPlan.forEach((f) =>
@@ -393,6 +396,8 @@ export class PatientComponent implements OnInit {
       }else if (this.startDate > this.endDate) {
         this.toastr.error("end date must be greater than start date ")
       }  else {
+       this.refferId= this.refferId=this.persons.filter(e=>e.name == this.referrer)[0].rId
+        console.log("rid",this.refferId);
         this.adminService
           .signup(
             this.Name,
@@ -412,7 +417,8 @@ export class PatientComponent implements OnInit {
             this.Points,
             this.Phone,
             this.startDate,
-            this.endDate
+            this.endDate,
+            this.refferId
           )
           .subscribe((response) => {
             if (response['status'] == 'success') {
@@ -577,6 +583,18 @@ export class PatientComponent implements OnInit {
     } else {
       return `with: ${reason}`;
     }
+  }
+
+  getAll() {
+    this.adminService.getPersonsList()
+    .subscribe((response)=>{
+      if (response['status'] == 'success') {
+        this.persons=response["data"]
+        console.log(this.persons,"hi");
+      }
+
+    })
+    
   }
 }
 

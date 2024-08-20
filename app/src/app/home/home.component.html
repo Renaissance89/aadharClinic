@@ -26,12 +26,14 @@
       <span>{{ count }}</span>
     </div>
   </div>
-  <div class="col-md-3">
-    <div class="info info-lightblue">
-      <div class="header">Todays Income</div>
-      <span>{{ todaysIncome }}</span>
+
+    <div class="col-md-3">
+      <a [routerLink]="['/referral']">
+        <div class="info info-golden">
+          <div class="header">Referral</div>
+        </div>
+      </a>
     </div>
-  </div>
   <div class="col-md-3">
     <div class="info info-darkblue">
       <div class="header">Monthly Income</div>
@@ -46,6 +48,12 @@
           class="form-control"
         />
       </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="info info-lightblue">
+      <div class="header">Todays Income</div>
+      <span>{{ todaysIncome }}</span>
     </div>
   </div>
 </div>

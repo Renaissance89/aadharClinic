@@ -21,7 +21,7 @@ export class AdminService   implements OnInit{
 
   url2 = 'http://localhost:3000/attendance'
 
-   url3 = 'http://localhost:3000/payment'
+   url3 = 'http://localhost:3000/referrer'
 
 
   constructor(
@@ -122,7 +122,7 @@ export class AdminService   implements OnInit{
 
   signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
      day1: string, time: string,time1: string,date: string,session: string,review: string
-     ,History: string,points: string,Phone: number,startDate:Date,endDate:Date) {
+     ,History: string,points: string,Phone: number,startDate:Date,endDate:Date,rId) {
     const body = {
       Name:Name,
       Address:Address,
@@ -142,20 +142,24 @@ export class AdminService   implements OnInit{
       Phone:Phone,
       startDate:startDate,
       endDate:endDate,
+      rId:rId
     }
 
     return this.httpClient.post(this.url + "/signup", body, this.httpOptions)
   }
 
-  signup1(Name: string,Age:Number) {
+  referrerSignup(Name: string) {
    const body = {
      Name:Name,
-     Age:Age,
-
    }
 
-   return this.httpClient.post(this.url + "/signup1", body,this.httpOptions)
+   return this.httpClient.post(this.url3 + "/add", body,this.httpOptions)
  }
+
+ getPersonsList() {
+
+  return this.httpClient.get(this.url3 + "/all",this.httpOptions)
+}
 
  getReview(id){
   return this.httpClient.get(this.url1+"/before/"+id,this.httpOptions)
@@ -266,6 +270,10 @@ export class AdminService   implements OnInit{
 
   deletePatient(id){
     return this.httpClient.delete(this.url + `/delete/${id}`, this.httpOptions)
+  }
+
+  deleteReferral(id){
+    return this.httpClient.delete(this.url3 + `/deleteReferral/${id}`, this.httpOptions)
   }
 
   updatePatient(id,Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,

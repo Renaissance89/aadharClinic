@@ -41,11 +41,11 @@ router.post('/deleteImage/:id', (request, response) => {
 
 router.post('/signup', (request, response) => {
   const {Name, Age, Address, Disease, Treatment, Treatment_Plan, day,
-    day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate}  = request.body
+    day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate,rId}  = request.body
     const statement = `insert into patient (Name, Age,Address , Disease, Treatment,Treatment_Plan,day,day1,time,time1,date,session,
-      review,History,Points,Phone,startDate,endDate) values(
+      review,History,Points,Phone,startDate,endDate,rId) values(
       '${Name}', '${Age}', '${Address}', '${Disease}', '${Treatment}', '${Treatment_Plan}', '${day}', '${day1}', '${time}',
-       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}")`
+       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}","${rId}")`
 
 
   
@@ -96,9 +96,19 @@ router.post('/signup', (request, response) => {
   //    })
   //  })
 
+  //  router.get('/patientData', ( request,response) => {
+  //   // const userId = request.body.userId
+  //   const statement = ` select  * from patient `
+  //    // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
+  //    //         on a.id = u.id  where a.id = ${request.userId} `
+  //    db.query(statement, (error, dbResult) => {
+  //      response.send(utils.createResult(error, dbResult))
+  //    })
+  //  })
+
    router.get('/patientData', ( request,response) => {
     // const userId = request.body.userId
-    const statement = ` select  * from patient `
+    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,endDate,r.name as Name FROM patient p left JOIN referral r ON p.rId = r.rId; `
      // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
      //         on a.id = u.id  where a.id = ${request.userId} `
      db.query(statement, (error, dbResult) => {

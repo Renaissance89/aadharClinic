@@ -9,8 +9,8 @@ const routerPatient = require('./routes/patient')
 const routerAdmin = require('./routes/admin')
 const routerReview = require('./routes/review')
 const routerAttendance = require('./routes/attendance')
-const routerPayment = require('./routes/payment')
-
+// const routerPayment = require('./routes/payment')
+const routerReferrer = require('./routes/referrer')
 
 const app = express()
 app.use(cors('*'))
@@ -71,7 +71,8 @@ app.use('/patient', routerPatient)
  app.use('/admin',routerAdmin)
  app.use('/review',routerReview)
  app.use('/attendance',routerAttendance)
-app.use('/payment',routerPayment)
+// app.use('/payment',routerPayment)
+app.use('/referrer',routerReferrer)
 
 
 app.listen(3000, '0.0.0.0', () => {

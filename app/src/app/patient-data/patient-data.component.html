@@ -221,7 +221,7 @@
         <hr />
         <div class="card-body">
           <span id="treatment"
-            ><b id="treatment">Name :</b> {{ address["Name"] }}</span
+            ><b id="treatment">Name :</b> {{ address["name"] }}</span
           >
           <br />
           <span><b>Address :</b> {{ address["Address"] }}</span>
@@ -270,6 +270,7 @@
           <br />
           <span>history : {{ address["History"] }}</span>
           <br />
+          <span>reffered by : {{ address["Name"] }}</span>
           <!-- <span *ngIf="totalTreatmentDays"><b>totalTreatmentDays : </b>{{totalTreatmentDays}}</span>
           <br>
           <span *ngIf="presentDays"><b>presentDays : </b>{{presentDays}}</span>
