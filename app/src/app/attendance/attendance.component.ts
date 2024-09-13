@@ -27,9 +27,14 @@ import listPlugin from '@fullcalendar/list';
   styleUrls: ['./attendance.component.css'],
 })
 export class AttendanceComponent implements OnInit {
-goBack() {
-  this.router.navigate(['/patient-data'], { queryParams: { totalTreamentDays: this.totalTreamentDays, presentDays: this.presentDays } });
-}
+  goBack() {
+    this.router.navigate(['/patient-data'], {
+      queryParams: {
+        totalTreamentDays: this.totalTreamentDays,
+        presentDays: this.presentDays,
+      },
+    });
+  }
   totalTreamentDays;
   presentDays;
   regex;
@@ -37,22 +42,22 @@ goBack() {
   // INITIAL_EVENTS: EventSourceInput;
   showEvents() {
     // setTimeout(() => {
-      this.adminservice.getAtttendance(this.id).subscribe((response) => {
-        this.dateArray = response['data'];
-      });
+    this.adminservice.getAtttendance(this.id).subscribe((response) => {
+      this.dateArray = response['data'];
+    });
     // }, 1500);
 
     this.dateArray = this.dateArray.map((person) => ({
-      id:person.id,
+      id: person.id,
       title: person.title,
       start: person.day,
-      end:person.end
+      end: person.end,
     }));
     // console.log(this.dateArray);
-    this.presentDays= this.dateArray.filter((word) => word.title.includes('p')).length
-   //calculate abset days
-
-
+    this.presentDays = this.dateArray.filter((word) =>
+      word.title.includes('p')
+    ).length;
+    //calculate abset days
 
     // this.dateArray.forEach(element => {
     //   this.calendarOptions={
@@ -66,16 +71,19 @@ goBack() {
     };
   }
 
-  updateEndDate(){
-    const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length
+  updateEndDate() {
+    const absentDays = this.dateArray.filter((word) =>
+      word.title.includes('a')
+    ).length;
     const result = new Date(this.endDate);
-    this.endDate=new Date(this.endDate)
-    console.log(result,"before");
+    this.endDate = new Date(this.endDate);
+    console.log(result, 'before');
     this.endDate.setDate(result.getDate() + absentDays);
-    this.endDate = this.formatDate(this.endDate)
+    this.endDate = this.formatDate(this.endDate);
     console.log(this.endDate);
 
-    this.adminservice.updateEndDate(this.endDate,this.id)
+    this.adminservice
+      .updateEndDate(this.endDate, this.id)
       .subscribe((response) => {
         if (response['status'] == 'success') {
           this.toastr.success('Attendace added', '', { progressBar: true });
@@ -85,7 +93,7 @@ goBack() {
 
   formatDate(date: Date): string {
     return date.toISOString().split('T')[0];
-}
+  }
 
   eventGuid = 0;
   id: any;
@@ -93,6 +101,8 @@ goBack() {
   TODAY_STR = new Date().toISOString().replace(/T.*$/, ''); // YYYY-MM-DD of today
   startDate = this.activatedRoute.snapshot.queryParams['start'];
   endDate = this.activatedRoute.snapshot.queryParams['end'];
+  rAmount=this.activatedRoute.snapshot.queryParams['rAmount'];
+  rId=this.activatedRoute.snapshot.queryParams['rId'];
   iTitle: any = '';
   iStart: any = null;
 
@@ -103,12 +113,12 @@ goBack() {
 
     //this.getData();
     //----------------------------
-   // this.getAttendance();
+    // this.getAttendance();
     this.calculateDays();
   }
   calculateDays() {
-    let date1=new Date(this.startDate)
-    let date2=new Date(this.endDate)
+    let date1 = new Date(this.startDate);
+    let date2 = new Date(this.endDate);
     // this.endDate = this.formatDate(this.endDate)
     let Difference_In_Time = date2.getTime() - date1.getTime();
 
@@ -119,8 +129,7 @@ goBack() {
     );
     console.log(this.dateArray);
 
-   console.log(this.presentDays);
-
+    console.log(this.presentDays);
   }
 
   getData() {
@@ -232,51 +241,66 @@ goBack() {
         end: endE,
         allDay: selectInfo.allDay,
       });
-      
-    let matches = parseInt(title.replace(/[^0-9]/g, ""))
 
-    if(Number.isNaN(matches)){
-      this.adminservice
-      .addAttendance(eId, title, startE, endE, this.id)
-      .subscribe((response) => {
-        if (response['status'] == 'success') {
-          this.toastr.success('Attendace added', '', { progressBar: true });
-        }
-      });
-  }else{
+      let matches = parseInt(title.replace(/[^0-9]/g, ''));
 
-      // let amount=matches
-       this.adminservice
-       .addAttendance(eId, title, startE, endE, this.id)
-       .subscribe((response) => {
-         if (response['status'] == 'success') {
-           this.toastr.success('payment successful', '', { progressBar: true });
-         }
-       });
+      if (Number.isNaN(matches)) {
+        this.adminservice
+          .addAttendance(eId, title, startE, endE, this.id)
+          .subscribe((response) => {
+            if (response['status'] == 'success') {
+              this.toastr.success('Attendace added', '', { progressBar: true });
+            }
+          });
+      } else {
+        // let amount=matches
+       // let amount = parseInt(title.replace(/[^0-9]/g, ''));
+        // if (amount > 0) {
+          if(matches>0 && this.rId>0){
+            this.rAmount=parseInt(this.rAmount);
+            matches>0?this.rAmount = this.rAmount + (matches*10/100):this.rAmount;
+           // this.rAmount = this.rAmount + this.rAmount / 10;
+            this.adminservice
+              .updateAmount(this.rId, this.rAmount)
+              .subscribe((response) => {
+                if (response['status'] == 'success') {
+                  this.toastr.success('referrer amount updated', '', {
+                    progressBar: true,
+                  });
+                }
+              });
+          }
 
-  }
-    
-
-
-
-        if(title == "a"){
-          // const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length
-          const result = new Date(this.endDate);
-          this.endDate=new Date(this.endDate)
-          console.log(result,"before");
-          this.endDate.setDate(result.getDate() + 1);
-          this.endDate = this.formatDate(this.endDate)
-          console.log(this.endDate);
-      
-          this.adminservice.updateEndDate(this.id,this.endDate)
+        // } else {
+          this.adminservice
+            .addAttendance(eId, title, startE, endE, this.id)
             .subscribe((response) => {
               if (response['status'] == 'success') {
-                this.toastr.warning('endDateUpdated', '', { progressBar: true });
+                this.toastr.success('payment successful', '', {
+                  progressBar: true,
+                });
               }
             });
-        }
+        // }
+      }
 
+      if (title == 'a') {
+        // const absentDays = this.dateArray.filter((word) => word.title.includes('a')).length
+        const result = new Date(this.endDate);
+        this.endDate = new Date(this.endDate);
+        console.log(result, 'before');
+        this.endDate.setDate(result.getDate() + 1);
+        this.endDate = this.formatDate(this.endDate);
+        console.log(this.endDate);
 
+        this.adminservice
+          .updateEndDate(this.id, this.endDate)
+          .subscribe((response) => {
+            if (response['status'] == 'success') {
+              this.toastr.warning('endDateUpdated', '', { progressBar: true });
+            }
+          });
+      }
     }
   }
 
@@ -294,22 +318,22 @@ goBack() {
             this.toastr.error('Record Deleted', '', { progressBar: true });
           }
         });
-        if(clickInfo.event.title == "a"){
-          const result = new Date(this.endDate);
-          this.endDate=new Date(this.endDate)
-          console.log(result,"before");
-          this.endDate.setDate(result.getDate() - 1);
-          this.endDate = this.formatDate(this.endDate)
-          console.log(this.endDate);
-      
-          this.adminservice.updateEndDate(this.id,this.endDate)
-            .subscribe((response) => {
-              if (response['status'] == 'success') {
-                this.toastr.warning('endDateUpdated', '', { progressBar: true });
-              }
-            });
-        }
+      if (clickInfo.event.title == 'a') {
+        const result = new Date(this.endDate);
+        this.endDate = new Date(this.endDate);
+        console.log(result, 'before');
+        this.endDate.setDate(result.getDate() - 1);
+        this.endDate = this.formatDate(this.endDate);
+        console.log(this.endDate);
 
+        this.adminservice
+          .updateEndDate(this.id, this.endDate)
+          .subscribe((response) => {
+            if (response['status'] == 'success') {
+              this.toastr.warning('endDateUpdated', '', { progressBar: true });
+            }
+          });
+      }
     }
   }
 

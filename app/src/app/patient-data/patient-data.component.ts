@@ -218,7 +218,7 @@ export class PatientDataComponent implements OnInit {
     //  console.log(event);
     this.router.navigate(['/review'], { queryParams: { name: name } });
   }
-  attendance(id: any, start, end) {
+  attendance(id: any, start, end,rId,rAmount) {
     this.adminservice.getAtttendance(id).subscribe((response) => {
       this.attendanceData = response['data'];
     });
@@ -227,7 +227,7 @@ export class PatientDataComponent implements OnInit {
 
     // const options = {queryParams: {words: arrayOfValues}};
     this.router.navigate(['/attendance'], {
-      queryParams: { id: id, start: start, end: end },
+      queryParams: { id: id, start: start, end: end, rId:rId, rAmount:rAmount},
     });
   }
   getAttendance(id) {}

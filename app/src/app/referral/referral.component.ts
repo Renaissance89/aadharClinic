@@ -22,21 +22,55 @@ export class ReferralComponent implements OnInit {
     private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.getAll()
+
+   this.id1= this.activatedRoute.snapshot.queryParams["id"];
+    if(this.id1>0){
+      this.adminService.getPersonsList()
+      .subscribe((response)=>{
+        if (response['status'] == 'success') {
+          this.toastr.success('list fetched', '', { progressBar: true });
+          this.persons=response["data"]
+          this.name=this.persons.filter(e=>e.rId == this.id1)
+          .map(e=>e.name)[0]
+        }
+  
+      })
+
+    }else{
+      this.getAll();
+    }
+    
+    //this.persons
   }
 
   onSignup() {
-    if (this.name.length == 0) {
-      this.toastr.error('name is mandatory');
+    if(this.id1>0){
+      if (this.name.length == 0) {
+        this.toastr.error('name is mandatory');
+      }else{
+        this.adminService.updateReferrer(this.id1,this.name)
+        .subscribe((response) => {
+          if (response['status'] == 'success') {
+            this.toastr.success('person added', '', { progressBar: true });
+          }
+        });
+        window.location.reload()
+      }
     }else{
-      this.adminService.referrerSignup(this.name)
-      .subscribe((response) => {
-        if (response['status'] == 'success') {
-          this.toastr.success('person added', '', { progressBar: true });
-        }
-      });
+      if (this.name.length == 0) {
+        this.toastr.error('name is mandatory');
+      }else{
+        this.adminService.referrerSignup(this.name)
+        .subscribe((response) => {
+          if (response['status'] == 'success') {
+            this.toastr.success('person added', '', { progressBar: true });
+          }
+        });
+        window.location.reload()
+      }
     }
-  window.location.reload()
+
+
   }
 
   getAll() {
@@ -54,6 +88,8 @@ export class ReferralComponent implements OnInit {
 
   onEdit(person) {
     this.router.navigate(['/referral'], {queryParams: {id: person['rId']}})
+    setTimeout(()=>{window.location.reload()},1000)
+    
   }
 
   onDelete(person){

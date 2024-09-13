@@ -40,6 +40,29 @@ router.delete('/deleteReferral/:id',(request,response)=>{
     })
 })
 
+router.put('/updateReferral/:id',(request,response)=>{
+  const {id}= request.params
+  const {name} = request.body
+  const statement = `update  referral set name='${name}' where rId = '${id}'`
+  console.log(statement);
+
+  db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult))
+    })
+})
+
+router.put('/updateAmount/:id',(request,response)=>{
+  const {id}= request.params
+  const {amount} = request.body
+  const statement = `update  referral set amount='${amount}' where rId = '${id}'`
+  console.log(statement);
+
+  db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult))
+    })
+})
+
+
 
 
 

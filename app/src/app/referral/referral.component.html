@@ -15,8 +15,8 @@
           [(ngModel)]="name"
           type="text"
           class="form-control"
-          name="Name"
-          id="Name"
+          name="name"
+          id="name"
           Name
         />
       </div>
@@ -25,7 +25,7 @@
   <div class="row">
     <div class="col-md-12">
       <div class="form-group">
-        <button type="submit" (click)="onSignup()"class="btn btn-info">submit</button>
+        <button type="submit" (click)="onSignup()"class="btn btn-info">{{id1>0?"Edit":"Add"}}</button>
         <!-- <button type="submit" class="btn btn-info" (click)="onUpdate()">Submit</button> -->
       </div>
     </div>
@@ -54,7 +54,7 @@
             <td>{{persons[index].amount}}</td>
             <td>
               <button (click)="onEdit(person)" style="margin-left: 10px;" class="btn btn-warning btn-sm">Edit</button>
-              <button style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
+              <button *ngIf="persons[index].amount==0" style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
             </td>
           </tr>
         </tbody>

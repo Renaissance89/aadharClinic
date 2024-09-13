@@ -111,6 +111,21 @@ export class AdminService   implements OnInit{
 
   }
 
+  
+  updateAmount(id,amount){
+    const body={
+      amount:amount
+    }
+    return this.httpClient.put(this.url3 + `/updateAmount/${id}`,body)
+  }
+
+  updateReferrer(id,name){
+    const body={
+      name:name
+    }
+    return this.httpClient.put(this.url3 + `/updateReferral/${id}`,body)
+  }
+
   getAtttendance(pId){
     console.log(this.url2+"/all/"+pId);
     return this.httpClient.get(this.url2+"/all/"+pId)
