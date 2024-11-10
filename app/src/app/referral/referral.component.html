@@ -19,6 +19,18 @@
           id="name"
           Name
         />
+        <br>
+        <label for="percentage">percentage</label>
+        <input
+          required
+          autofocus=""
+          [(ngModel)]="percentage"
+          type="text"
+          class="form-control"
+          name="percentage"
+          id="percentage"
+          percentage
+        />
       </div>
     </div>
   </div>
@@ -44,6 +56,7 @@
             <th>No</th>
             <th>Name</th>
             <th>Amount</th>
+            <th>Percentage</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -52,9 +65,12 @@
             <td>{{index +1}}</td>
             <td>{{persons[index].name}}</td>
             <td>{{persons[index].amount}}</td>
+            <td>{{persons[index].percentage}}</td>
             <td>
               <button (click)="onEdit(person)" style="margin-left: 10px;" class="btn btn-warning btn-sm">Edit</button>
-              <button *ngIf="persons[index].amount==0" style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
+              <!-- <button *ngIf="persons[index].amount==0" style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button> -->
+              <button style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
+
             </td>
           </tr>
         </tbody>

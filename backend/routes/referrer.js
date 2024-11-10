@@ -7,8 +7,8 @@ const { start } = require('repl')
 const router = express.Router()
 
 router.post('/add',(request,response)=>{
-    const {Name}  = request.body
-    const statement = `insert into referral(name,amount) values('${Name}','${0}')`
+    const {Name,percentage}  = request.body
+    const statement = `insert into referral(name,amount,percentage) values('${Name}','${0}','${percentage}')`
 
     db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult))
@@ -16,6 +16,14 @@ router.post('/add',(request,response)=>{
 })
 router.get('/all',(request,response)=>{
     const statement = `select * from referral `
+  
+    db.query(statement, (error, dbResult) => {
+        response.send(utils.createResult(error, dbResult))
+      })
+  })
+  router.get('/percentage/:rId',(request,response)=>{
+    const {rId}= request.params;
+    const statement = `select rId,percentage from referral where rId=${rId}`
   
     db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult))
@@ -42,8 +50,8 @@ router.delete('/deleteReferral/:id',(request,response)=>{
 
 router.put('/updateReferral/:id',(request,response)=>{
   const {id}= request.params
-  const {name} = request.body
-  const statement = `update  referral set name='${name}' where rId = '${id}'`
+  const {name,percentage} = request.body
+  const statement = `update  referral set name='${name}', percentage='${percentage}' where rId = '${id}'`
   console.log(statement);
 
   db.query(statement, (error, dbResult) => {
@@ -61,6 +69,19 @@ router.put('/updateAmount/:id',(request,response)=>{
       response.send(utils.createResult(error, dbResult))
     })
 })
+
+
+router.put('/updatePercentageAmount/:id',(request,response)=>{
+  const {id}= request.params
+  const {percentage} = request.body
+  const statement = `update  referral set percentage='${percentage}' where rId = '${id}'`
+  console.log(statement);
+
+  db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult))
+    })
+})
+
 
 
 

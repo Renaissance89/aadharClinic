@@ -16,6 +16,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
+import { cl } from '@fullcalendar/core/internal-common';
 // import { cl, s } from '@fullcalendar/core/internal-common';
 // import { title } from 'process';
 // import { start } from 'repl';
@@ -105,6 +106,7 @@ export class AttendanceComponent implements OnInit {
   rId=this.activatedRoute.snapshot.queryParams['rId'];
   iTitle: any = '';
   iStart: any = null;
+  percentage;
 
   ngOnInit(): void {
     this.id = this.activatedRoute.snapshot.queryParams['id'];
@@ -115,6 +117,10 @@ export class AttendanceComponent implements OnInit {
     //----------------------------
     // this.getAttendance();
     this.calculateDays();
+    this.adminservice.getPercentage(this.rId).subscribe((response)=>{
+      this.percentage=response['data'][0]["percentage"]
+      console.log("Percentage ---------",this.percentage);
+    })
   }
   calculateDays() {
     let date1 = new Date(this.startDate);
@@ -136,6 +142,7 @@ export class AttendanceComponent implements OnInit {
     this.adminservice.getId(this.id).subscribe((response) => {
       const data = response['data'];
     });
+
   }
   calendarVisible = true;
   defaultVisible = true;
@@ -258,7 +265,7 @@ export class AttendanceComponent implements OnInit {
         // if (amount > 0) {
           if(matches>0 && this.rId>0){
             this.rAmount=parseInt(this.rAmount);
-            matches>0?this.rAmount = this.rAmount + (matches*10/100):this.rAmount;
+            matches>0?this.rAmount = this.rAmount + (matches*this.percentage/100):this.rAmount;
            // this.rAmount = this.rAmount + this.rAmount / 10;
             this.adminservice
               .updateAmount(this.rId, this.rAmount)

@@ -13,6 +13,7 @@ export class ReferralComponent implements OnInit {
 
   name:string;
   id1;
+  percentage;
   persons:any=[];
 
   constructor(    private router: Router,
@@ -32,6 +33,8 @@ export class ReferralComponent implements OnInit {
           this.persons=response["data"]
           this.name=this.persons.filter(e=>e.rId == this.id1)
           .map(e=>e.name)[0]
+          this.percentage=this.persons.filter(e=>e.rId == this.id1)
+          .map(e=>e.percentage)[0]
         }
   
       })
@@ -47,8 +50,10 @@ export class ReferralComponent implements OnInit {
     if(this.id1>0){
       if (this.name.length == 0) {
         this.toastr.error('name is mandatory');
+      }else if(this.percentage.length == 0){
+        this.toastr.error('percentage is mandatory');
       }else{
-        this.adminService.updateReferrer(this.id1,this.name)
+        this.adminService.updateReferrer(this.id1,this.name,this.percentage)
         .subscribe((response) => {
           if (response['status'] == 'success') {
             this.toastr.success('person added', '', { progressBar: true });
@@ -59,8 +64,10 @@ export class ReferralComponent implements OnInit {
     }else{
       if (this.name.length == 0) {
         this.toastr.error('name is mandatory');
+      }else if(this.percentage.length == 0){
+        this.toastr.error('percentage is mandatory');
       }else{
-        this.adminService.referrerSignup(this.name)
+        this.adminService.referrerSignup(this.name,this.percentage)
         .subscribe((response) => {
           if (response['status'] == 'success') {
             this.toastr.success('person added', '', { progressBar: true });

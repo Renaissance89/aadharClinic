@@ -119,11 +119,19 @@ export class AdminService   implements OnInit{
     return this.httpClient.put(this.url3 + `/updateAmount/${id}`,body)
   }
 
-  updateReferrer(id,name){
+  updateReferrer(id,name,percentage){
     const body={
-      name:name
+      name:name,
+      percentage:percentage
     }
     return this.httpClient.put(this.url3 + `/updateReferral/${id}`,body)
+  }
+
+  updateReferrerPercentage(id,percentage){
+    const body={
+      name:percentage
+    }
+    return this.httpClient.put(this.url3 + `/updatePercentageAmount/${id}`,body)
   }
 
   getAtttendance(pId){
@@ -163,9 +171,10 @@ export class AdminService   implements OnInit{
     return this.httpClient.post(this.url + "/signup", body, this.httpOptions)
   }
 
-  referrerSignup(Name: string) {
+  referrerSignup(Name: string,percentage) {
    const body = {
      Name:Name,
+     percentage:percentage
    }
 
    return this.httpClient.post(this.url3 + "/add", body,this.httpOptions)
@@ -290,6 +299,12 @@ export class AdminService   implements OnInit{
   deleteReferral(id){
     return this.httpClient.delete(this.url3 + `/deleteReferral/${id}`, this.httpOptions)
   }
+
+  getPercentage(rId){
+    // console.log(this.url2+"/all/"+pId);
+    return this.httpClient.get(this.url3+`/percentage/${rId}`)
+  }
+
 
   updatePatient(id,Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
     day1: string, time: string,time1: string,date: string,session: string,review: string
