@@ -396,8 +396,12 @@ persons=[]
       }else if (this.startDate > this.endDate) {
         this.toastr.error("end date must be greater than start date ")
       }  else {
+        if(this.referrer === undefined){
+        this.refferId=0;
+        }else{
        this.refferId= this.refferId=this.persons.filter(e=>e.name == this.referrer)[0].rId
         console.log("rid",this.refferId);
+        }
         this.adminService
           .signup(
             this.Name,
