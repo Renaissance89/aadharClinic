@@ -15,6 +15,10 @@ export class ReferralComponent implements OnInit {
   id1;
   percentage;
   persons:any=[];
+  referrer:any;
+
+  month:any;
+  monthIncome:number=0;
 
   constructor(    private router: Router,
     private toastr: ToastrService,
@@ -111,6 +115,16 @@ export class ReferralComponent implements OnInit {
       // }
     })
 
+  }
+
+  getMonthlyIncome(){
+    console.log(this.month);
+    let id=this.persons.filter(x=> x.name == this.referrer).map(x=>x.rId)
+    this.adminService.monthIncomeReferrer(this.month,id[0]).subscribe((response) => {
+      this.monthIncome = response['data'][0]['count'];
+      if(this.monthIncome == null)
+        this.monthIncome=0
+    });
   }
 
 }

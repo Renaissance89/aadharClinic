@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, OnInit } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
+import { cl } from '@fullcalendar/core/internal-common';
 
 @Injectable({
   providedIn: 'root'
@@ -38,7 +39,7 @@ export class AdminService   implements OnInit{
     return this.httpClient.post(this.url + '/signin', body)
   }
 
-  addAttendance(id,title,day,end,pId){
+  addAttendance(id,title,day,end,pId,rId){
     let matches = parseInt(title.replace(/[^0-9]/g, ""))
     let body
     if(Number.isNaN(matches)){
@@ -56,7 +57,8 @@ export class AdminService   implements OnInit{
        title:title,
        day:day,
        amount:title,
-       end:end
+       end:end,
+       rId:rId
      }
    }
     console.log(this.url2+"/add/"+pId);
@@ -100,6 +102,14 @@ export class AdminService   implements OnInit{
     //   day:day
     // }
     return this.httpClient.get(this.url2+"/monthIncome/"+month)
+  }
+
+  monthIncomeReferrer(month,rId){
+    // const body={
+    //   day:day
+    // }
+    console.log(this.url3+"/monthIncomeReferrer/"+month+"/"+rId);
+    return this.httpClient.get(this.url3+"/monthIncomeReferrer/"+month+"/"+rId)
   }
 
   updateEndDate(pId,end){

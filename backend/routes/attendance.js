@@ -8,8 +8,8 @@ const router = express.Router()
 
 router.post('/add/:pId',(request,response)=>{
     const {pId}= request.params
-    const {id, title, day,amount, end}  = request.body
-    const statement = `insert into attendance(id,title,day,end,amount,pid) values('${id}', '${title}', (STR_TO_DATE('${day}', '%Y-%m-%dT%H:%i:%s')),(STR_TO_DATE('${end}', '%Y-%m-%dT%H:%i:%s')),'${amount}', '${pId}')`
+    const {id, title, day,amount, end,rId}  = request.body
+    const statement = `insert into attendance(id,title,day,end,amount,pid,rId) values('${id}', '${title}', (STR_TO_DATE('${day}', '%Y-%m-%dT%H:%i:%s')),(STR_TO_DATE('${end}', '%Y-%m-%dT%H:%i:%s')),'${amount}', '${pId}','${rId}')`
 
     db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult))
@@ -62,6 +62,7 @@ router.get("/monthIncome/:month", (request, response) => {
     end = request.params.month + "-31";
 
     const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+    console.log(statement);
 
     db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult));
@@ -71,7 +72,7 @@ router.get("/monthIncome/:month", (request, response) => {
       end = request.params.month + "-29";
 
       const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
-
+      
       db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult));
       });
@@ -88,6 +89,7 @@ router.get("/monthIncome/:month", (request, response) => {
     end = request.params.month + "-30";
 
     const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+    console.log(statement);
     db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult));
     });

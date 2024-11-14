@@ -253,7 +253,7 @@ export class AttendanceComponent implements OnInit {
 
       if (Number.isNaN(matches)) {
         this.adminservice
-          .addAttendance(eId, title, startE, endE, this.id)
+          .addAttendance(eId, title, startE, endE, this.id,this.rId)
           .subscribe((response) => {
             if (response['status'] == 'success') {
               this.toastr.success('Attendace added', '', { progressBar: true });
@@ -280,7 +280,7 @@ export class AttendanceComponent implements OnInit {
 
         // } else {
           this.adminservice
-            .addAttendance(eId, title, startE, endE, this.id)
+            .addAttendance(eId, title, startE, endE, this.id,this.rId)
             .subscribe((response) => {
               if (response['status'] == 'success') {
                 this.toastr.success('payment successful', '', {

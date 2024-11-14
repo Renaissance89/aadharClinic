@@ -78,6 +78,43 @@
     </div>
   </div>
   <br>
+  <div>
+    <div class="col-md-3">
+      <div class="info info-darkblue">
+        <div class="header">Monthly Income Of Referrer</div>
+        <label>Select Month</label>  
+        <div class="mb-2">
+          <input
+            type="month"
+            class="form-control"
+            [(ngModel)]="month"
+
+          />
+        </div>
+        <div class="form-group">
+          <label for="Referrer">Referred By</label>
+          <select
+            class="form-control"
+            id="Referrer"
+            name="Referrer"
+            [(ngModel)]="referrer"
+            (change)="getMonthlyIncome()"
+          >
+          <option value="-1"></option>
+            <option *ngFor="let item of persons let i = index">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+        <b>
+          <label for="">Income  </label> &nbsp;
+          <span>{{ monthIncome | number: '1.0-0' }}</span>
+        </b>
+
+        <br>
+      </div>
+    </div>
+  </div>
   <div class="row">
     <div class="nav-btn"> 
       <a class="btn  btn-outline-success" routerLink="/home"> home </a>

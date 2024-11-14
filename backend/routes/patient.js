@@ -52,6 +52,7 @@ router.post('/signup', (request, response) => {
     db.query(statement, (error, dbResult) => {
       // const result = utils.createResult(error, dbResult)
       // response.send(result)
+      console.log(error);
       response.send(utils.createResult(error, dbResult))
     })
   

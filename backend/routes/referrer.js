@@ -41,7 +41,7 @@ router.get('/all/:pId',(request,response)=>{
 router.delete('/deleteReferral/:id',(request,response)=>{
   const {id}= request.params
   const statement = `delete  from referral where rId = '${id}'`
-  console.log(statement);
+  // console.log(statement);
 
   db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult))
@@ -52,7 +52,7 @@ router.put('/updateReferral/:id',(request,response)=>{
   const {id}= request.params
   const {name,percentage} = request.body
   const statement = `update  referral set name='${name}', percentage='${percentage}' where rId = '${id}'`
-  console.log(statement);
+  // console.log(statement);
 
   db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult))
@@ -63,7 +63,7 @@ router.put('/updateAmount/:id',(request,response)=>{
   const {id}= request.params
   const {amount} = request.body
   const statement = `update  referral set amount='${amount}' where rId = '${id}'`
-  console.log(statement);
+  // console.log(statement);
 
   db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult))
@@ -82,6 +82,62 @@ router.put('/updatePercentageAmount/:id',(request,response)=>{
     })
 })
 
+
+router.get("/monthIncomeReferrer/:month/:rId", (request, response) => {
+  const { month,rId} = request.params;
+  const y = request.params.month.substring(0, 4);
+  const m = request.params.month.substring(5, 7);
+  let end;
+
+  const start = request.params.month + "-01";
+  if (
+    m == "01" ||
+    m == "03" ||
+    m == "05" ||
+    m == "07" ||
+    m == "08" ||
+    m == "10" ||
+    m == "12"
+  ) {
+    end = request.params.month + "-31";
+
+    const statement = `select sum(attendance.amount*referral.percentage/100) as count from attendance INNER JOIN referral ON attendance.rId = referral.rId where  attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY) and referral.rId=${rId};`;
+    // console.log(statement);
+
+    db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult));
+    });
+  } else if (m == "02") {
+    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+      end = request.params.month + "-29";
+
+      // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+      const statement = `select sum(attendance.amount*referral.percentage/100) as count from attendance INNER JOIN referral ON attendance.rId = referral.rId where  attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY) and referral.rId=${rId};`;
+      
+      db.query(statement, (error, dbResult) => {
+        response.send(utils.createResult(error, dbResult));
+      });
+    } else {
+      end = request.params.month + "-28";
+
+      // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+      const statement = `select sum(attendance.amount*referral.percentage/100) as count from attendance INNER JOIN referral ON attendance.rId = referral.rId where  attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY) and referral.rId=${rId};`;
+
+      db.query(statement, (error, dbResult) => {
+        response.send(utils.createResult(error, dbResult));
+      });
+    }
+  } else {
+    end = request.params.month + "-30";
+
+    // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+    const statement = `select sum(attendance.amount*referral.percentage/100) as count from attendance INNER JOIN referral ON attendance.rId = referral.rId where  attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY) and  referral.rId=${rId};`;
+    // console.log(statement);
+    db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult));
+    });
+  }
+});
 
 
 
