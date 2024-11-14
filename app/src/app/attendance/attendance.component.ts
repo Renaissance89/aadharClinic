@@ -117,10 +117,13 @@ export class AttendanceComponent implements OnInit {
     //----------------------------
     // this.getAttendance();
     this.calculateDays();
-    this.adminservice.getPercentage(this.rId).subscribe((response)=>{
-      this.percentage=response['data'][0]["percentage"]
-      console.log("Percentage ---------",this.percentage);
-    })
+    if(this.rId != undefined){
+      this.adminservice.getPercentage(this.rId).subscribe((response)=>{
+        this.percentage=response['data'][0]["percentage"]
+        console.log("Percentage ---------",this.percentage);
+      })
+    }
+
   }
   calculateDays() {
     let date1 = new Date(this.startDate);
