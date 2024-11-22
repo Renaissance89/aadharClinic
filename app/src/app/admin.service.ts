@@ -203,6 +203,11 @@ export class AdminService   implements OnInit{
     console.log(this.httpOptions);
     return this.httpClient.get(this.url + "/patientData",this.httpOptions)
   }
+
+  getDataQueryParams(page,pageSize) {
+    console.log(this.httpOptions);
+    return this.httpClient.get(this.url + `/patientData1?page=${page}&pageSize=${pageSize}`,this.httpOptions)
+  }
   getDateFilter(startDate,endDate) {
     return this.httpClient.get(this.url + "/patientData/"+startDate+"/"+endDate,this.httpOptions)
   }

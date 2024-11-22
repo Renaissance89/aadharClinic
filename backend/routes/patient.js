@@ -109,9 +109,28 @@ router.post('/signup', (request, response) => {
 
    router.get('/patientData', ( request,response) => {
     // const userId = request.body.userId
-    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId; `
+    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,endDate,r.name as Name,r.rId as rId, r.amount as rAmount 
+    FROM patient p left JOIN referral r ON p.rId = r.rId LIMIT 12 ; `
      // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
      //         on a.id = u.id  where a.id = ${request.userId} `
+     console.log("is this get patient data ?????????");
+     db.query(statement, (error, dbResult) => {
+       response.send(utils.createResult(error, dbResult))
+     })
+   })
+
+   router.get('/patientData1', ( req,response) => {
+    // const userId = request.body.userId
+    const page = parseInt(req.query.page, 10) || 1; 
+    let pageSize = parseInt(req.query.pageSize, 10) || 6; 
+
+   const offset = (page - 1) * pageSize;
+  
+    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,endDate,r.name as Name,r.rId as rId, r.amount as rAmount 
+    FROM patient p left JOIN referral r ON p.rId = r.rId LIMIT  ${pageSize} OFFSET ${offset}; `
+     // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
+     //         on a.id = u.id  where a.id = ${request.userId} `
+     console.log(statement);
      db.query(statement, (error, dbResult) => {
        response.send(utils.createResult(error, dbResult))
      })

@@ -10,13 +10,15 @@ import { AdminService } from '../admin.service';
   styleUrls: ['./patient-data.component.css'],
 })
 export class PatientDataComponent implements OnInit {
+
   // [x: string]: string;
+  pagingConfig: any = {};
   attendanceData: any;
   data: any = [];
   filter: any = [];
   Name = '';
   searchText: any;
-  p: any = 1;
+ // currentPage: any = 1;
   selectedFile = null;
   bName = '';
   src = 'http://localhost:3000/patient/image/';
@@ -74,6 +76,10 @@ export class PatientDataComponent implements OnInit {
     { name: 'friday' },
     { name: 'saturday' },
   ];
+//pageSize: any;
+totalItems = 0;    // Total number of items
+p = 1;   // Current page
+pageSize = 6;     // Items per page
 
   constructor(
     private router: Router,
@@ -81,7 +87,13 @@ export class PatientDataComponent implements OnInit {
     private adminservice: AdminService,
     private activatedroute: ActivatedRoute,
     private toastr: ToastrService
-  ) {}
+    
+  ) {
+    // this.pagingConfig = {
+    //   itemsPerPage: this.pageSize,
+    //   currentPage: this.currentPage
+    // }
+  }
 
   ngOnInit(): void {
     this.totalTreatmentDays =
@@ -90,7 +102,10 @@ export class PatientDataComponent implements OnInit {
     console.log(this.totalTreatmentDays);
 
     this.loadData();
+    //this.pageChanged(this.p);
   }
+
+
 
   onSelect(event) {
     this.selectedFile = event.target.files[0];
@@ -236,6 +251,7 @@ export class PatientDataComponent implements OnInit {
   }
 
   loadData() {
+    // console.log("page no ",this.currentPage);
     this.adminservice.getData().subscribe((response) => {
       if (response['status'] == 'success') {
         this.data = response['data'];
@@ -276,6 +292,28 @@ export class PatientDataComponent implements OnInit {
       }
     });
   }
+
+  pageChanged(page: any) {
+    console.log("p page no",page,this.pageSize);
+    this.adminservice.getDataQueryParams(page,this.pageSize).subscribe((response) => {
+      // let data1;
+      // if (response['status'] == 'success') {
+      //   data1 = response['data'];
+      //   this.filter = data1;
+      //   this.fData = data1;
+      //   console.log(data1);
+      // }
+      console.log("inside pagechanged");
+      if (response['status'] == 'success') {
+        let data1 = response['data'];
+        console.log(data1);
+        this.filter = this.data;
+        this.fData = this.data;
+        console.log(this.data);
+      }
+    });
+        
+   }
 
   findName() {
     console.log(this.Name);

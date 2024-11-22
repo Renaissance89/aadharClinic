@@ -205,7 +205,8 @@
         *ngFor="
           let address of data
             | filter : searchText
-            | paginate : { itemsPerPage: 6, currentPage: p };
+            | paginate:{itemsPerPage: pageSize,
+              currentPage: p};
           let index = index
         "
       >
@@ -384,7 +385,17 @@
     <br />
     <pagination-controls
       class="pagination"
-      (pageChange)="p = $event"
+      (pageChange)="p=$event"
+      (click)="pageChanged(p)"
+      autoHide="false"
+      directionLinks="true"
+      responsive="true"
+      previousLabel="Previous"
+      nextLabel="Next"
+      screenReaderPaginationLabel="Pagination"
+      screenReaderPageLabel="page"
+      screenReaderCurrentLabel="You're on page"
+
     ></pagination-controls>
   </div>
   <div>
