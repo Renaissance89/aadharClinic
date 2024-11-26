@@ -78,7 +78,7 @@
     </div>
   </div>
   <br>
-  <div>
+  <div class="row">
     <div class="col-md-3">
       <div class="info info-darkblue">
         <div class="header">Monthly Income Of Referrer</div>
@@ -114,6 +114,44 @@
         <br>
       </div>
     </div>
+    <div class="col-md-3">
+      <div class="info info-green">
+        <div class="header">Patients referred by Referrer</div>
+        <div class="form-group">
+          <label for="Referrer">Referred By</label>
+          <select
+            class="form-control"
+            id="Referrer"
+            name="Referrer"
+            [(ngModel)]="referrer"
+            (change)="getPatientName()"
+          >
+          <option value="-1"></option>
+            <option *ngFor="let item of persons let i = index">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+        <div>
+          <b>
+            <label for="">Patient Name</label>
+          </b>
+          <div *ngFor="let item of patientList; let index = index">
+            <b>
+              <label >{{index+1}} </label>&nbsp;
+              <span >{{patientList[index].name}}</span>
+            </b>
+          </div>
+        </div>
+
+
+        <br>
+      </div>
+    </div>
+
+  </div>
+  <div>
+
   </div>
   <div class="row">
     <div class="nav-btn"> 

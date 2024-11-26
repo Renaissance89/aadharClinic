@@ -38,6 +38,15 @@ router.get('/all/:pId',(request,response)=>{
     })
 })
 
+router.get('/patientName/:rId',(request,response)=>{
+  const {rId}= request.params
+  const statement = `select patientId,name from patient where rId = '${rId}'`
+
+  db.query(statement, (error, dbResult) => {
+      response.send(utils.createResult(error, dbResult))
+    })
+})
+
 router.delete('/deleteReferral/:id',(request,response)=>{
   const {id}= request.params
   const statement = `delete  from referral where rId = '${id}'`

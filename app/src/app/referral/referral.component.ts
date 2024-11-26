@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from '../admin.service';
 import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
+import { cl } from '@fullcalendar/core/internal-common';
 
 @Component({
   selector: 'app-referral',
@@ -10,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./referral.component.css']
 })
 export class ReferralComponent implements OnInit {
+
 
   name:string;
   id1;
@@ -19,6 +21,7 @@ export class ReferralComponent implements OnInit {
 
   month:any;
   monthIncome:number=0;
+  patientList=[]
 
   constructor(    private router: Router,
     private toastr: ToastrService,
@@ -126,5 +129,14 @@ export class ReferralComponent implements OnInit {
         this.monthIncome=0
     });
   }
+
+  getPatientName() {
+    let id=this.persons.filter(x=> x.name == this.referrer).map(x=>x.rId)
+    this.adminService.getPatientList(id[0]).subscribe((response)=>{
+      this.patientList=response["data"]
+      console.log(this.patientList);
+
+    })
+    }
 
 }

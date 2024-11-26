@@ -195,6 +195,11 @@ export class AdminService   implements OnInit{
   return this.httpClient.get(this.url3 + "/all",this.httpOptions)
 }
 
+getPatientList(rId) {
+
+  return this.httpClient.get(this.url3 + "/patientName/"+rId,this.httpOptions)
+}
+
  getReview(id){
   return this.httpClient.get(this.url1+"/before/"+id,this.httpOptions)
  }
