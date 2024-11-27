@@ -40,7 +40,7 @@ router.get("/monthIncome/:month", (request, response) => {
   ) {
     end = request.params.month + "-31";
 
-    const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+    const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
 
     db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult));
@@ -49,7 +49,7 @@ router.get("/monthIncome/:month", (request, response) => {
     if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
       end = request.params.month + "-29";
 
-      const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+      const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
 
       db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult));
@@ -57,7 +57,7 @@ router.get("/monthIncome/:month", (request, response) => {
     } else {
       end = request.params.month + "-28";
 
-      const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+      const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
 
       db.query(statement, (error, dbResult) => {
         response.send(utils.createResult(error, dbResult));
@@ -66,7 +66,7 @@ router.get("/monthIncome/:month", (request, response) => {
   } else {
     end = request.params.month + "-30";
 
-    const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 1 DAY);`;
+    const statement = `select sum(amount) as count from payment where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
     db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult));
     });
