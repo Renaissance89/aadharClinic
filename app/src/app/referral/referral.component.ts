@@ -132,13 +132,16 @@ export class ReferralComponent implements OnInit {
 
   getPatientName() {
     let id=this.persons.filter(x=> x.name == this.referrer).map(x=>x.rId)
-    if(id.length == 0)
+    if(id.length == 0){
       this.toastr.error("plese select referrer name")
-    this.adminService.getPatientList(id[0]).subscribe((response)=>{
-      this.patientList=response["data"]
-      // console.log(this.patientList);
+    }
+    else{
+      this.adminService.getPatientList(id[0]).subscribe((response)=>{
+        this.patientList=response["data"]
+        // console.log(this.patientList);  
+      })
+    }
 
-    })
     }
 
 }
