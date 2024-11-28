@@ -199,7 +199,13 @@ getPatientList(rId) {
 
   return this.httpClient.get(this.url3 + "/patientName/"+rId,this.httpOptions)
 }
-
+getPatientListMonth(month,rId){
+  // const body={
+  //   day:day
+  // }
+  console.log(this.url3+"/monthPatientReferrer/"+month+"/"+rId);
+  return this.httpClient.get(this.url3+"/monthPatientReferrer/"+month+"/"+rId)
+}
  getReview(id){
   return this.httpClient.get(this.url1+"/before/"+id,this.httpOptions)
  }

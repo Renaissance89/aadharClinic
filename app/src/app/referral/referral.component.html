@@ -110,7 +110,13 @@
           <label for="">Income  </label> &nbsp;
           <span>{{ monthIncome | number: '1.0-0' }}</span>
         </b>
-
+        <div *ngFor="let item of patientListMonth; let index = index">
+          <b>
+            <label >{{index+1}} </label>&nbsp;
+            <span >{{patientListMonth[index].name}} </span>&nbsp;
+            <span > {{patientListMonth[index].count}} </span>
+          </b>
+        </div>
         <br>
       </div>
     </div>
@@ -123,7 +129,7 @@
             class="form-control"
             id="Referrer"
             name="Referrer"
-            [(ngModel)]="referrer"
+            [(ngModel)]="referrerName"
             (change)="getPatientName()"
           >
           <option value="-1"></option>

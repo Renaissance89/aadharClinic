@@ -166,9 +166,10 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
   ) {
     end = request.params.month + "-31";
 
-    const statement = `select patient.name,attendance.amount from attendance
+    const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- where attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId};
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ GROUP BY patient.Name;
  `;
     console.log(statement);
 
@@ -180,9 +181,10 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
       end = request.params.month + "-29";
 
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
-      const statement = `select patient.name,attendance.amount from attendance
+      const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- where attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId};
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ GROUP BY patient.Name;
  `;
       console.log(statement);
 
@@ -193,9 +195,10 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
       end = request.params.month + "-28";
 
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
-      const statement = `select patient.name,attendance.amount from attendance
+      const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- where attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId};
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ GROUP BY patient.Name;
  `;
       console.log(statement);
 
@@ -207,10 +210,11 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
     end = request.params.month + "-30";
 
     // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
-    const statement = `select patient.name,attendance.amount from attendance
-    INNER JOIN patient ON attendance.pId = patient.patientId 
-    where attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId};
-    `;
+    const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
+ INNER JOIN patient ON attendance.pId = patient.patientId 
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ GROUP BY patient.Name;
+ `;
     console.log(statement);
     db.query(statement, (error, dbResult) => {
       response.send(utils.createResult(error, dbResult));
