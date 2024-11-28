@@ -65,7 +65,7 @@ export class ReferralComponent implements OnInit {
           .updateReferrer(this.id1, this.name, this.percentage)
           .subscribe((response) => {
             if (response['status'] == 'success') {
-              this.toastr.success('person added', '', { progressBar: true });
+              this.toastr.warning('person updated', '', { progressBar: true });
             }
           });
         window.location.reload();

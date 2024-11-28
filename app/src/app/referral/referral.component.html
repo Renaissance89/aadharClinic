@@ -85,6 +85,19 @@
             <br />
             <span><b>Percentage :</b> {{ person["percentage"] }}</span>
             <br />
+            <button
+            (click)="onEdit(person)"
+            class="btn btn-outline-warning"
+          >
+            Edit
+          </button>
+          <br>
+          <button
+          (click)="onDelete(person)"
+          class="btn btn-outline-danger"
+        >
+          Delete
+        </button>
           </div>
         </div>
       </div>
