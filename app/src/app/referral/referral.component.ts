@@ -17,6 +17,7 @@ export class ReferralComponent implements OnInit {
   persons: any = [];
   referrer: any;
   referrerName: any;
+  p:number=1;
 
   month: any;
   monthIncome: number = 0;

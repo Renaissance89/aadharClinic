@@ -25,3 +25,7 @@
     display: block;
     overflow-y: scroll;
 }
+.card{
+    padding: 10px;
+    margin-bottom: 10px;
+  }
