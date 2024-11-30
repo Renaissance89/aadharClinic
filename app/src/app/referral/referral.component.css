@@ -9,6 +9,9 @@
      background-image: linear-gradient(45deg,#1652de,#b639ff);
      padding: 10px;
      margin-bottom: 20px;
+     height: 410px;
+     display: block;
+     overflow-y: scroll;
  }
 
 .header {
