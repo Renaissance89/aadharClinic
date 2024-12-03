@@ -168,7 +168,7 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
 
     const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId}
  GROUP BY patient.Name;
  `;
     console.log(statement);
@@ -183,7 +183,7 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
       const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId}
  GROUP BY patient.Name;
  `;
       console.log(statement);
@@ -197,7 +197,7 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
       const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId}
  GROUP BY patient.Name;
  `;
       console.log(statement);
@@ -212,7 +212,7 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
     // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
     const statement = ` select patient.name,SUM(attendance.amount) as count from attendance 
  INNER JOIN patient ON attendance.pId = patient.patientId 
- WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=5 
+ WHERE attendance.day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY) and attendance.rId=${rId}
  GROUP BY patient.Name;
  `;
     console.log(statement);
