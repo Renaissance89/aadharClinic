@@ -113,6 +113,7 @@ persons=[]
     { name: 'cupping therapy', a: false },
     { name: 'massage', a: false },
     { name: 'hypnosis', a: false },
+    { name: 'ring', a: false },
   ];
 
   Disease1 = [
