@@ -1,0 +1,9 @@
+input{
+    width: 300px;
+}
+select{
+    width: 300px;
+}
+img:hover{
+    transform: scale(1.1);
+}

@@ -5,6 +5,7 @@
 .info-lightblue { background-image: linear-gradient(45deg,#15b3b6,#b639ff); }
 .info-darkblue { background-image: linear-gradient(45deg,#1652de,#b639ff); }
 .info-golden { background-image: linear-gradient(45deg,#e7e710,#c17a0f); }
+.info-bluegreen { background-image: linear-gradient(45deg,#0d7811,#0d4678); }
 
 .info {
   position: relative;

@@ -22,7 +22,9 @@ export class AdminService   implements OnInit{
 
   url2 = 'http://localhost:3000/attendance'
 
-   url3 = 'http://localhost:3000/referrer'
+  url3 = 'http://localhost:3000/referrer'
+
+  url4 = 'http://localhost:3000/bodyPart'
 
 
   constructor(
@@ -361,6 +363,16 @@ getPatientListMonth(month,rId){
     else
     this.router.navigate(['/home'])
     return false 
+  }
+
+  uploadBodyPartImage(imageName,file){
+
+    return this.httpClient.post(this.url4 + `/image/${imageName}`, file, this.httpOptions)
+
+  }
+
+  getBodyPartData(){
+    return this.httpClient.get(this.url4+`/bodyPartsData`)
   }
 
 }

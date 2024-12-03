@@ -10,6 +10,7 @@ import { ReviewComponent } from './review/review.component';
 import { AdminService } from './admin.service';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { ReferralComponent } from './referral/referral.component';
+import { PointsComponent } from './points/points.component';
 
 const routes: Routes = [
   // { path: '**', redirectTo: '/home', pathMatch: 'full' },
@@ -26,7 +27,8 @@ const routes: Routes = [
   { path: 'patientNew', component: PatientNewComponent,canActivate: [AdminService]  },
   { path: 'review', component: ReviewComponent,canActivate: [AdminService]  },
   { path: 'attendance', component: AttendanceComponent,canActivate: [AdminService]  },
-  { path: 'referral', component: ReferralComponent,canActivate: [AdminService]  }
+  { path: 'referral', component: ReferralComponent,canActivate: [AdminService]  },
+  { path: 'points', component: PointsComponent,canActivate: [AdminService]  }
   // { path: '', redirectTo: '/Home', pathMatch: 'full' ,component: HomeComponent},
   // { path: 'home', component: HomeComponent,
   //   children: [
