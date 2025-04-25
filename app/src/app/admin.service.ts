@@ -157,7 +157,7 @@ export class AdminService   implements OnInit{
 
   signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
      day1: string, time: string,time1: string,date: string,session: string,review: string
-     ,History: string,points: string,Phone: number,startDate:Date,endDate:Date,rId) {
+     ,History: string,points: string,Phone: number,startDate:Date,endDate:Date,rId,clinic:String) {
     const body = {
       Name:Name,
       Address:Address,
@@ -177,7 +177,8 @@ export class AdminService   implements OnInit{
       Phone:Phone,
       startDate:startDate,
       endDate:endDate,
-      rId:rId
+      rId:rId,
+      clinic:clinic
     }
 
     return this.httpClient.post(this.url + "/signup", body, this.httpOptions)
@@ -331,7 +332,7 @@ getPatientListMonth(month,rId){
 
   updatePatient(id,Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
     day1: string, time: string,time1: string,date: string,session: string,review: string
-    ,History: string,Points: string,Phone: number,startDate:Date,endDate:Date){
+    ,History: string,Points: string,Phone: number,startDate:Date,endDate:Date,clinic:String){
       const body = {
         Name:Name,
         Address:Address,
@@ -351,6 +352,7 @@ getPatientListMonth(month,rId){
         Phone:Phone,
         startDate:startDate,
         endDate:endDate,
+        clinic:clinic
       }
       console.log(body)
       return this.httpClient.put(this.url + `/update-patient/${id}`,body, this.httpOptions)

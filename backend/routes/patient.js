@@ -41,11 +41,11 @@ router.post('/deleteImage/:id', (request, response) => {
 
 router.post('/signup', (request, response) => {
   const {Name, Age, Address, Disease, Treatment, Treatment_Plan, day,
-    day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate,rId}  = request.body
+    day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate,rId,clinic}  = request.body
     const statement = `insert into patient (Name, Age,Address , Disease, Treatment,Treatment_Plan,day,day1,time,time1,date,session,
-      review,History,Points,Phone,startDate,endDate,rId) values(
+      review,History,Points,Phone,startDate,endDate,rId,clinic) values(
       '${Name}', '${Age}', '${Address}', '${Disease}', '${Treatment}', '${Treatment_Plan}', '${day}', '${day1}', '${time}',
-       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}","${rId}")`
+       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}","${rId}","${clinic}")`
 
 
   
@@ -109,7 +109,7 @@ router.post('/signup', (request, response) => {
 
    router.get('/patientData', ( request,response) => {
     // const userId = request.body.userId
-    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId; `
+    const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,clinic,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId; `
      // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
      //         on a.id = u.id  where a.id = ${request.userId} `
      db.query(statement, (error, dbResult) => {

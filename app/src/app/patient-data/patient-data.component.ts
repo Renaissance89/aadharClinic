@@ -31,6 +31,11 @@ export class PatientDataComponent implements OnInit {
   totalTreatmentDays;
   presentDays;
 
+  clinic:any =  [
+    { name: 'Aaram' },
+    { name: 'MyClinic' }
+  ];
+
   menu: any = [
     { name: 'daily' },
     { name: 'weekly_2times' },
@@ -127,6 +132,33 @@ export class PatientDataComponent implements OnInit {
   uploadImage(id) {
     const tag = 'image';
     this.router.navigate(['/review'], { queryParams: { id: id, tag: tag } });
+  }
+
+  filterClinic(event){
+    const n = event.target.value;
+    console.log(n);
+    if (this.startDate == null) {
+      if (n == 0) {
+        this.data = this.filter;
+      } else {
+        this.data = this.filter.filter(function (e) {
+          // console.log(e.menu.name)
+          return e.clinic == n;
+        });
+      }
+    } else {
+      if (n == 0) {
+        this.data = this.fData;
+        this.fPlanData = this.fData;
+      } else {
+        this.data = this.fData.filter(function (e) {
+          // console.log(e.menu.name)
+          return e.clinic == n;
+        });
+        this.fPlanData = this.data;
+        // this.data=fData
+      }
+    }
   }
 
   filterEvent(event) {

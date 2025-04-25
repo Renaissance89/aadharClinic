@@ -115,6 +115,8 @@ persons=[]
     { name: 'hypnosis', a: false },
   ];
 
+  clinic:any='';
+
   Disease1 = [
     { name: '' },
     { name: 'Deep Un consciousness - GV19 BY' },
@@ -226,6 +228,7 @@ persons=[]
             this.Phone = this.user['Phone'];
             this.startDate = this.user['startDate'];
             this.endDate = this.user['endDate'];
+            this.clinic = this.user['clinic']
 
           }
 
@@ -293,6 +296,8 @@ persons=[]
         this.toastr.error('end Date is mandatory');
       }else if (this.startDate > this.endDate) {
         this.toastr.error("end date must be greater than start date ")
+      }else if (this.clinic.length <2 ){
+        this.toastr.error("please enter clinic name")
       }  else {
         if (this.Treatment_Plan == 'daily') {
           this.day = '';
@@ -338,7 +343,8 @@ persons=[]
             this.Points,
             this.Phone,
             this.startDate,
-            this.endDate
+            this.endDate,
+            this.clinic
           )
           .subscribe((response) => {
             if (response['status'] == 'success') {
@@ -395,7 +401,9 @@ persons=[]
         this.toastr.error('end Date is mandatory');
       }else if (this.startDate > this.endDate) {
         this.toastr.error("end date must be greater than start date ")
-      }  else {
+      } else if (this.clinic.length <2 ){
+        this.toastr.error("please enter clinic name")
+      } else {
         if(this.referrer === undefined){
         this.refferId=0;
         }else{
@@ -422,7 +430,8 @@ persons=[]
             this.Phone,
             this.startDate,
             this.endDate,
-            this.refferId
+            this.refferId,
+            this.clinic
           )
           .subscribe((response) => {
             if (response['status'] == 'success') {

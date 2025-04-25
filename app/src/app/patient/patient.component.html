@@ -397,6 +397,19 @@
         </select>
         <br />
       </div>
+      <div class="form-group">
+        <label for="clinic">Clinic Name:</label>
+        <select
+          class="form-control"
+          [(ngModel)]="clinic"
+          id="clinic"
+          name="clinic"
+        >
+          <!-- <option *ngFor="let item of menu;let i=index;" >{{ item.name }}</option> -->
+          <option value="Aaram">Aaram</option>
+          <option value="MyClinic">MyClinic</option>
+        </select>
+      </div>
       <!-- <div class="form-group">
                 <input (change)="onSelect($event)" type="file" class="form-control">
                 <br>
