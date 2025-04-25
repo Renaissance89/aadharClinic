@@ -173,6 +173,7 @@ $RECYCLE.BIN/
 
 images/
 videos/
+partImages/
 # Windows shortcuts
 *.lnk
 
