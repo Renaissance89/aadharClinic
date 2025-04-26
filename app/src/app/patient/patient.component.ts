@@ -82,7 +82,6 @@ persons=[]
   Disease = new Array<string>();
   oldD = '';
   currentDisease = new Array<String>();
-
   menu = [
     { name: 'Daily' },
     { name: 'Weekly(2 Times)' },
@@ -102,18 +101,19 @@ persons=[]
 
   // treatmentPlan=[]
   arr = new Array<string>();
+  colorChanger:Boolean = false;s
 
   treatmentPlan = [
-    { name: 'methi', a: false },
-    { name: 'magnet', a: false },
-    { name: 'talya', a: false },
-    { name: 'tup', a: false },
-    { name: 'remove toxins', a: false },
-    { name: 'auricular', a: false },
-    { name: 'cupping therapy', a: false },
-    { name: 'massage', a: false },
-    { name: 'hypnosis', a: false },
-    { name: 'ring', a: false },
+    { id:'opt1',name: 'methi', a: false },
+    { id:'opt2',name: 'magnet', a: false },
+    { id:'opt3',name: 'talya', a: false },
+    { id:'opt4',name: 'tup', a: false },
+    { id:'opt5',name: 'remove toxins', a: false },
+    { id:'opt6',name: 'auricular', a: false },
+    { id:'opt7',name: 'cupping therapy', a: false },
+    { id:'opt8',name: 'massage', a: false },
+    { id:'opt9',name: 'hypnosis', a: false },
+    { id:'opt10',name: 'ring', a: false },
   ];
 
   clinic:any='';
@@ -548,9 +548,11 @@ persons=[]
     this.Disease = this.diseaseData;
   }
 
-  addTreatment(e: any, item: string) {
+  addTreatment(e: any, item: any) {
     if (e.target.checked) {
-      this.Treatment.push(item);
+      this.Treatment.push(item.name);
+      // const checkbox = event.target as HTMLInputElement;
+      item.a = !item.a;
 
       this.Treatment.forEach((element) => {
         if (element == 'methi') {
@@ -561,7 +563,8 @@ persons=[]
         }
       });
     } else {
-      this.Treatment = this.Treatment.filter((m) => m != item);
+      this.Treatment = this.Treatment.filter((m) => m != item.name);
+      item.a = !item.a;
       if (this.treatmentPlan.length == 0) {
         this.itemName = false;
       }

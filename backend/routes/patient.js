@@ -170,12 +170,12 @@ router.post('/signup', (request, response) => {
    router.put('/update-patient/:id', (request, response) => {
     const { id } = request.params
     const {Name, Age, Address, Disease, Treatment, Treatment_Plan, day,
-      day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate}  = request.body
+      day1, time, time1, date,session,review,History,Points,Phone,startDate,endDate,clinic}  = request.body
 
     const statement = `update patient  set Name= '${Name}', Age='${Age}', Address ='${Address}', Disease='${Disease}',
        Treatment='${Treatment}',Treatment_Plan='${Treatment_Plan}',day='${day}',day1='${day1}',time='${time}',time1= '${time1}',
           date='${date}',session='${session}',review='${review}',History='${History}',Points='${Points}',Phone='${Phone}',
-          startDate='${startDate}',endDate='${endDate}'
+          startDate='${startDate}',endDate='${endDate}',clinic='${clinic}'
         WHERE patientId=${id}`
     db.query(statement, (error, data) => {
       if(error) {

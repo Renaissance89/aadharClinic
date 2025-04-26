@@ -134,7 +134,7 @@
         </div>
       </div>
       <br />
-      <div class="Treatment">
+      <div >
         <label for="treatment">Treatment</label><br />
         <div
           class="form-check form-check-inline"
@@ -144,13 +144,15 @@
           <input
             class="form-check-input"
             type="checkbox"
-            value="{{ item.name }}"
-            id="inlineCheckbox1"
-            (change)="addTreatment($event, item.name)"
+            value="{{ item}}"
+            [id]="item.id"
+            (change)="addTreatment($event, item)" 
+            [checked]="item.a"
           />
-          <label class="form-check-label" for="inlineCheckbox1">{{
+          <label [for] = " item.id" [class.Treatment1]="item.a"
+          [class.Treatment]="!item.a">{{
             item.name
-          }}</label>
+        }}</label>
         </div>
       </div>
       <br />
@@ -159,6 +161,7 @@
         <div
           class="form-check form-check-inline"
           *ngFor="let item of treatmentPlan; let i = index"
+
         >
           <!-- <input class="form-check-input" type="checkbox"value=`{{item.name}}` id="inlineCheckbox1" ngModel [ngModelOptions]="{standalone: true}" value="option1"> -->
           <input
@@ -171,9 +174,10 @@
             id="inlineCheckbox1"
             (change)="addTreatment($event, item.name)"
           />
-          <label class="form-check-label" for="inlineCheckbox1">{{
+          <label  for="inlineCheckbox1">{{
             item.name
           }}</label>
+
         </div>
       </div>
       <br />
