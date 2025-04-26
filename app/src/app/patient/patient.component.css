@@ -64,22 +64,6 @@ transform: scale(2.5); /* (150% zoom - Note: if the zoom is too large, it will g
 color: green;
 }
 
-label.Treatment1{
-  color: red;
-  }
-input[type="label"].checked-box {
-  accent-color: green; /* changes the checkbox color (modern browsers) */
-}
-
-input[type="label"].unchecked-box {
-  accent-color: red;
-}
-.valid-input {
-  border: 2px solid green;
-  background-color: #e6ffe6;
-}
-
-.invalid-input {
-  border: 2px solid red;
-  background-color: #ffe6e6;
+div b {
+  color: green;
 }

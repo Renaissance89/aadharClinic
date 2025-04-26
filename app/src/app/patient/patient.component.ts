@@ -114,6 +114,10 @@ persons=[]
     { id:'opt8',name: 'massage', a: false },
     { id:'opt9',name: 'hypnosis', a: false },
     { id:'opt10',name: 'ring', a: false },
+    { id:'opt11',name: 'foot massage pad', a: false },
+    { id:'opt12',name: 'weight loss pad', a: false },
+    { id:'opt13',name: 'back massage roller bed', a: false },
+    { id:'opt14',name: 'kasya thali', a: false },
   ];
 
   clinic:any='';
