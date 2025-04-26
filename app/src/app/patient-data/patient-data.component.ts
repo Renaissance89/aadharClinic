@@ -33,7 +33,7 @@ export class PatientDataComponent implements OnInit {
 
   clinic:any =  [
     { name: 'Aaram' },
-    { name: 'MyClinic' }
+    { name: 'MaiClinic' }
   ];
 
   menu: any = [

@@ -17,6 +17,18 @@
     <br /><br /><br />
 
     <form>
+      <div class="form-group">
+        <label for="clinic">Clinic Name:</label>
+        <select
+          class="form-control"
+          [(ngModel)]="clinic"
+          id="clinic"
+          name="clinic"
+        >
+          <option value="Aaram">Aaram</option>
+          <option value="MaiClinic">MaiClinic</option>
+        </select>
+      </div>
       <div class="form-group first mb-2">
         <label for="Name">Name</label>
         <input
@@ -401,7 +413,7 @@
         </select>
         <br />
       </div>
-      <div class="form-group">
+      <!-- <div class="form-group">
         <label for="clinic">Clinic Name:</label>
         <select
           class="form-control"
@@ -409,11 +421,10 @@
           id="clinic"
           name="clinic"
         >
-          <!-- <option *ngFor="let item of menu;let i=index;" >{{ item.name }}</option> -->
           <option value="Aaram">Aaram</option>
-          <option value="MyClinic">MyClinic</option>
+          <option value="MaiClinic">MaiClinic</option>
         </select>
-      </div>
+      </div> -->
       <!-- <div class="form-group">
                 <input (change)="onSelect($event)" type="file" class="form-control">
                 <br>
