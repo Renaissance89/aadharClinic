@@ -192,6 +192,7 @@
             value="{{ item.name }}"
             [checked]="item.a"
             id="inlineCheckbox1"
+            
             (change)="addTreatment($event, item.name)"
           />
           <label  for="inlineCheckbox1">{{

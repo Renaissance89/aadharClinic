@@ -23,6 +23,14 @@
   text-align: center;
   font-weight: 300;
  }*/
+ .true-color {
+  color: green;
+}
+
+.false-color {
+  color: red;
+}
+
 textarea {
    width: 250px;;
 }
@@ -60,9 +68,9 @@ margin: 0 auto;
 transform: scale(2.5); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
 }
 
-.Treatment{
+/* .Treatment{
 color: green;
-}
+} */
 
 div b {
   color: green;

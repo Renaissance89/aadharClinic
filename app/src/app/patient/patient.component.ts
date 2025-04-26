@@ -99,6 +99,8 @@ persons=[]
     { name: 'saturday' },
   ];
 
+  isTrue=false;
+
   // treatmentPlan=[]
   arr = new Array<string>();
   colorChanger:Boolean = false;s
