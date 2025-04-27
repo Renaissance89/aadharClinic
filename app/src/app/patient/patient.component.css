@@ -8,13 +8,13 @@
   color: white;
 }
 
- .active {
-  color: 2px solid green;
+ .Treatment {
+  color: green;
   /* background-color: #e6ffe6; */
 }
 
-.inactive {
-  color: 2px solid red;
+label.Treatment1 {
+  color:  red;
   /* background-color: #ffe6e6; */
 }
 
