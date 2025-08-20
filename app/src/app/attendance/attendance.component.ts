@@ -56,7 +56,7 @@ export class AttendanceComponent implements OnInit {
     }));
     // console.log(this.dateArray);
     this.presentDays = this.dateArray.filter((word) =>
-      word.title.includes('p')
+      word.title.includes('p') || word.title.includes('P')
     ).length;
     //calculate abset days
 
@@ -74,7 +74,7 @@ export class AttendanceComponent implements OnInit {
 
   updateEndDate() {
     const absentDays = this.dateArray.filter((word) =>
-      word.title.includes('a')
+      word.title.includes('a') || word.title.includes('A')
     ).length;
     const result = new Date(this.endDate);
     this.endDate = new Date(this.endDate);
