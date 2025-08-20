@@ -151,6 +151,9 @@ persons=[]
     { name: 'Internal Inflamnation (anywhere in body)SP6 FW' },
     { name: 'Anal Fissure CV1ZFW/ CV6FY/ K7FY/ G38 BW ' },
     { name: 'Anal Fistula = SPS FW ' },
+    { name: 'Leg' },
+    { name: 'Hand' },
+    { name: 'Frozen Shoulder' },
     { name: 'Other' },
   ];
   diseaseData;
