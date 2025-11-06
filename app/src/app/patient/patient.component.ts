@@ -120,6 +120,8 @@ persons=[]
     { id:'opt12',name: 'weight loss pad', a: false },
     { id:'opt13',name: 'back massage roller bed', a: false },
     { id:'opt14',name: 'kasya thali', a: false },
+    { id:'opt15',name: 'magnet therapy', a: false },
+    { id:'opt16',name: 'colour therapy', a: false },
   ];
 
   clinic:any='';

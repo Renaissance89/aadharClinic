@@ -25,6 +25,8 @@
         <br>
         <h2 style="color: green;">Total treatment days {{totalTreamentDays}} </h2>
         <br>
+        <h2 style="color: red;">Name : {{pName}} </h2>
+        <br>
         <h2 style="color: red;">Number of days present {{presentDays}} </h2>
         <br>
         <h2 style="color: orchid;">Total  days remaining {{totalTreamentDays-presentDays}} </h2>
@@ -38,7 +40,9 @@
             [checked]='defaultVisible'
             (change)='handleDefaultToggle()'
           />
-          start and end date
+          
+          start 
+          and end date
         </label>
       </div>
       <div class='demo-app-sidebar-section'>

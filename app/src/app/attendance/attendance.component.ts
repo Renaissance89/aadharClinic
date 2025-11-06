@@ -54,7 +54,7 @@ export class AttendanceComponent implements OnInit {
       start: person.day,
       end: person.end,
     }));
-    // console.log(this.dateArray);
+    console.log(this.dateArray,'zzzzz');
     this.presentDays = this.dateArray.filter((word) =>
       word.title.includes('p') || word.title.includes('P')
     ).length;
@@ -104,6 +104,7 @@ export class AttendanceComponent implements OnInit {
   endDate = this.activatedRoute.snapshot.queryParams['end'];
   rAmount=this.activatedRoute.snapshot.queryParams['rAmount'];
   rId=this.activatedRoute.snapshot.queryParams['rId'];
+  pName = this.activatedRoute.snapshot.queryParams['Name'];
   iTitle: any = '';
   iStart: any = null;
   percentage;

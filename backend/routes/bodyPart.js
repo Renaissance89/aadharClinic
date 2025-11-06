@@ -6,14 +6,14 @@ const { request, response } = require("express");
 const multer = require("multer");
 const fs = require("fs");
 
-const upload = multer({ dest: "/Users/macbook/Desktop/Adhar/rajesh-karadkar_aadhar/backend/routes/partImages" });
+const upload = multer({ dest: "/Users/macbook/Desktop/-/rajesh-karadkar_aadhar/backend/routes/partImages" });
 
 const router = express.Router();
 
 router.get("/image/:fileName", (request, response) => {
   const { fileName } = request.params;
   // const file= fs.readFileSync(__dirname+` '\'videos`+fileName)
-  const file = fs.readFileSync(__dirname + `\/partImages\/` + fileName);
+  const file = fs.readFileSync(__dirname + `/partImages/` + fileName);
   response.send(file);
 });
 
