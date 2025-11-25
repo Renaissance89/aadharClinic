@@ -36,6 +36,7 @@ import { AttendanceComponent } from './attendance/attendance.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { ReferralComponent } from './referral/referral.component';
 import { PointsComponent } from './points/points.component';
+import { MonthlyPatientCountComponent } from './monthly-patient-count/monthly-patient-count.component';
  
 
 @NgModule({
@@ -51,6 +52,7 @@ import { PointsComponent } from './points/points.component';
     AttendanceComponent,
     ReferralComponent,
     PointsComponent,
+    MonthlyPatientCountComponent,
    // SingleMediaPlayer
   ],
   imports: [

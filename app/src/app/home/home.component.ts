@@ -22,7 +22,7 @@ export class HomeComponent implements OnInit {
     //     }
     //   })
     this.getCount()
-    this.getIncome()
+    // this.getIncome()
    // this.getMonthlyIncome()    
   }
   getCount(){

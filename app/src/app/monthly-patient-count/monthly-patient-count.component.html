@@ -1,0 +1,150 @@
+<div class="container">
+    <br>
+  <label>Select Month</label>
+  <div class="col-md-3">
+    <input
+      type="month"
+      (change)="monthlyPatientList()"
+      [(ngModel)]="month"
+      class="form-control"
+    />
+  </div>
+</div>
+<br>
+
+
+
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h4>Patient List</h4>
+    </div>
+    <div class="card-body">
+      <!-- <table class="table table-striped table-bordered">
+
+        <thead class="thead-dark">
+          <tr>
+            <th>No</th>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Percentage</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let person of persons; let index = index">
+            <td>{{index +1}}</td>
+            <td>{{person[name]}}</td>
+            <td>{{person[amount]}}</td>
+            <td>{{person[percentage]}}</td>
+            <td>
+              <button (click)="onEdit(person)" style="margin-left: 10px;" class="btn btn-warning btn-sm">Edit</button>
+              <button style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
+
+            </td>
+          </tr>
+        </tbody>
+      </table> -->
+      <div class="col-md-12">
+        <div class="row">
+          <div
+            class="card col-md-4"
+            *ngFor="
+              let person of patientListMonth
+                | paginate : { itemsPerPage: 6, currentPage: p }
+            "
+          >
+            <br />
+            <span><b>Name :</b> {{ person["Name"] }}</span>
+            <br />
+            <span><b>Phone :</b> {{ person["Phone"] }}</span>
+            <br />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <pagination-controls
+    *ngIf=""
+    class="pagination"
+    (pageChange)="p = $event"
+  ></pagination-controls>
+  <br />
+  <!-- <div class="row">
+    <div class="col-md-3">
+      <div class="info info-darkblue">
+        <div class="header">Monthly Income Of Referrer</div>
+        <label>Select Month</label>
+        <div class="mb-2">
+          <input type="month" class="form-control" [(ngModel)]="month" />
+        </div>
+        <div class="form-group">
+          <label for="Referrer">Referred By</label>
+          <select
+            class="form-control"
+            id="Referrer"
+            name="Referrer"
+            [(ngModel)]="referrer"
+            (change)="getMonthlyIncome()"
+          >
+            <option value="-1"></option>
+            <option *ngFor="let item of persons; let i = index">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+        <b>
+          <label for="">Income </label> &nbsp;
+          <span>{{ monthIncome | number : "1.0-0" }}</span>
+        </b>
+        <div *ngFor="let item of patientListMonth; let index = index">
+          <b>
+            <label>{{ index + 1 }} </label>&nbsp;
+            <span>{{ patientListMonth[index].name }} </span>&nbsp;
+            <span> {{ patientListMonth[index].count }} </span>
+          </b>
+        </div>
+        <br />
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="info info-green">
+        <div class="header">Patients referred by Referrer</div>
+        <div class="form-group">
+          <label for="Referrer">Referred By</label>
+          <select
+            class="form-control"
+            id="Referrer"
+            name="Referrer"
+            [(ngModel)]="referrerName"
+            (change)="getPatientName()"
+          >
+            <option value="-1"></option>
+            <option *ngFor="let item of persons; let i = index">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+        <div>
+          <b>
+            <label for="">Patient Name</label>
+          </b>
+          <div *ngFor="let item of patientList; let index = index">
+            <b>
+              <label>{{ index + 1 }} </label>&nbsp;
+              <span>{{ patientList[index].name }}</span>
+            </b>
+          </div>
+        </div>
+
+        <br />
+      </div>
+    </div>
+  </div> -->
+  <div></div>
+  <div class="row">
+    <div class="nav-btn">
+      <a class="btn btn-outline-success" routerLink="/home"> home </a>
+    </div>
+  </div>
+</div>

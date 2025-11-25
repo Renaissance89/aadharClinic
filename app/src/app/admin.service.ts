@@ -106,6 +106,10 @@ export class AdminService   implements OnInit{
     return this.httpClient.get(this.url2+"/monthIncome/"+month)
   }
 
+  getMonthlyPatientsList(month){
+  
+    return this.httpClient.get(this.url+"/monthlyPatientCount/"+month)
+}
   monthIncomeReferrer(month,rId){
     // const body={
     //   day:day
@@ -197,6 +201,8 @@ export class AdminService   implements OnInit{
 
   return this.httpClient.get(this.url3 + "/all",this.httpOptions)
 }
+
+
 
 getPatientList(rId) {
 

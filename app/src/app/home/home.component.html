@@ -53,6 +53,8 @@
   <div class="col-md-3">
     <div class="info info-lightblue">
       <div class="header">Todays Income</div>
+      <button (click)="getIncome()" class="btn btn-success">Click</button>
+      <br>
       <span>{{ todaysIncome }}</span>
     </div>
   </div>
@@ -63,3 +65,11 @@
       </div>
     </a>
 </div>
+  <div class="col-md-3">
+    <a [routerLink]="['/monthly-data']">
+      <div class="info info-yellowblue">
+        <div class="header">MONTHLY PATIENT DATA</div>
+
+      </div>
+    </a>
+  </div>
