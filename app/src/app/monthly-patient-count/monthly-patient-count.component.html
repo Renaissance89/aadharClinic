@@ -20,36 +20,15 @@
       <h4>Patient List</h4>
     </div>
     <div class="card-body">
-      <!-- <table class="table table-striped table-bordered">
-
-        <thead class="thead-dark">
-          <tr>
-            <th>No</th>
-            <th>Name</th>
-            <th>Amount</th>
-            <th>Percentage</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let person of persons; let index = index">
-            <td>{{index +1}}</td>
-            <td>{{person[name]}}</td>
-            <td>{{person[amount]}}</td>
-            <td>{{person[percentage]}}</td>
-            <td>
-              <button (click)="onEdit(person)" style="margin-left: 10px;" class="btn btn-warning btn-sm">Edit</button>
-              <button style="margin-left: 10px;"  (click)="onDelete(person)"class="btn btn-danger btn-sm">Delete</button>
-
-            </td>
-          </tr>
-        </tbody>
-      </table> -->
       <div class="col-md-12">
         <div class="row">
           <div
             class="card col-md-4"
-            *ngFor="let person of patientListMonth| paginate : { itemsPerPage: 6, currentPage: p };"
+                    *ngFor="
+          let person of patientListMonth
+            | paginate : { itemsPerPage: 6, currentPage: p };
+          let index = index
+        "
           >
             <br />
             <span><b>Name :</b> {{ person["Name"] }}</span>
@@ -59,9 +38,14 @@
             <span><b>Start Date :</b> {{ person["startDate"] }}</span>
             <br>
           </div>
+
         </div>
       </div>
     </div>
+        <pagination-controls
+      class="pagination"
+      (pageChange)="p = $event"
+    ></pagination-controls>
   </div>
   <!-- <pagination-controls
     *ngIf=""
