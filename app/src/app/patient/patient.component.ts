@@ -84,6 +84,7 @@ persons=[]
   currentDisease = new Array<String>();
   menu = [
     { name: 'Daily' },
+    { name: 'Daily(2 Times)' },
     { name: 'Weekly(2 Times)' },
     { name: 'Weekly' },
     { name: 'Monthly' },
@@ -289,6 +290,11 @@ persons=[]
       ) {
         this.toastr.error('day1 is mandatory');
       } else if (
+        this.Treatment_Plan == 'daily_2times' &&
+        this.time1.length == 0
+      ) {
+        this.toastr.error('time1 is mandatory');
+      } else if (
         this.Treatment_Plan == 'weekly_2times' &&
         this.time.length == 0
       ) {
@@ -388,6 +394,11 @@ persons=[]
         this.day.length == 0
       ) {
         this.toastr.error(' day is mandatory');
+      } else if (
+        this.Treatment_Plan == 'daily_2times' &&
+        this.time1.length == 0
+      ) {
+        this.toastr.error('time1 is mandatory');
       } else if (
         this.Treatment_Plan == 'weekly_2times' &&
         this.day1.length == 0

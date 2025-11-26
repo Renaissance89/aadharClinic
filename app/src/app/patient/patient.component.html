@@ -251,6 +251,7 @@
         >
           <!-- <option *ngFor="let item of menu;let i=index;" >{{ item.name }}</option> -->
           <option value="daily">daily</option>
+          <option value="daily_2times">daily(2 Times)</option>
           <option value="weekly">weekly</option>
           <option value="weekly_2times">Weekly(2 Times)</option>
           <option value="monthly">monthly</option>
@@ -279,6 +280,7 @@
           Treatment_Plan === 'daily' ||
           Treatment_Plan === 'weekly' ||
           Treatment_Plan === 'weekly_2times' ||
+          Treatment_Plan === 'daily_2times' ||
           Treatment_Plan === 'monthly'
         "
       >
@@ -292,7 +294,7 @@
           </option>
         </select>
       </div>
-      <div class="form-group" *ngIf="Treatment_Plan === 'weekly_2times'">
+      <div class="form-group" *ngIf="Treatment_Plan === 'weekly_2times' ||Treatment_Plan === 'daily_2times' ">
         <label for="time1">time1</label>
         <select
           class="form-control"
