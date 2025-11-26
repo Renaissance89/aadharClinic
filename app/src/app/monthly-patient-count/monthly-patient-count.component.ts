@@ -24,7 +24,7 @@ export class MonthlyPatientCountComponent implements OnInit {
 
   month: any;
  // patientList = [];
-  patientListMonth = [];
+  patientListMonth:any = [];
 
   constructor(
    // private router: Router,
