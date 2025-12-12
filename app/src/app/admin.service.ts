@@ -110,6 +110,11 @@ export class AdminService   implements OnInit{
   
     return this.httpClient.get(this.url+"/monthlyPatientCount/"+month)
 }
+
+  getDailyPatientsList(date){
+  
+    return this.httpClient.get(this.url+"/dailyPatientCount/"+date)
+}
   monthIncomeReferrer(month,rId){
     // const body={
     //   day:day

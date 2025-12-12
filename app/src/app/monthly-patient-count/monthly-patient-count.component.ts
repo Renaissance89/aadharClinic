@@ -12,6 +12,7 @@ import { cl } from '@fullcalendar/core/internal-common';
 })
 export class MonthlyPatientCountComponent implements OnInit {
 
+
   // constructor() { }
 
   // ngOnInit(): void {
@@ -23,8 +24,9 @@ export class MonthlyPatientCountComponent implements OnInit {
   p:number=1;
 
   month: any;
+  date:any;
  // patientList = [];
-  patientListMonth:any = [];
+  patientList:any = [];
 
   constructor(
    // private router: Router,
@@ -43,10 +45,17 @@ export class MonthlyPatientCountComponent implements OnInit {
   monthlyPatientList(){
         console.log(this.month);
     this.adminService.getMonthlyPatientsList(this.month).subscribe((response) => {
-      this.patientListMonth = response['data'];
-       console.log(this.patientListMonth);
+      this.patientList = response['data'];
+       console.log(this.patientList);
     });
    
   }
+
+  dailyPatientsList() {
+    console.log(this.date);
+    this.adminService.getDailyPatientsList(this.date).subscribe((response)=>{
+      this.patientList = response['data'];
+    })
+}
 
 }

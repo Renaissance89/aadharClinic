@@ -352,4 +352,30 @@ HAVING
   }
 });
 
+router.get("/dailyPatientCount/:date", (request, response) => {
+  const { date } = request.params;
+
+  const statement = `
+    SELECT 
+        p.patientId,
+        p.Name,
+        p.Phone,
+        p.startDate,
+        a.title,
+        a.day
+    FROM 
+        patient p
+    INNER JOIN 
+        attendance a ON p.patientId = a.pId
+    Having 
+        a.day = "${date}"
+        AND (a.title LIKE '%p%' OR a.title LIKE '%P%');
+  `;
+
+  db.query(statement, [date], (error, dbResult) => {
+    console.log(statement);
+    response.send(utils.createResult(error, dbResult));
+  });
+});
+
 module.exports = router;

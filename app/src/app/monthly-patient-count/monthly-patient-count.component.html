@@ -1,5 +1,17 @@
 <div class="container">
-    <br>
+  <br />
+  <label>Select Date</label>
+  <div class="col-md-3">
+    <input
+      type="date"
+      (change)="dailyPatientsList()"
+      [(ngModel)]="date"
+      class="form-control"
+    />
+  </div>
+</div>
+<div class="container">
+  <br />
   <label>Select Month</label>
   <div class="col-md-3">
     <input
@@ -10,9 +22,7 @@
     />
   </div>
 </div>
-<br>
-
-
+<br />
 
 <div class="container">
   <div class="card">
@@ -24,11 +34,11 @@
         <div class="row">
           <div
             class="card col-md-4"
-                    *ngFor="
-          let person of patientListMonth
-            | paginate : { itemsPerPage: 6, currentPage: p };
-          let index = index
-        "
+            *ngFor="
+              let person of patientList
+                | paginate : { itemsPerPage: 6, currentPage: p };
+              let index = index
+            "
           >
             <br />
             <span><b>Name :</b> {{ person["Name"] }}</span>
@@ -36,15 +46,16 @@
             <span><b>Phone :</b> {{ person["Phone"] }}</span>
             <br />
             <span><b>Start Date :</b> {{ person["startDate"] }}</span>
-            <br>
-            <span><b>No of days present :</b> {{ person["title_count"] }}</span>
-            <br>
+            <br />
+            <span *ngIf="person['title_count'] > 0">
+              <b>No of days present :</b> {{ person["title_count"] }}
+            </span>
+            <br />
           </div>
-
         </div>
       </div>
     </div>
-        <pagination-controls
+    <pagination-controls
       class="pagination"
       (pageChange)="p = $event"
     ></pagination-controls>
