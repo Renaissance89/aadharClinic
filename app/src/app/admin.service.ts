@@ -159,9 +159,7 @@ export class AdminService   implements OnInit{
     return this.httpClient.delete(this.url2+"/deleteAttendance/"+id)
   }
 
-  signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
-     day1: string, time: string,time1: string,date: string,session: string,review: string
-     ,History: string,points: string,Phone: number,startDate:Date,endDate:Date,rId,clinic:String) {
+  signup(Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[], Treatment_Plan: string, day: string, day1: string, time: string, time1: string, date: string, session: string, review: string, History: string, points: string, Phone: number, startDate: Date, endDate: Date, rId, clinic: String, casePaperNO: any) {
     const body = {
       Name:Name,
       Address:Address,
@@ -182,7 +180,8 @@ export class AdminService   implements OnInit{
       startDate:startDate,
       endDate:endDate,
       rId:rId,
-      clinic:clinic
+      clinic:clinic,
+      casePaperNO:casePaperNO
     }
 
     return this.httpClient.post(this.url + "/signup", body, this.httpOptions)
@@ -336,9 +335,7 @@ getPatientListMonth(month,rId){
   }
 
 
-  updatePatient(id,Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[],Treatment_Plan: string, day: string,
-    day1: string, time: string,time1: string,date: string,session: string,review: string
-    ,History: string,Points: string,Phone: number,startDate:Date,endDate:Date,clinic:String){
+  updatePatient(id, Name: string, Address: string, Age: Number, Disease: string[], Treatment: string[], Treatment_Plan: string, day: string, day1: string, time: string, time1: string, date: string, session: string, review: string, History: string, Points: string, Phone: number, startDate: Date, endDate: Date, clinic: String, casePaperNO: any){
       const body = {
         Name:Name,
         Address:Address,
@@ -358,7 +355,8 @@ getPatientListMonth(month,rId){
         Phone:Phone,
         startDate:startDate,
         endDate:endDate,
-        clinic:clinic
+        clinic:clinic,
+        casePaperNO:casePaperNO
       }
       console.log(body)
       return this.httpClient.put(this.url + `/update-patient/${id}`,body, this.httpOptions)

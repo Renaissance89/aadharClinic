@@ -75,6 +75,7 @@ persons=[]
   startDate: any;
   endDate: any;
   referrer:any;
+  casePaperNO:any;
 
   itemName: boolean = false;
   // Treatment: string[];
@@ -241,7 +242,8 @@ persons=[]
             this.Phone = this.user['Phone'];
             this.startDate = this.user['startDate'];
             this.endDate = this.user['endDate'];
-            this.clinic = this.user['clinic']
+            this.clinic = this.user['clinic'];
+            this.casePaperNO = this.user['casePaperNo']
 
           }
 
@@ -362,7 +364,8 @@ persons=[]
             this.Phone,
             this.startDate,
             this.endDate,
-            this.clinic
+            this.clinic,
+            this.casePaperNO
           )
           .subscribe((response) => {
             if (response['status'] == 'success') {
@@ -454,7 +457,8 @@ persons=[]
             this.startDate,
             this.endDate,
             this.refferId,
-            this.clinic
+            this.clinic,
+            this.casePaperNO
           )
           .subscribe((response) => {
             if (response['status'] == 'success') {

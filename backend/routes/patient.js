@@ -66,16 +66,18 @@ router.post("/signup", (request, response) => {
     endDate,
     rId,
     clinic,
+    casePaperNO
   } = request.body;
   const statement = `insert into patient (Name, Age,Address , Disease, Treatment,Treatment_Plan,day,day1,time,time1,date,session,
-      review,History,Points,Phone,startDate,endDate,rId,clinic) values(
+      review,History,Points,Phone,startDate,endDate,rId,clinic,casePaperNo) values(
       '${Name}', '${Age}', '${Address}', '${Disease}', '${Treatment}', '${Treatment_Plan}', '${day}', '${day1}', '${time}',
-       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}","${rId}","${clinic}")`;
+       '${time1}', '${date}','${session}', '${review}', '${History}', '${Points}', '${Phone}', "${startDate}", "${endDate}","${rId}","${clinic}","${casePaperNO}")`;
 
   db.query(statement, (error, dbResult) => {
     // const result = utils.createResult(error, dbResult)
     // response.send(result)
     console.log(error);
+    console.log(statement);
     response.send(utils.createResult(error, dbResult));
   });
 });
@@ -129,7 +131,7 @@ router.post("/signup1", (request, response) => {
 
 router.get("/patientData", (request, response) => {
   // const userId = request.body.userId
-  const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,clinic,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId; `;
+  const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,clinic,casePaperNO,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId; `;
   // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
   //         on a.id = u.id  where a.id = ${request.userId} `
   db.query(statement, (error, dbResult) => {
@@ -208,12 +210,13 @@ router.put("/update-patient/:id", (request, response) => {
     startDate,
     endDate,
     clinic,
+    casePaperNO
   } = request.body;
 
   const statement = `update patient  set Name= '${Name}', Age='${Age}', Address ='${Address}', Disease='${Disease}',
        Treatment='${Treatment}',Treatment_Plan='${Treatment_Plan}',day='${day}',day1='${day1}',time='${time}',time1= '${time1}',
           date='${date}',session='${session}',review='${review}',History='${History}',Points='${Points}',Phone='${Phone}',
-          startDate='${startDate}',endDate='${endDate}',clinic='${clinic}'
+          startDate='${startDate}',endDate='${endDate}',clinic='${clinic}',casePaperNO='${casePaperNO}'
         WHERE patientId=${id}`;
   db.query(statement, (error, data) => {
     if (error) {
