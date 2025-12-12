@@ -267,6 +267,7 @@ router.get("/monthlyPatientCount/:month", (request, response) => {
 
     const statement = `SELECT 
     p.Name,
+    p.casePaperNo,
     p.Phone,
     p.startDate,
     COUNT(a.title) AS title_count
@@ -290,6 +291,7 @@ HAVING
 
       const statement = `SELECT 
     p.Name,
+    p.casePaperNo,
     p.Phone,
     p.startDate,
     COUNT(a.title) AS title_count
@@ -311,6 +313,7 @@ HAVING
 
       const statement = `SELECT 
     p.Name,
+    p.casePaperNo,
     p.Phone,
     p.startDate,
     COUNT(a.title) AS title_count
@@ -333,6 +336,7 @@ HAVING
 
     const statement = `SELECT 
     p.Name,
+    p.casePaperNo,
     p.Phone,
     p.startDate,
     COUNT(a.title) AS title_count
@@ -359,6 +363,7 @@ router.get("/dailyPatientCount/:date", (request, response) => {
     SELECT 
         p.patientId,
         p.Name,
+        p.casePaperNo,
         p.Phone,
         p.startDate,
         a.title,
