@@ -66,7 +66,7 @@ router.post("/signup", (request, response) => {
     endDate,
     rId,
     clinic,
-    casePaperNO
+    casePaperNO,
   } = request.body;
   const statement = `insert into patient (Name, Age,Address , Disease, Treatment,Treatment_Plan,day,day1,time,time1,date,session,
       review,History,Points,Phone,startDate,endDate,rId,clinic,casePaperNo) values(
@@ -210,7 +210,7 @@ router.put("/update-patient/:id", (request, response) => {
     startDate,
     endDate,
     clinic,
-    casePaperNO
+    casePaperNO,
   } = request.body;
 
   const statement = `update patient  set Name= '${Name}', Age='${Age}', Address ='${Address}', Disease='${Disease}',
@@ -359,23 +359,38 @@ HAVING
 router.get("/dailyPatientCount/:date", (request, response) => {
   const { date } = request.params;
 
-  const statement = `
-    SELECT 
-        p.patientId,
-        p.Name,
-        p.casePaperNo,
-        p.Phone,
-        p.startDate,
-        a.title,
-        a.day
-    FROM 
-        patient p
-    INNER JOIN 
-        attendance a ON p.patientId = a.pId
-    Having 
-        a.day = "${date}"
-        AND (a.title LIKE '%p%' OR a.title LIKE '%P%');
-  `;
+        const statement = `
+      SELECT
+          p.patientId,
+          p.Name,
+          p.casePaperNo,
+          p.Phone,
+          p.startDate,
+          COUNT(a2.title) AS title_count
+      FROM patient p
+
+      -- 1️⃣ Patients who were present on 2026-01-01
+      INNER JOIN attendance a1
+          ON p.patientId = a1.pId
+          AND a1.day = '${date}'
+
+      -- 2️⃣ Count all P/p till 2026-01-01
+      LEFT JOIN attendance a2
+          ON p.patientId = a2.pId
+          AND a2.day <= '${date}'
+          AND UPPER(a2.title) LIKE '%P%'
+
+      WHERE
+          p.startDate BETWEEN p.startDate AND '${date}'
+
+      GROUP BY
+          p.patientId,
+          p.Name,
+          p.casePaperNo,
+          p.Phone,
+          p.startDate;
+
+        `;
 
   db.query(statement, [date], (error, dbResult) => {
     console.log(statement);
