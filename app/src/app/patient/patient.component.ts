@@ -218,7 +218,7 @@ persons=[]
           const users = response['data'];
           if (users) {
             this.user = users[0];
-            this.Treatment = Array.from(this.user['Treatment'].split(','));
+           // this.Treatment = Array.from(this.user['Treatment'].split(','));
 
 
             this.Name = this.user['Name'];
@@ -243,7 +243,8 @@ persons=[]
             this.startDate = this.user['startDate'];
             this.endDate = this.user['endDate'];
             this.clinic = this.user['clinic'];
-            this.casePaperNO = this.user['casePaperNo']
+            this.casePaperNO = this.user['casePaperNo'];
+            this.Treatment = this.user['Treatment'].split(",").map(s => s.trim());
 
           }
 
@@ -251,7 +252,7 @@ persons=[]
             this.Treatment.includes(f.name) ? (f.a = true) : (f.a = false)
           );
 
-          this.Treatment = [];
+         // this.Treatment = [];
           this.oldD = this.user['Disease'];
 
         }
@@ -579,7 +580,7 @@ persons=[]
       this.Treatment.push(item.name);
       // const checkbox = event.target as HTMLInputElement;
       item.a = !item.a;
-
+      
       this.Treatment.forEach((element) => {
         if (element == 'methi') {
           this.itemName = true;
