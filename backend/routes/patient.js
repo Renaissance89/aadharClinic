@@ -359,8 +359,8 @@ HAVING
 router.get("/dailyPatientCount/:date", (request, response) => {
   const { date } = request.params;
 
-        const statement = `
-      SELECT
+        const statement = 
+            `SELECT
           p.patientId,
           p.Name,
           p.casePaperNo,
@@ -369,28 +369,27 @@ router.get("/dailyPatientCount/:date", (request, response) => {
           COUNT(a2.title) AS title_count
       FROM patient p
 
-      -- 1️⃣ Patients who were present on 2026-01-01
+      -- 1️⃣ Filter: patient present today
       INNER JOIN attendance a1
           ON p.patientId = a1.pId
           AND a1.day = '${date}'
+          AND TRIM(a1.title) IN ('P','p')
 
-      -- 2️⃣ Count all P/p till 2026-01-01
+      -- 2️⃣ Count: all P/p till today
       LEFT JOIN attendance a2
           ON p.patientId = a2.pId
           AND a2.day <= '${date}'
-          AND UPPER(a2.title) LIKE '%P%'
+          AND TRIM(a2.title) IN ('P','p')
 
       WHERE
-          p.startDate BETWEEN p.startDate AND '${date}'
+          p.startDate <= '${date}'
 
       GROUP BY
           p.patientId,
           p.Name,
           p.casePaperNo,
           p.Phone,
-          p.startDate;
-
-        `;
+          p.startDate;`
 
   db.query(statement, [date], (error, dbResult) => {
     console.log(statement);
