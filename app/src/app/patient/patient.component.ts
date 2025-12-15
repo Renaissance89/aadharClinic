@@ -159,6 +159,7 @@ persons=[]
     { name: 'Hand' },
     { name: 'Frozen Shoulder' },
     { name: 'Other' },
+    { name: 'General' },
   ];
   diseaseData;
   valu: boolean = false;
