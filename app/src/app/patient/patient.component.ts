@@ -392,7 +392,7 @@ persons=[]
         this.toastr.error('Treatment is mandatory');
       } else if (this.Treatment_Plan.length == 0) {
         this.toastr.error('Treatment_Plan is mandatory');
-      } else if (this.Treatment_Plan == 'daily' && this.time.length == 0) {
+      } else if ((this.Treatment_Plan == 'daily' ||this.Treatment_Plan == 'OneTimeOnly') && this.time.length == 0) {
         this.toastr.error('time is mandatory');
       } else if (
         this.Treatment_Plan == 'weekly_2times' &&
