@@ -142,10 +142,11 @@ router.get("/patientData", (request, response) => {
 router.get("/patientData/:startDate/:endDate", (request, response) => {
   // const userId = request.body.userId
   const { startDate, endDate } = request.params;
-  const statement = ` select * from patient where (startDate between "${startDate}" and "${endDate}") or (endDate between "${startDate}" and "${endDate}") `;
+  const statement = ` SELECT patientId,p.name,Address,Age,Disease,Day,Time,Time1,Day1,Treatment,Treatment_Plan,Date,session,review,rBefore,after,History,Points,Phone ,image,startDate,createdAt,clinic,casePaperNO,endDate,r.name as Name,r.rId as rId, r.amount as rAmount FROM patient p left JOIN referral r ON p.rId = r.rId where (startDate between "${startDate}" and "${endDate}") or (endDate between "${startDate}" and "${endDate}") `;
   // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
   //         on a.id = u.id  where a.id = ${request.userId} `
   db.query(statement, (error, dbResult) => {
+    console.log(statement);
     response.send(utils.createResult(error, dbResult));
   });
 });
