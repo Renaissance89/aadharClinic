@@ -141,7 +141,7 @@ router.get("/patientData", (request, response) => {
 
 router.get("/patientDataLimited", (request, response) => {
   // const userId = request.body.userId
-  const statement = ` SELECT casePaperNo,name,Address,Phone from patient`
+  const statement = ` SELECT p.casePaperNo,p.name,p.Address,p.Phone,r.name as referrer FROM patient p left JOIN referral r ON p.rId = r.rId;`
   db.query(statement, (error, dbResult) => {
     response.send(utils.createResult(error, dbResult));
   });
