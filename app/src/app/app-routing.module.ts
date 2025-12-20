@@ -12,6 +12,7 @@ import { AttendanceComponent } from './attendance/attendance.component';
 import { ReferralComponent } from './referral/referral.component';
 import { PointsComponent } from './points/points.component';
 import { MonthlyPatientCountComponent } from './monthly-patient-count/monthly-patient-count.component';
+import { PatientCountComponent } from './patient-count/patient-count.component';
 
 const routes: Routes = [
   // { path: '**', redirectTo: '/home', pathMatch: 'full' },
@@ -30,7 +31,8 @@ const routes: Routes = [
   { path: 'attendance', component: AttendanceComponent,canActivate: [AdminService]  },
   { path: 'referral', component: ReferralComponent,canActivate: [AdminService]  },
   { path: 'points', component: PointsComponent,canActivate: [AdminService]  },
-  { path: 'monthly-data', component: MonthlyPatientCountComponent,canActivate: [AdminService]  }
+  { path: 'monthly-data', component: MonthlyPatientCountComponent,canActivate: [AdminService]  },
+  { path: 'patient-count', component: PatientCountComponent,canActivate: [AdminService]  }
   // { path: '', redirectTo: '/Home', pathMatch: 'full' ,component: HomeComponent},
   // { path: 'home', component: HomeComponent,
   //   children: [

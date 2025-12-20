@@ -139,6 +139,14 @@ router.get("/patientData", (request, response) => {
   });
 });
 
+router.get("/patientDataLimited", (request, response) => {
+  // const userId = request.body.userId
+  const statement = ` SELECT casePaperNo,name,Address,Phone from patient`
+  db.query(statement, (error, dbResult) => {
+    response.send(utils.createResult(error, dbResult));
+  });
+});
+
 router.get("/patientData/:startDate/:endDate", (request, response) => {
   // const userId = request.body.userId
   const { startDate, endDate } = request.params;

@@ -1,0 +1,52 @@
+<br />
+<div class="container">
+    <div class="col-md-4">
+                      <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="enter name"
+            class="form-control"
+            aria-label="Default"
+            aria-describedby="inputGroup-sizing-default"
+          />
+    </div>
+    <br>
+  <div class="card">
+    <div class="card-header">
+      <h4>Patient List</h4>
+    </div>
+    <div class="card-body">
+      <div class="col-md-12">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Casepaperno</th>
+              <th scope="col">Name</th>
+              <th scope="col">Phone No</th>
+              <th scope="col">Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr></tr>
+            <tr *ngFor="let row of patientList
+                        | filter : searchText 
+                        let index = index">
+              <th>{{index+1}}</th>
+              <td>{{ row.casePaperNo }}</td>
+              <td>{{ row.name }}</td>
+              <td>${{ row.Phone }}</td>
+              <td>{{ row.Address }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="row">
+    <div class="nav-btn">
+      <a class="btn btn-outline-success" routerLink="/home"> home </a>
+    </div>
+  </div>
+</div>

@@ -227,6 +227,10 @@ getPatientListMonth(month,rId){
     console.log(this.httpOptions);
     return this.httpClient.get(this.url + "/patientData",this.httpOptions)
   }
+
+    getDataLimited() {
+    return this.httpClient.get(this.url + "/patientDataLimited",this.httpOptions)
+  }
   getDateFilter(startDate,endDate) {
     return this.httpClient.get(this.url + "/patientData/"+startDate+"/"+endDate,this.httpOptions)
   }
