@@ -368,38 +368,61 @@ HAVING
 router.get("/dailyPatientCount/:date", (request, response) => {
   const { date } = request.params;
 
-        const statement = 
-            `SELECT
-          p.patientId,
-          p.Name,
-          p.casePaperNo,
-          p.Phone,
-          p.startDate,
-          COUNT(a2.title) AS title_count
-      FROM patient p
+      //   const statement = 
+      //       `SELECT
+      //     p.patientId,
+      //     p.Name,
+      //     p.casePaperNo,
+      //     p.Phone,
+      //     p.startDate,
+      //     COUNT( a2.title) AS title_count
+      // FROM patient p
 
-      -- 1️⃣ Filter: patient present today
-      INNER JOIN attendance a1
-          ON p.patientId = a1.pId
-          AND a1.day = '${date}'
-          AND TRIM(a1.title) IN ('P','p')
+      // -- 1️⃣ Filter: patient present today
+      // INNER JOIN attendance a1
+      //     ON p.patientId = a1.pId
+      //     AND a1.day = '${date}'
+      //     AND TRIM(a1.title) IN ('P','p')
 
-      -- 2️⃣ Count: all P/p till today
-      LEFT JOIN attendance a2
-          ON p.patientId = a2.pId
-          AND a2.day <= '${date}'
-          AND TRIM(a2.title) IN ('P','p')
+      // -- 2️⃣ Count: all P/p till today
+      // LEFT JOIN attendance a2
+      //     ON p.patientId = a2.pId
+      //     AND a2.day <= '${date}'
+      //     AND TRIM(a2.title) IN ('P','p')
 
-      WHERE
-          p.startDate <= '${date}'
+      // WHERE
+      //     p.startDate <= '${date}'
 
-      GROUP BY
-          p.patientId,
-          p.Name,
-          p.casePaperNo,
-          p.Phone,
-          p.startDate;`
+      // GROUP BY
+      //     p.patientId,
+      //     p.Name,
+      //     p.casePaperNo,
+      //     p.Phone,
+      //     p.startDate;`
+const statement = `SELECT
+p.patientId,
+p.Name,
+p.casePaperNo,
+p.Phone,
+p.startDate,
+(
+    SELECT COUNT(*)
+    FROM attendance a2
+    WHERE a2.pId = p.patientId
+      AND a2.day <= '${date}'
+      AND TRIM(a2.title) IN ('P','p')
+) AS title_count
+FROM patient p
 
+WHERE p.startDate <= '${date}'
+AND EXISTS (
+SELECT 1
+FROM attendance a1
+WHERE a1.pId = p.patientId
+  AND a1.day = '${date}'
+  AND TRIM(a1.title) IN ('P','p')
+);
+`
   db.query(statement, [date], (error, dbResult) => {
     console.log(statement);
     response.send(utils.createResult(error, dbResult));
