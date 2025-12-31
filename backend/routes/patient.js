@@ -411,9 +411,15 @@ p.startDate,
     WHERE a2.pId = p.patientId
       AND a2.day <= '${date}'
       AND TRIM(a2.title) IN ('P','p')
-) AS title_count
+) AS title_count,
+(
+    SELECT COUNT(*)
+    FROM attendance a3
+     WHERE a3.pId = p.patientId
+        AND a3.day = '${date}'
+        AND TRIM(a3.title) IN ('P', 'p')
+) AS present_count
 FROM patient p
-
 WHERE p.startDate <= '${date}'
 AND EXISTS (
 SELECT 1
