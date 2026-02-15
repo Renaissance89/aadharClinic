@@ -45,18 +45,18 @@
     <br>
     <h4>Auricular therapy points</h4>
     <div class="form-group">
-      <label for="partName">Part</label>
+      <label for="auricularName">Auricular</label>
       <select
         class="form-control"
-        id="partName"
-        name="partName"
-        [(ngModel)]="partName"
-        (change)="getPartName()"
+        id="auricularName"
+        name="auricularName"
+        [(ngModel)]="auricularName"
+        (change)="getAuricularName()"
       >
       <option value="-1"></option>
-        <!-- <option *ngFor="let item of parts let i = index">
+        <option *ngFor="let item of auricular let i = index">
           {{ item }}
-        </option> -->
+        </option> 
       </select>
     </div>
     <br>
@@ -85,9 +85,33 @@
           src="http://localhost:3000/bodyPart/image/{{ item['partImage'] }}"
           class="img-fluid"
           alt="image "
-        />
+        /> 
+        <img
+        *ngIf="imageArrayAuricular['image'] != ''"
+        src="http://localhost:3000/auricular/image/{{ item['image'] }}"
+        class="img-fluid"
+        alt="image "
+      />
       </div>
     </div>
+    <div
+    class="card col-md-8"
+    *ngFor="let item of imageArrayAuricular; let index = index">
+    <div class="img-fluid">
+      <!-- <img
+        *ngIf="imageArray['partImage'] != ''"
+        src="http://localhost:3000/bodyPart/image/{{ item['partImage'] }}"
+        class="img-fluid"
+        alt="image "
+      />  -->
+      <img
+      *ngIf="imageArrayAuricular['image'] != ''"
+      src="http://localhost:3000/auricular/image/{{ item['image'] }}"
+      class="img-fluid"
+      alt="image "
+    />
+    </div>
+  </div>
   </div>
   <div class="p-2" *ngIf="!isDisabled"><button (click)="enableUpload()" class="btn btn-success"> Want To Upload Part Image</button></div>
   <div class="row">

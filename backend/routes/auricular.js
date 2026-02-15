@@ -6,7 +6,7 @@ const { request, response } = require("express");
 const multer = require("multer");
 const fs = require("fs");
 
-const upload = multer({ dest: "/Users/macbook/Desktop/-/rajesh-karadkar_aadhar/backend/routes/partImages" });
+const upload = multer({ dest: "/Users/macbook/Desktop/-/rajesh-karadkar_aadhar/backend/routes/auricularImages" });
 
 const router = express.Router();
 
@@ -22,6 +22,7 @@ router.get('/bodyPartsData', ( request,response) => {
     const statement = ` SELECT * from Auricular `
      // const statement = ` select   a.addressId, a.state, a.district, a.address, u.firstName from users u INNER JOIN address a
      //         on a.id = u.id  where a.id = ${request.userId} `
+     console.log(statement)
      db.query(statement, (error, dbResult) => {
        response.send(utils.createResult(error, dbResult))
      })

@@ -12,11 +12,15 @@ import { cl } from '@fullcalendar/core/internal-common';
 export class PointsComponent implements OnInit {
 
 partName: any;
+auricularName;any;
 parts: any=[];
+auricular:any=[];
 
 isDisabled: any=false;
 imageArray:any=[];
+imageArrayAuricular:any=[];
 data:any=[];
+auricularData:any=[];
 name: any;
 selectedFile: File;
 
@@ -39,6 +43,19 @@ constructor(private adminservice:AdminService,
         // this.router.navigate(["/patient-data"])
       }
     })
+
+    this.adminservice.getAuricularData()
+    .subscribe(response=>{
+      if(response['status'] == 'success'){
+        this.toastr.success("success")
+        this.auricularData=response['data']
+        this.auricular=this.auricularData.map(x=>x.name)
+        
+        console.log(this.imageArray);
+        console.log(this.auricular,"parts");
+        // this.router.navigate(["/patient-data"])
+      }
+    })
   }
 
   onSelect(event: any) {
@@ -50,10 +67,11 @@ constructor(private adminservice:AdminService,
       let fd = new FormData()
       fd.append('image',this.selectedFile)
       this.adminservice
-      .uploadBodyPartImage(this.name,fd)
+      .uploadAuricularPartImage(this.name,fd)
       .subscribe(response=>{
         if(response['status'] == 'success'){
           this.toastr.success("image uploaded")
+          console.log(fd)
           // this.router.navigate(["/patient-data"])
           window.location.reload();
         }
@@ -64,6 +82,10 @@ constructor(private adminservice:AdminService,
      getPartName() {
       this.imageArray=this.data.filter(x=>x.partName==this.partName)
       }
+
+      getAuricularName() {
+        this.imageArrayAuricular=this.auricularData.filter(x=>x.name==this.auricularName)
+        }
 
       enableUpload() {
         

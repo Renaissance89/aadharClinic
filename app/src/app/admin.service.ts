@@ -26,6 +26,8 @@ export class AdminService   implements OnInit{
 
   url4 = 'http://localhost:3000/bodyPart'
 
+  url5 = 'http://localhost:3000/auricular'
+
 
   constructor(
     private httpClient: HttpClient,
@@ -386,8 +388,18 @@ getPatientListMonth(month,rId){
 
   }
 
+  uploadAuricularPartImage(imageName,file){
+
+    return this.httpClient.post(this.url5 + `/image/${imageName}`, file, this.httpOptions)
+
+  }
+
   getBodyPartData(){
     return this.httpClient.get(this.url4+`/bodyPartsData`)
+  }
+
+  getAuricularData(){
+    return this.httpClient.get(this.url5+`/bodyPartsData`)
   }
 
 }
