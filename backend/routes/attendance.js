@@ -48,6 +48,7 @@ router.get("/monthIncome/:month", (request, response) => {
   const y = request.params.month.substring(0, 4);
   const m = request.params.month.substring(5, 7);
   let end;
+  console.log(y)
 
   const start = request.params.month + "-01";
   if (
@@ -68,7 +69,7 @@ router.get("/monthIncome/:month", (request, response) => {
       response.send(utils.createResult(error, dbResult));
     });
   } else if (m == "02") {
-    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {
       end = request.params.month + "-29";
 
       const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
