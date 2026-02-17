@@ -55,8 +55,8 @@
         </select>
       </div>
 
-      <!-- Every Sunday -->
-      <div class="form-check mb-2">
+      
+      <!-- <div class="form-check mb-2">
         <input
           type="checkbox"
           class="form-check-input"
@@ -67,7 +67,7 @@
         <label class="form-check-label">
           Every Sunday
         </label>
-      </div>
+      </div> -->
 
       <!-- Other -->
       <div class="form-check mb-3">
@@ -80,7 +80,7 @@
           name="other"
         />
         <label class="form-check-label">
-          Other
+          Select Date
         </label>
       </div>
 
@@ -92,6 +92,7 @@
           class="form-control"
           name="otherDate"
           [(ngModel)]="formData.otherDate"
+          (change)="onDateChange()"
         />
       </div>
 

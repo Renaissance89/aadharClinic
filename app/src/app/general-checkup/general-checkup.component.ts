@@ -102,7 +102,56 @@ generateNext52SundaysWithTime() {
   this.formData.selectedDates = sundays;
 }
 
+// onDateChange() {
 
+//   if (!this.formData.otherDate) return;
+
+//   const date = new Date(this.formData.otherDate);
+
+//   // Calculate week number in month
+//   const weekNumber = Math.ceil(date.getDate() / 7);
+
+//   this.formData.weekNumber = weekNumber;
+
+//   console.log("Auto Week Number:", weekNumber);
+// }
+
+// generateNthWeekdayEveryMonth(startDateString: string) {
+
+//   const startDate = new Date(startDateString);
+
+//   const weekday = startDate.getDay();
+//   const weekNumber = this.formData.weekNumber;
+
+//   const dates: string[] = [];
+
+//   for (let i = 0; i < 12; i++) {
+
+//     const year = startDate.getFullYear();
+//     const month = startDate.getMonth() + i;
+
+//     const targetDate = this.getNthWeekdayOfMonth(
+//       year,
+//       month,
+//       weekday,
+//       weekNumber
+//     );
+
+//     if (targetDate) {
+
+//       const dateStr = this.formatDate(targetDate);
+
+//       const dateTime = this.combineDateAndTime(
+//         dateStr,
+//         this.formData.timeSlot
+//       );
+
+//       dates.push(dateTime);
+//     }
+//   }
+
+//   this.formData.selectedDates = dates;
+// }
 
   // ⭐ Generate next 52 Sundays
   generateNext52Sundays() {
@@ -189,27 +238,27 @@ combineDateAndTime(dateString: string, timeSlot: string): string {
   return this.formatDateTime(date);
 }
 
-generateNext52SameWeekday(startDateString: string) {
+// generateNext52SameWeekday(startDateString: string) {
 
-  let startDate = new Date(startDateString);
+//   let startDate = new Date(startDateString);
 
-  let dateTimes: string[] = [];
+//   let dateTimes: string[] = [];
 
-  for (let i = 0; i < 52; i++) {
+//   for (let i = 0; i < 52; i++) {
 
-    let date = new Date(startDate);
+//     let date = new Date(startDate);
 
-    date.setDate(startDate.getDate() + (i * 7));
+//     date.setDate(startDate.getDate() + (i * 7));
 
-    let dateStr = this.formatDate(date);
+//     let dateStr = this.formatDate(date);
 
-    let dateTime = this.combineDateAndTime(dateStr, this.formData.timeSlot);
+//     let dateTime = this.combineDateAndTime(dateStr, this.formData.timeSlot);
 
-    dateTimes.push(dateTime);
-  }
+//     dateTimes.push(dateTime);
+//   }
 
-  this.formData.selectedDates = dateTimes;
-}
+//   this.formData.selectedDates = dateTimes;
+// }
 
 formatDateTime(date: Date): string {
 
@@ -224,13 +273,80 @@ formatDateTime(date: Date): string {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
+// generateThirdWeekdayEveryMonth(startDateString: string) {
+
+//   if (!this.formData.timeSlot) {
+//     alert("Please select time slot first");
+//     return;
+//   }
+
+//   const startDate = new Date(startDateString);
+
+//   const selectedWeekday = startDate.getDay(); 
+//   // 0 = Sunday, 1 = Monday...
+
+//   const selectedDates: string[] = [];
+
+//   const monthsToGenerate = 12; // 1 year (change if needed)
+
+//   for (let i = 0; i < monthsToGenerate; i++) {
+
+//     const year = startDate.getFullYear();
+//     const month = startDate.getMonth() + i;
+
+//     const targetDate = this.getNthWeekdayOfMonth(
+//       year,
+//       month,
+//       selectedWeekday,
+//       this.formData.weekNumber
+//     );
+
+//     if (targetDate) {
+
+//       const dateStr = this.formatDate(targetDate);
+
+//       const dateTime = this.combineDateAndTime(
+//         dateStr,
+//         this.formData.timeSlot
+//       );
+
+//       selectedDates.push(dateTime);
+//     }
+//   }
+
+//   this.formData.selectedDates = selectedDates;
+// }
+
+// getNthWeekdayOfMonth(
+//   year: number,
+//   month: number,
+//   weekday: number,
+//   nth: number
+// ): Date | null {
+
+//   const firstDayOfMonth = new Date(year, month, 1);
+
+//   const firstWeekdayOffset =
+//     (7 + weekday - firstDayOfMonth.getDay()) % 7;
+
+//   const dayOfMonth = 1 + firstWeekdayOffset + (nth - 1) * 7;
+
+//   const result = new Date(year, month, dayOfMonth);
+
+//   if (result.getMonth() !== month) {
+//     return null;
+//   }
+
+//   return result;
+// }
+
 
 
 onSubmit(userForm: any) {
 
   if (this.formData.scheduleType === 'OTHER' && this.formData.otherDate) {
 
-    this.generateNext52SameWeekday(this.formData.otherDate);
+    // this.onDateChange(this.formData.otherDate);
 
   }
 
@@ -264,6 +380,77 @@ getAllBookings() {
   });
 
 }
+onDateChange() {
 
+  if (!this.formData.otherDate || !this.formData.timeSlot) {
+    return;
+  }
 
+  this.generateNthWeekdayEveryMonth(this.formData.otherDate);
+
+}
+
+generateNthWeekdayEveryMonth(startDateString: string) {
+
+  const startDate = new Date(startDateString);
+
+  const weekday = startDate.getDay(); // Sunday=0
+  const weekNumber = Math.ceil(startDate.getDate() / 7);
+
+  const dates: string[] = [];
+
+  const monthsToGenerate = 12; // 1 year
+
+  for (let i = 0; i < monthsToGenerate; i++) {
+
+    const year = startDate.getFullYear();
+    const month = startDate.getMonth() + i;
+
+    const targetDate = this.getNthWeekdayOfMonth(
+      year,
+      month,
+      weekday,
+      weekNumber
+    );
+
+    if (targetDate) {
+
+      const dateStr = this.formatDate(targetDate);
+
+      const dateTime = this.combineDateAndTime(
+        dateStr,
+        this.formData.timeSlot
+      );
+
+      dates.push(dateTime);
+    }
+  }
+
+  // ⭐ SAVE HERE
+  this.formData.selectedDates = dates;
+
+  console.log("Generated Dates:", this.formData.selectedDates);
+}
+getNthWeekdayOfMonth(
+  year: number,
+  month: number,
+  weekday: number,
+  nth: number
+): Date | null {
+
+  const firstDay = new Date(year, month, 1);
+
+  const offset =
+    (7 + weekday - firstDay.getDay()) % 7;
+
+  const dayOfMonth = 1 + offset + (nth - 1) * 7;
+
+  const result = new Date(year, month, dayOfMonth);
+
+  if (result.getMonth() !== month) {
+    return null;
+  }
+
+  return result;
+}
 }
