@@ -20,13 +20,35 @@ export class GeneralCheckupComponent implements OnInit {
   bookingData: any[] = [];
 
  timeSlots: string[] = [];
+ allBookings: any[] = [];
+
+  filteredBookings: any[] = [];
 constructor(private bookingService: AdminService,
             private toastr: ToastrService
 ) {}
   ngOnInit() {
     this.generateTimeSlots();
+     this.loadBookings();
   }
+    loadBookings() {
 
+    this.bookingService.getAllBookings()
+      .subscribe((response: any) => {
+
+        if (response !== null) {
+
+          this.allBookings = response;
+
+          // Filter where otherDate is empty or null
+          this.filteredBookings = this.allBookings.filter(
+            booking => !booking.other_date || booking.other_date === ''
+          );
+
+        }
+
+      });
+
+  }
   generateTimeSlots() {
 
     let startHour = 8;
@@ -364,6 +386,7 @@ onSubmit(userForm: any) {
         this.toastr.success("Booking created successfully!");
         userForm.resetForm();
         this.formData.selectedDates = [];
+        this.loadBookings();
 
       },
 

@@ -55,7 +55,7 @@ export class AdminService   implements OnInit{
   // =========================
   getAllBookings(): Observable<any[]> {
 
-    return this.httpClient.get<any>(this.url6)
+    return this.httpClient.get<any>(`${this.url6}/`)
       .pipe(
         map(response => response.data)
       );
@@ -107,7 +107,6 @@ export class AdminService   implements OnInit{
     );
 
   }
-
 
 
   // =========================
