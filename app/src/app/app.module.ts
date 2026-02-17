@@ -38,6 +38,8 @@ import { ReferralComponent } from './referral/referral.component';
 import { PointsComponent } from './points/points.component';
 import { MonthlyPatientCountComponent } from './monthly-patient-count/monthly-patient-count.component';
 import { PatientCountComponent } from './patient-count/patient-count.component';
+import { GeneralCheckupComponent } from './general-checkup/general-checkup.component';
+import { MatchBookingComponent } from './match-booking/match-booking.component';
  
 
 @NgModule({
@@ -55,6 +57,8 @@ import { PatientCountComponent } from './patient-count/patient-count.component';
     PointsComponent,
     MonthlyPatientCountComponent,
     PatientCountComponent,
+    GeneralCheckupComponent,
+    MatchBookingComponent,
    // SingleMediaPlayer
   ],
   imports: [

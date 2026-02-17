@@ -2,12 +2,14 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, OnInit } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { cl } from '@fullcalendar/core/internal-common';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService   implements OnInit{
-  httpOptions
+  httpOptions: any;
   ngOnInit(): void {
      this.httpOptions = {
       headers: new HttpHeaders({
@@ -28,11 +30,123 @@ export class AdminService   implements OnInit{
 
   url5 = 'http://localhost:3000/auricular'
 
+  url6 = 'http://localhost:3000/booking'
+
 
   constructor(
     private httpClient: HttpClient,
     private router: Router) { }
 
+     createBooking(formData: any): Observable<any> {
+
+    const payload = this.mapFormDataToApi(formData);
+
+    return this.httpClient.post<any>(this.url6+'/save', payload)
+      .pipe(
+        map(response => response.data)
+      );
+  }
+
+
+
+
+  // =========================
+  // GET ALL BOOKINGS
+  // =========================
+  getAllBookings(): Observable<any[]> {
+
+    return this.httpClient.get<any>(this.url6)
+      .pipe(
+        map(response => response.data)
+      );
+  }
+
+
+  // =========================
+  // GET BOOKING BY ID
+  // =========================
+  getBookingById(id: number): Observable<any> {
+
+    return this.httpClient.get<any>(`${this.url6}/${id}`)
+      .pipe(
+        map(response => response.data)
+      );
+  }
+
+
+  // =========================
+  // UPDATE BOOKING
+  // =========================
+  updateBooking(id: number, formData: any): Observable<any> {
+
+    const payload = this.mapFormDataToApi(formData);
+
+    return this.httpClient.put<any>(`${this.url6}/${id}`, payload)
+      .pipe(
+        map(response => response.data)
+      );
+  }
+
+
+  // =========================
+  // DELETE BOOKING
+  // =========================
+  deleteBooking(id: number): Observable<any> {
+
+    return this.httpClient.delete<any>(`${this.url6}/${id}`)
+      .pipe(
+        map(response => response.data)
+      );
+  }
+
+  matchDateTime(scheduleDateTime: string) {
+
+  return this.httpClient.post<any>(
+    `${this.url6}/match-datetime`,
+    { scheduleDateTime }
+  ).pipe(
+    map(response => response.data)
+  );
+
+}
+
+
+
+  // =========================
+  // MAP ANGULAR DATA → API FORMAT
+  // =========================
+  private mapFormDataToApi(formData: any): any {
+
+    return {
+      name: formData.name,
+      mobile: formData.mobile,
+      timeSlot: formData.timeSlot,
+      scheduleType: formData.scheduleType,
+      otherDate: formData.otherDate || null,
+      selectedDates: formData.selectedDates
+    };
+
+  }
+
+
+  // =========================
+  // OPTIONAL: MAP API → ANGULAR FORMAT
+  // =========================
+  mapApiToFormData(apiData: any): any {
+
+    return {
+      id: apiData.id,
+      name: apiData.name,
+      mobile: apiData.mobile,
+      timeSlot: apiData.time_slot,
+      scheduleType: apiData.schedule_type,
+      otherDate: apiData.other_date,
+      selectedDates: apiData.selectedDates
+    };
+
+  }
+
+  
   
   login(email: string, password: string) {
     const body = {

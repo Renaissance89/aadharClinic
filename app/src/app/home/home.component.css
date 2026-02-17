@@ -7,6 +7,8 @@
 .info-golden { background-image: linear-gradient(45deg,#e7e710,#c17a0f); }
 .info-bluegreen { background-image: linear-gradient(45deg,#0d7811,#0d4678); }
 .info-yellowblue { background-image: linear-gradient(45deg,#cce455,#0d4678); }
+.info-gray { background-image: linear-gradient(45deg,#22231c,#1e4d71); }
+.info-blue2 { background-image: linear-gradient(45deg,#af1c1c,#0d4678); }
 
 .info {
   position: relative;

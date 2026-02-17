@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h4>Find Booking by Date & Time</h4>
+
+  <div class="mb-3">
+    <label>Select Date</label>
+    <input type="date"
+           class="form-control"
+           [(ngModel)]="selectedDate">
+  </div>
+
+  <div class="mb-3">
+    <label>Select Time</label>
+    <input type="time"
+           class="form-control"
+           [(ngModel)]="selectedTime">
+  </div>
+
+  <button class="btn btn-primary"
+          (click)="searchBooking()">
+    Search
+  </button>
+
+  <hr>
+
+  <div *ngIf="results.length > 0">
+    <h5>Matching Users:</h5>
+    <div *ngFor="let user of results">
+      <p>
+        <strong>Name:</strong> {{user.name}} <br>
+        <strong>Mobile:</strong> {{user.mobile}}
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="results.length === 0 && searched">
+    <p class="text-danger">No booking found</p>
+  </div>
+
+</div>

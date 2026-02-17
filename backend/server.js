@@ -13,6 +13,7 @@ const routerAttendance = require('./routes/attendance')
 const routerReferrer = require('./routes/referrer')
 const routerBodyPart = require('./routes/bodyPart')
 const routerAuricular = require('./routes/auricular')
+const routerBooking = require('./routes/booking')
 
 const app = express()
 app.use(cors('*'))
@@ -77,6 +78,7 @@ app.use('/patient', routerPatient)
 app.use('/referrer',routerReferrer)
 app.use('/bodyPart',routerBodyPart)
 app.use('/auricular',routerAuricular)
+app.use('/booking',routerBooking)
 
 
 app.listen(3000, '0.0.0.0', () => {
