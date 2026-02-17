@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AdminService } from '../admin.service';
 import { ToastrService } from 'ngx-toastr';
+import { cl } from '@fullcalendar/core/internal-common';
 
 @Component({
   selector: 'app-general-checkup',
@@ -8,18 +9,29 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./general-checkup.component.css'],
 })
 export class GeneralCheckupComponent implements OnInit {
-  formData: any = {
-    name: '',
-    mobile: '',
-    timeSlot: '',
-    scheduleType: '', // SINGLE VARIABLE
-    otherDate: '',
-  };
+formData: any = {
+  id: null,
+  name: '',
+  mobile: '',
+  timeSlot: '',
+  scheduleType: '',
+  otherDate: '',
+  selectedDates: []   // IMPORTANT
+};
+  isEditMode: boolean = false;
+
+  showWithoutDate: boolean = true;
+
+  displayBookings: any[] = [];
+
+  allBookings: any[] = [];
+
+  filteredBookings: any[] = [];
 
   bookingData: any[] = [];
 
   timeSlots: string[] = [];
-  allBookings: any[] = [];
+
   editId: number | null = null;
 
   editData: any = {
@@ -28,7 +40,7 @@ export class GeneralCheckupComponent implements OnInit {
   };
 
 
-  filteredBookings: any[] = [];
+
   constructor(
     private bookingService: AdminService,
     private toastr: ToastrService,
@@ -37,21 +49,98 @@ export class GeneralCheckupComponent implements OnInit {
     this.generateTimeSlots();
     this.loadBookings();
   }
-  editBooking(member: any) {
+  toggleData() {
 
-  this.editId = member.id;
+  this.showWithoutDate = !this.showWithoutDate;
 
-  this.editData = {
-    name: member.name,
-    mobile: member.mobile
-  };
+  this.filterBookings();
 
 }
+filterBookings() {
+
+  this.displayBookings = this.allBookings.filter(booking => {
+
+    const date = booking.other_date;
+
+    const isValid =
+      date &&
+      date !== '' &&
+      date !== null &&
+      date !== '0000-00-00';
+
+    return this.showWithoutDate ? !isValid : isValid;
+
+  });
+  console.log(this.displayBookings);
+
+}
+
+
+
+// editBooking(member: any) {
+
+//   this.formData.id = member.id;
+
+//   this.formData.name = member.name;
+
+//   this.formData.mobile = member.mobile;
+
+//   this.formData.otherDate = member.other_date;
+
+//   this.formData.timeSlot = member.timeSlot;
+
+//   this.formData.scheduleType = 'OTHER';
+
+//   // generate dates immediately
+//   this.generateNthWeekdayEveryMonth(
+//     this.formData.otherDate
+//   );
+
+//   window.scrollTo(0, 0);
+// }
+editBooking(member: any) {
+
+  this.isEditMode = true;
+
+const isoDate = member.other_date;
+
+const date = new Date(isoDate);
+
+const formattedDate = date.toLocaleDateString('en-CA', {
+  timeZone: 'Asia/Kolkata'
+});
+
+
+member.other_date = formattedDate;
+  
+
+
+// 2026-02-16
+
+
+  this.formData = {
+
+    id: member.id,
+    name: member.name,
+    mobile: member.mobile,
+    otherDate: member.other_date,
+    timeSlot: member.time_slot,
+    scheduleType: member.other_date ? 'OTHER' : '',
+    selectedDates: []
+
+  };
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+}
+
+
 cancelEdit() {
 
   this.editId = null;
 
 }
+
 updateBooking(id: number) {
 
   this.bookingService.updateBookingWithoutDate(id, this.editData)
@@ -103,18 +192,31 @@ deleteBooking(id: number) {
 
 }
 
-  loadBookings() {
-    this.bookingService.getAllBookings().subscribe((response: any) => {
-      if (response !== null) {
-        this.allBookings = response;
+  // loadBookings() {
+  //   this.bookingService.getAllBookings().subscribe((response: any) => {
+  //     if (response !== null) {
+  //       this.allBookings = response;
 
-        // Filter where otherDate is empty or null
-        this.filteredBookings = this.allBookings.filter(
-          (booking) => !booking.other_date || booking.other_date === '',
-        );
-      }
+  //       // Filter where otherDate is empty or null
+  //       this.filteredBookings = this.allBookings.filter(
+  //         (booking) => !booking.other_date || booking.other_date === '',
+  //       );
+  //     }
+  //   });
+  // }
+  loadBookings() {
+
+  this.bookingService.getAllBookings()
+    .subscribe((response: any) => {
+
+      this.allBookings = response;
+
+      this.filterBookings();
+
     });
-  }
+
+}
+
   generateTimeSlots() {
     let startHour = 8;
     let endHour = 19;
@@ -194,23 +296,130 @@ deleteBooking(id: number) {
   }
 
   
-  onSubmit(userForm: any) {
-    console.log('Final DB value:');
-    console.log(this.formData.selectedDates);
-    this.bookingService.createBooking(this.formData).subscribe({
-      next: (res) => {
-        console.log('Saved:', res);
-        this.toastr.success('Booking created successfully!');
-        userForm.resetForm();
-        //this.formData.selectedDates = [];
-        this.loadBookings();
-      },
+// onSubmit(userForm: any) {
 
-      error: (err) => {
-        console.error(err);
-      },
-    });
+//   if (this.formData.otherDate && this.formData.timeSlot) {
+
+//     this.generateNthWeekdayEveryMonth(
+//       this.formData.otherDate
+//     );
+
+//   }
+
+//   console.log("Sending data:", this.formData);
+
+//   if (this.formData.id) {
+
+//     // UPDATE
+//     this.bookingService.updateBooking(this.formData.id, this.formData)
+//       .subscribe(res => {
+
+//         this.toastr.success("Updated successfully");
+
+//         this.resetForm(userForm);
+
+//         this.loadBookings();
+
+//       });
+
+//   }
+//   else {
+
+//     // CREATE
+//     this.bookingService.createBooking(this.formData)
+//       .subscribe(res => {
+
+//         this.toastr.success("Created successfully");
+
+//         this.resetForm(userForm);
+
+//         this.loadBookings();
+
+//       });
+
+//   }
+
+// }
+// resetForm(userForm: any) {
+
+//   userForm.resetForm();
+
+//   this.formData = {
+
+//     id: null,
+//     name: '',
+//     mobile: '',
+//     timeSlot: '',
+//     scheduleType: '',
+//     otherDate: '',
+//     selectedDates: []
+
+//   };
+
+// }
+onSubmit(userForm: any) {
+
+  // IF user selected date
+  if (this.formData.otherDate && this.formData.timeSlot) {
+
+    // 🔥 CALL EXISTING FUNCTION
+    this.generateNthWeekdayEveryMonth(
+      this.formData.otherDate
+    );
   }
+
+  if (this.formData.id) {
+
+    // UPDATE
+    this.bookingService
+      .updateBooking(this.formData.id, this.formData)
+      .subscribe(res => {
+
+        alert("Updated Successfully");
+
+        this.resetForm(userForm);
+        this.loadBookings();
+
+      });
+
+  } else {
+
+    // CREATE
+    this.bookingService
+      .createBooking(this.formData)
+      .subscribe(res => {
+
+        alert("Created Successfully");
+
+        this.resetForm(userForm);
+        this.loadBookings();
+
+      });
+
+  }
+}
+
+resetForm(userForm: any) {
+
+  userForm.resetForm();
+
+  this.isEditMode = false;
+
+  this.formData = {
+
+    id: null,
+    name: '',
+    mobile: '',
+    timeSlot: '',
+    scheduleType: '',
+    otherDate: '',
+    selectedDates: []
+
+  };
+
+}
+
+
 
   getAllBookings() {
     this.bookingService.getAllBookings().subscribe((data) => {
@@ -220,52 +429,60 @@ deleteBooking(id: number) {
   }
 onDateChange() {
 
-  if (!this.formData.otherDate || !this.formData.timeSlot) {
-    return;
-  }
+  if (this.formData.otherDate && this.formData.timeSlot) {
 
-  this.generateNthWeekdayEveryMonth(this.formData.otherDate);
+    this.generateNthWeekdayEveryMonth(
+      this.formData.otherDate
+    );
+
+  }
 
 }
 
-  generateNthWeekdayEveryMonth(startDateString: string) {
-    const startDate = new Date(startDateString);
 
-    const weekday = startDate.getDay(); // Sunday=0
-    const weekNumber = Math.ceil(startDate.getDate() / 7);
+generateNthWeekdayEveryMonth(startDateString: string) {
 
-    const dates: string[] = [];
+  if (!startDateString || !this.formData.timeSlot) {
+    return;
+  }
 
-    const monthsToGenerate = 12; // 1 year
+  const startDate = new Date(startDateString);
 
-    for (let i = 0; i < monthsToGenerate; i++) {
-      const year = startDate.getFullYear();
-      const month = startDate.getMonth() + i;
+  const weekday = startDate.getDay();
 
-      const targetDate = this.getNthWeekdayOfMonth(
-        year,
-        month,
-        weekday,
-        weekNumber,
+  const weekNumber = Math.ceil(startDate.getDate() / 7);
+
+  const dates: string[] = [];
+
+  for (let i = 0; i < 12; i++) {
+
+    const targetDate = this.getNthWeekdayOfMonth(
+      startDate.getFullYear(),
+      startDate.getMonth() + i,
+      weekday,
+      weekNumber
+    );
+
+    if (targetDate) {
+
+      const dateStr = this.formatDate(targetDate);
+
+      const dateTime = this.combineDateAndTime(
+        dateStr,
+        this.formData.timeSlot
       );
 
-      if (targetDate) {
-        const dateStr = this.formatDate(targetDate);
-
-        const dateTime = this.combineDateAndTime(
-          dateStr,
-          this.formData.timeSlot,
-        );
-
-        dates.push(dateTime);
-      }
+      dates.push(dateTime);
     }
-
-    // ⭐ SAVE HERE
-    this.formData.selectedDates = dates;
-
-    console.log('Generated Dates:', this.formData.selectedDates);
   }
+
+  this.formData.selectedDates = dates;
+
+  console.log("Generated Dates:", dates);
+}
+
+
+
   getNthWeekdayOfMonth(
     year: number,
     month: number,
@@ -286,4 +503,6 @@ onDateChange() {
 
     return result;
   }
+  
+  
 }

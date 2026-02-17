@@ -81,7 +81,7 @@ export class AdminService   implements OnInit{
 
     const payload = this.mapFormDataToApi(formData);
 
-    return this.httpClient.put<any>(`${this.url6}/${id}`, payload)
+    return this.httpClient.put<any>(`${this.url6}/booking/${id}`, payload)
       .pipe(
         map(response => response.data)
       );

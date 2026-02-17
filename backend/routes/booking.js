@@ -215,69 +215,157 @@ router.get("/:id", (request, response) => {
 // ==========================
 // UPDATE BOOKING
 // ==========================
-router.put("/:id", (request, response) => {
+// router.put("/:id", (request, response) => {
 
-  const { id } = request.params;
+//   const { id } = request.params;
+
+//   const {
+//     name,
+//     mobile,
+//     timeSlot,
+//     scheduleType,
+//     otherDate,
+//     selectedDates
+//   } = request.body;
+
+//   const updateStatement = `
+//     UPDATE booking
+//     SET name=?, mobile=?, time_slot=?, schedule_type=?, other_date=?
+//     WHERE id=?
+//   `;
+
+//   db.query(
+//     updateStatement,
+//     [name, mobile, timeSlot, scheduleType, otherDate || null, id],
+//     (error, result) => {
+
+//       if (error) {
+//         response.send(utils.createResult(error, null));
+//       } else {
+
+//         db.query(
+//           `DELETE FROM booking_schedule WHERE booking_id=?`,
+//           [id],
+//           () => {
+
+//             const values =
+//               selectedDates.map(date => [id, date]);
+
+//             db.query(
+//               `
+//               INSERT INTO booking_schedule
+//               (booking_id, schedule_datetime)
+//               VALUES ?
+//               `,
+//               [values],
+//               (error2, result2) => {
+
+//                 response.send(
+//                   utils.createResult(error2, {
+//                     updatedRows: result.affectedRows
+//                   })
+//                 );
+
+//               }
+//             );
+
+//           }
+//         );
+
+//       }
+
+//     }
+//   );
+
+// });
+router.put("/booking/:id", (req, res) => {
+
+  const bookingId = req.params.id;
 
   const {
     name,
     mobile,
-    timeSlot,
-    scheduleType,
     otherDate,
+    timeSlot,
     selectedDates
-  } = request.body;
+  } = req.body;
 
-  const updateStatement = `
+  // 1️⃣ Update booking
+  db.query(
+    `UPDATE booking
+     SET name=?, mobile=?, other_date=?, time_slot=?
+     WHERE id=?`,
+    [name, mobile, otherDate, timeSlot, bookingId],
+    (err) => {
+
+      if (err) return res.send(err);
+
+      // 2️⃣ Delete old schedule
+      db.query(
+        `DELETE FROM booking_schedule
+         WHERE booking_id=?`,
+        [bookingId],
+        (err2) => {
+
+          if (err2) return res.send(err2);
+
+          // 3️⃣ Insert new generated dates
+          if (selectedDates && selectedDates.length > 0) {
+
+            const values =
+              selectedDates.map(date =>
+                [bookingId, date]
+              );
+
+            db.query(
+              `INSERT INTO booking_schedule
+               (booking_id, schedule_datetime)
+               VALUES ?`,
+              [values],
+              (err3) => {
+
+                if (err3) return res.send(err3);
+
+                res.send({ status: "success" });
+              });
+
+          } else {
+            res.send({ status: "success" });
+          }
+
+        });
+
+    });
+
+});
+
+router.put("/:id", (req, res) => {
+
+  const { name, mobile, other_date } = req.body;
+
+  const sql = `
     UPDATE booking
-    SET name=?, mobile=?, time_slot=?, schedule_type=?, other_date=?
-    WHERE id=?
+    SET
+      name = ?,
+      mobile = ?,
+      other_date = ?
+    WHERE id = ?
   `;
 
   db.query(
-    updateStatement,
-    [name, mobile, timeSlot, scheduleType, otherDate || null, id],
-    (error, result) => {
+    sql,
+    [name, mobile, other_date, req.params.id],
+    (err, result) => {
 
-      if (error) {
-        response.send(utils.createResult(error, null));
-      } else {
+      res.send({
+        status: err ? "error" : "success",
+        result
+      });
 
-        db.query(
-          `DELETE FROM booking_schedule WHERE booking_id=?`,
-          [id],
-          () => {
-
-            const values =
-              selectedDates.map(date => [id, date]);
-
-            db.query(
-              `
-              INSERT INTO booking_schedule
-              (booking_id, schedule_datetime)
-              VALUES ?
-              `,
-              [values],
-              (error2, result2) => {
-
-                response.send(
-                  utils.createResult(error2, {
-                    updatedRows: result.affectedRows
-                  })
-                );
-
-              }
-            );
-
-          }
-        );
-
-      }
-
-    }
-  );
+    });
 
 });
+
 
 router.put("/withoutDate/:id", (req, res) => {
 
