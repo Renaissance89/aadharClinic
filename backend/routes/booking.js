@@ -99,10 +99,10 @@ router.post("/save", (request, response) => {
       const bookingId = result.insertId;
 
       // 2. Check if selectedDates exists and has items
-      if (!selectedDates || (Array.isArray(selectedDates) && selectedDates.length === 0)) {
-        // Return only the first query result if no dates are provided
-        return response.send(utils.createResult(null, { bookingId }));
-      }
+        // Check if selectedDates is missing OR an empty array
+        if (!selectedDates?.length) {
+            return response.send(utils.createResult(null, { bookingId }));
+        }
 
       // 3. Handle the bulk insert for schedules
       const values = selectedDates.map(date => [bookingId, date]);
@@ -278,6 +278,26 @@ router.put("/:id", (request, response) => {
   );
 
 });
+
+router.put("/withoutDate/:id", (req, res) => {
+
+  const { id } = req.params;
+  const { name, mobile } = req.body;
+
+  const sql = `
+    UPDATE booking
+    SET name = ?, mobile = ?
+    WHERE id = ?
+  `;
+
+  db.query(sql, [name, mobile, id], (err, result) => {
+
+    res.send(utils.createResult(err, result));
+
+  });
+
+});
+
 
 
 // ==========================

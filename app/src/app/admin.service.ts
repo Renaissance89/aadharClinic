@@ -87,6 +87,15 @@ export class AdminService   implements OnInit{
       );
   }
 
+  updateBookingWithoutDate(id: number, data: any) {
+
+  return this.httpClient.put(
+    `${this.url6}/withoutDate/${id}`,
+    data
+  );
+
+}
+
 
   // =========================
   // DELETE BOOKING
