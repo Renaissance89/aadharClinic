@@ -102,7 +102,9 @@ editBooking(member: any) {
 
   this.isEditMode = true;
 
-const isoDate = member.other_date;
+if(member.other_date && member.other_date !== '' && member.other_date !== null && member.other_date !== '0000-00-00') {
+
+  const isoDate = member.other_date;
 
 const date = new Date(isoDate);
 
@@ -112,6 +114,7 @@ const formattedDate = date.toLocaleDateString('en-CA', {
 
 
 member.other_date = formattedDate;
+}
   
 
 
