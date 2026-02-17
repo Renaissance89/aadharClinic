@@ -1,40 +1,78 @@
 <div class="container mt-4">
 
-  <h4>Find Booking by Date & Time</h4>
+  <div class="card shadow p-4">
 
-  <div class="mb-3">
-    <label>Select Date</label>
-    <input type="date"
-           class="form-control"
-           [(ngModel)]="selectedDate">
-  </div>
+    <h4 class="text-center mb-4">Match Booking</h4>
 
-  <div class="mb-3">
-    <label>Select Time</label>
-    <input type="time"
-           class="form-control"
-           [(ngModel)]="selectedTime">
-  </div>
+    <!-- Date Selection -->
+    <div class="row mb-3">
 
-  <button class="btn btn-primary"
-          (click)="searchBooking()">
-    Search
-  </button>
+      <div class="col-md-4">
+        <label>Select Date</label>
 
-  <hr>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="selectedDate">
+      </div>
 
-  <div *ngIf="results.length > 0">
-    <h5>Matching Users:</h5>
-    <div *ngFor="let user of results">
-      <p>
-        <strong>Name:</strong> {{user.name}} <br>
-        <strong>Mobile:</strong> {{user.mobile}}
-      </p>
+      <div class="col-md-2 d-flex align-items-end">
+
+        <button
+          class="btn btn-primary w-100"
+          (click)="searchBookings()">
+
+          Search
+
+        </button>
+
+      </div>
+
     </div>
-  </div>
 
-  <div *ngIf="results.length === 0 && searched">
-    <p class="text-danger">No booking found</p>
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="text-center">
+      Loading...
+    </div>
+
+    <!-- Table -->
+    <table
+      class="table table-bordered table-striped mt-3"
+      *ngIf="bookings.length > 0">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Time</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let booking of bookings">
+
+          <td>{{ booking.name }}</td>
+
+          <td>{{ booking.mobile }}</td>
+
+          <td>{{ booking.bookingTime }}</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- No Data -->
+    <div *ngIf="bookings.length === 0 && !isLoading" class="text-center text-danger">
+
+      No bookings found
+
+    </div>
+
   </div>
 
 </div>

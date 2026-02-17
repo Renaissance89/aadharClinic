@@ -99,16 +99,14 @@ export class AdminService   implements OnInit{
       );
   }
 
-  matchDateTime(scheduleDateTime: string) {
+  getBookingsByDate(date: string) {
 
-  return this.httpClient.post<any>(
-    `${this.url6}/match-datetime`,
-    { scheduleDateTime }
-  ).pipe(
-    map(response => response.data)
-  );
+    return this.httpClient.post(
+      `${this.url6}/get-bookings-by-date`,
+      { bookingDate: date }
+    );
 
-}
+  }
 
 
 

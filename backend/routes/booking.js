@@ -7,8 +7,71 @@ const utils = require("../utils");
 // ==========================
 // CREATE BOOKING
 // ==========================
-router.post("/save", (request, response) => {
+// router.post("/save", (request, response) => {
 
+//   const {
+//     name,
+//     mobile,
+//     timeSlot,
+//     scheduleType,
+//     otherDate,
+//     selectedDates
+//   } = request.body;
+
+//   const statement = `
+//     INSERT INTO booking
+//     (name, mobile, time_slot, schedule_type, other_date)
+//     VALUES (?, ?, ?, ?, ?)
+//   `;
+
+//   db.query(
+//     statement,
+//     [name, mobile, timeSlot, scheduleType, otherDate || null],
+//     (error, result) => {
+
+//       if (error) {
+//         response.send(utils.createResult(error, null));
+//       } else {
+
+
+
+//         if (selectedDates){ 
+          
+//         const values = selectedDates.map(date => [bookingId, date]);
+
+//         const scheduleStatement = `
+//           INSERT INTO booking_schedule
+//           (booking_id, schedule_datetime)
+//           VALUES ?
+//         `;
+
+//         db.query(
+//           scheduleStatement,
+//           [values],
+//           (error2, result2) => {
+
+//             response.send(
+//               utils.createResult(error2, {
+//                 bookingId: bookingId,
+//                 schedulesInserted: result2?.affectedRows || 0
+//               })
+//             );
+
+//           }
+//         );
+//       }
+//       }
+
+//     }
+//   );
+
+// });
+
+
+// ==========================
+// GET ALL BOOKINGS
+// ==========================
+router.post("/save", (request, response) => {
   const {
     name,
     mobile,
@@ -19,8 +82,8 @@ router.post("/save", (request, response) => {
   } = request.body;
 
   const statement = `
-    INSERT INTO booking
-    (name, mobile, time_slot, schedule_type, other_date)
+    INSERT INTO booking 
+    (name, mobile, time_slot, schedule_type, other_date) 
     VALUES (?, ?, ?, ?, ?)
   `;
 
@@ -28,46 +91,38 @@ router.post("/save", (request, response) => {
     statement,
     [name, mobile, timeSlot, scheduleType, otherDate || null],
     (error, result) => {
-
+      // 1. Handle initial insertion error
       if (error) {
-        response.send(utils.createResult(error, null));
-      } else {
-
-        const bookingId = result.insertId;
-
-        const values = selectedDates.map(date => [bookingId, date]);
-
-        const scheduleStatement = `
-          INSERT INTO booking_schedule
-          (booking_id, schedule_datetime)
-          VALUES ?
-        `;
-
-        db.query(
-          scheduleStatement,
-          [values],
-          (error2, result2) => {
-
-            response.send(
-              utils.createResult(error2, {
-                bookingId: bookingId,
-                schedulesInserted: result2?.affectedRows || 0
-              })
-            );
-
-          }
-        );
+        return response.send(utils.createResult(error, null));
       }
 
+      const bookingId = result.insertId;
+
+      // 2. Check if selectedDates exists and has items
+      if (!selectedDates || (Array.isArray(selectedDates) && selectedDates.length === 0)) {
+        // Return only the first query result if no dates are provided
+        return response.send(utils.createResult(null, { bookingId }));
+      }
+
+      // 3. Handle the bulk insert for schedules
+      const values = selectedDates.map(date => [bookingId, date]);
+      const scheduleStatement = `
+        INSERT INTO booking_schedule 
+        (booking_id, schedule_datetime) 
+        VALUES ?
+      `;
+
+      db.query(scheduleStatement, [values], (error2, result2) => {
+        response.send(
+          utils.createResult(error2, {
+            bookingId: bookingId,
+            schedulesInserted: result2?.affectedRows || 0
+          })
+        );
+      });
     }
   );
-
 });
-
-
-// ==========================
-// GET ALL BOOKINGS
-// ==========================
 router.get("/", (request, response) => {
 
   const statement = `
@@ -249,24 +304,67 @@ router.delete("/:id", (request, response) => {
 // ====================================
 // MATCH DATE + TIME
 // ====================================
-router.post("/match-datetime", (request, response) => {
+// router.post("/match-datetime", (request, response) => {
 
-  const { scheduleDateTime } = request.body;
+//   const { scheduleDateTime } = request.body;
 
-  const statement = `
-    SELECT b.name, b.mobile
+//   const statement = `
+//     SELECT b.name, b.mobile
+//     FROM booking_schedule bs
+//     INNER JOIN booking b ON bs.booking_id = b.id
+//     WHERE bs.schedule_datetime = ?
+//   `;
+
+//   db.query(statement, [scheduleDateTime], (error, result) => {
+
+//     response.send(utils.createResult(error, result));
+
+//   });
+
+// });
+
+// ====================================
+// MATCH BY FULL DATETIME
+// ====================================
+// ======================================
+// GET NAME, PHONE, TIME USING DATE
+// ======================================
+router.post("/get-bookings-by-date", (req, res) => {
+
+  const { bookingDate } = req.body;
+
+  const sql = `
+    SELECT
+      b.name,
+      b.mobile,
+      TIME(bs.schedule_datetime) AS bookingTime
     FROM booking_schedule bs
-    INNER JOIN booking b ON bs.booking_id = b.id
-    WHERE bs.schedule_datetime = ?
+    INNER JOIN booking b
+      ON bs.booking_id = b.id
+    WHERE DATE(bs.schedule_datetime) = ?
+    ORDER BY bs.schedule_datetime ASC
   `;
 
-  db.query(statement, [scheduleDateTime], (error, result) => {
+  db.query(sql, [bookingDate], (err, result) => {
 
-    response.send(utils.createResult(error, result));
+    if (err) {
+      return res.send({
+        status: "error",
+        error: err
+      });
+    }
+
+    res.send({
+      status: "success",
+      count: result.length,
+      data: result
+    });
 
   });
 
 });
+
+
 
 
 module.exports = router;

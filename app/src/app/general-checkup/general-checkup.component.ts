@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AdminService } from '../admin.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-general-checkup',
@@ -19,7 +20,9 @@ export class GeneralCheckupComponent implements OnInit {
   bookingData: any[] = [];
 
  timeSlots: string[] = [];
-constructor(private bookingService: AdminService) {}
+constructor(private bookingService: AdminService,
+            private toastr: ToastrService
+) {}
   ngOnInit() {
     this.generateTimeSlots();
   }
@@ -358,6 +361,9 @@ onSubmit(userForm: any) {
       next: (res) => {
 
         console.log("Saved:", res);
+        this.toastr.success("Booking created successfully!");
+        userForm.resetForm();
+        this.formData.selectedDates = [];
 
       },
 

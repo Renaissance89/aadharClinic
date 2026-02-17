@@ -9,39 +9,44 @@ import { AdminService } from '../admin.service';
 export class MatchBookingComponent {
 
   selectedDate: string = '';
-  selectedTime: string = '';
 
-  results: any[] = [];
-  searched = false;
+  bookings: any[] = [];
+
+  isLoading: boolean = false;
 
   constructor(private bookingService: AdminService) {}
 
-  searchBooking() {
+  searchBookings() {
 
-    if (!this.selectedDate || !this.selectedTime) {
-      alert("Please select date and time");
+    if (!this.selectedDate) {
+      alert("Please select date");
       return;
     }
 
-    const dateTime = this.formatDateTime(
-      this.selectedDate,
-      this.selectedTime
-    );
+    this.isLoading = true;
 
-    this.bookingService.matchDateTime(dateTime)
-      .subscribe(data => {
+    this.bookingService.getBookingsByDate(this.selectedDate)
+      .subscribe((response: any) => {
 
-        this.results = data;
-        this.searched = true;
+        this.isLoading = false;
+
+        if (response.status === "success") {
+
+          this.bookings = response.data;
+
+        } else {
+
+          this.bookings = [];
+          alert("No bookings found");
+
+        }
+
+      }, error => {
+
+        this.isLoading = false;
+        console.error(error);
 
       });
-
-  }
-
-
-  formatDateTime(date: string, time: string): string {
-
-    return `${date} ${time}:00`;
 
   }
 
