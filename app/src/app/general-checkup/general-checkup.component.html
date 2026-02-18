@@ -1,14 +1,12 @@
 <div class="container mt-5">
   <div class="card shadow p-4">
-
     <h4 class="mb-4 text-center">Booking Form</h4>
 
     <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
-
       <!-- Name -->
       <div class="mb-3">
         <label class="form-label">Name</label>
-        <input 
+        <input
           type="text"
           class="form-control"
           name="name"
@@ -24,7 +22,7 @@
       <!-- Mobile -->
       <div class="mb-3">
         <label class="form-label">Mobile Number</label>
-        <input 
+        <input
           type="text"
           class="form-control"
           name="mobile"
@@ -37,7 +35,6 @@
           Enter valid mobile number
         </div>
       </div>
-      
 
       <!-- Other -->
       <div class="form-check mb-3">
@@ -48,9 +45,7 @@
           (change)="onScheduleChange('OTHER', $event)"
           name="other"
         />
-        <label class="form-check-label">
-          Select Date
-        </label>
+        <label class="form-check-label"> Select Date </label>
       </div>
 
       <!-- Date Picker -->
@@ -65,186 +60,186 @@
         />
       </div>
 
-            <!-- Time Slot -->
+      <!-- Time Slot -->
       <div class="mb-3">
-  <label class="form-label">
-    Time Slot
-    <span class="text-danger" *ngIf="formData.scheduleType === 'OTHER'">*</span>
-  </label>
+        <label class="form-label">
+          Time Slot
+          <span class="text-danger" *ngIf="formData.scheduleType === 'OTHER'"
+            >*</span
+          >
+        </label>
         &nbsp;
-        <select 
+        <select
           class="form-select"
           name="timeSlot"
           [(ngModel)]="formData.timeSlot"
-            (change)="onDateChange()"
-      [required]="formData.scheduleType === 'OTHER'"
-    #timeSlot="ngModel"
+          (change)="onDateChange()"
+          [required]="formData.scheduleType === 'OTHER'"
+          #timeSlot="ngModel"
         >
           <option value="">Select Time</option>
           <option *ngFor="let time of timeSlots" [value]="time">
-            {{time}}
+            {{ time }}
           </option>
         </select>
-          <div class="text-danger"
-       *ngIf="timeSlot.invalid && timeSlot.touched && formData.scheduleType === 'OTHER'">
-
-    Time slot is required when selecting a date
-
-  </div>
+        <div
+          class="text-danger"
+          *ngIf="
+            timeSlot.invalid &&
+            timeSlot.touched &&
+            formData.scheduleType === 'OTHER'
+          "
+        >
+          Time slot is required when selecting a date
+        </div>
       </div>
 
       <!-- Submit -->
       <div class="d-grid">
-        <button 
+        <button
           class="btn btn-primary"
           type="submit"
           [disabled]="userForm.invalid"
         >
-          {{ isEditMode ? 'Update Booking' : 'Create Booking' }}
+          {{ isEditMode ? "Update Booking" : "Create Booking" }}
         </button>
       </div>
-
     </form>
     <!-- <button class="btn btn-secondary mt-3" (click)="getAllBookings()">View All Bookings</button> -->
   </div>
 </div>
-<br>
+<br />
 <div class="container mt-4">
-
   <div class="card shadow p-3">
+    <div class="container mt-4">
+      <div class="card shadow p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5>Booking Members</h5>
 
-    
+          <button class="btn btn-info" (click)="toggleData()">
+            {{ showWithoutDate ? "Show With Date" : "Show Without Date" }}
+          </button>
+        </div>
 
-<div class="container mt-4">
+        <table
+          class="table table-bordered table-striped"
+          *ngIf="displayBookings.length > 0"
+        >
+          <thead class="table-dark">
+            <tr>
+              <th>Name</th>
+              <th>Mobile</th>
 
-  <div class="card shadow p-3">
+              <!-- Show only when viewing WITH DATE -->
+              <th
+                *ngIf="!showWithoutDate"
+                style="cursor: pointer"
+                (click)="sortByDate()"
+              >
+                Other Date
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+                <span *ngIf="sortDirection === 'asc'">↑</span>
+                <span *ngIf="sortDirection === 'desc'">↓</span>
+              </th>
 
-      <h5>Booking Members</h5>
+              <th *ngIf="!showWithoutDate">TimeSlot</th>
 
-      <button
-        class="btn btn-info"
-        (click)="toggleData()">
+              <th width="180">Actions</th>
+            </tr>
+          </thead>
 
-        {{ showWithoutDate ? 'Show With Date' : 'Show Without Date' }}
+          <tbody>
+            <tr *ngFor="let member of displayBookings">
+              <!-- EDIT MODE -->
+              <ng-container *ngIf="editId === member.id; else viewMode">
+                <td>
+                  <input class="form-control" [(ngModel)]="editData.name" />
+                </td>
 
-      </button>
+                <td>
+                  <input class="form-control" [(ngModel)]="editData.mobile" />
+                </td>
+                <td *ngIf="!showWithoutDate">
+                  <input
+                    type="date"
+                    class="form-control"
+                    [(ngModel)]="editData.other_date"
+                  />
+                </td>
 
+                <td>
+                  <button
+                    class="btn btn-success btn-sm me-2"
+                    (click)="updateBooking(member)"
+                  >
+                    Save
+                  </button>
+
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    (click)="cancelEdit()"
+                  >
+                    Cancel
+                  </button>
+                </td>
+
+                <!-- Show only in WITH DATE mode -->
+                <td *ngIf="!showWithoutDate">
+                  {{ member.other_date }}
+                </td>
+
+                <td>
+                  <button
+                    class="btn btn-success btn-sm me-2"
+                    (click)="updateBooking(member)"
+                  >
+                    Save
+                  </button>
+
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    (click)="cancelEdit()"
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </ng-container>
+
+              <!-- VIEW MODE -->
+              <ng-template #viewMode>
+                <td>{{ member.name }}</td>
+
+                <td>{{ member.mobile }}</td>
+
+                <!-- Show only in WITH DATE mode -->
+                <td *ngIf="!showWithoutDate">
+                  {{ member.other_date | date: "yyyy-MM-dd" }}
+                </td>
+
+                <td *ngIf="!showWithoutDate">
+                  {{ member.time_slot }}
+                </td>
+
+                <td>
+                  <button
+                    class="btn btn-primary btn-sm me-2"
+                    (click)="editBooking(member)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteBooking(member.id)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </ng-template>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-
-<table class="table table-bordered table-striped"
-       *ngIf="displayBookings.length > 0">
-
-  <thead class="table-dark">
-    <tr>
-      <th>Name</th>
-      <th>Mobile</th>
-
-      <!-- Show only when viewing WITH DATE -->
-      <th *ngIf="!showWithoutDate">Other Date</th>
-
-      <th width="180">Actions</th>
-    </tr>
-  </thead>
-
-  <tbody>
-
-    <tr *ngFor="let member of displayBookings">
-
-      <!-- EDIT MODE -->
-      <ng-container *ngIf="editId === member.id; else viewMode">
-
-        <td>
-          <input class="form-control"
-                 [(ngModel)]="editData.name">
-        </td>
-
-        <td>
-          <input class="form-control"
-                 [(ngModel)]="editData.mobile">
-        </td>
-          <td *ngIf="!showWithoutDate">
-    <input type="date"
-           class="form-control"
-           [(ngModel)]="editData.other_date">
-  </td>
-
-  <td>
-
-    <button class="btn btn-success btn-sm me-2"
-            (click)="updateBooking(member)">
-      Save
-    </button>
-
-    <button class="btn btn-secondary btn-sm"
-            (click)="cancelEdit()">
-      Cancel
-    </button>
-
-  </td>
-
-        <!-- Show only in WITH DATE mode -->
-        <td *ngIf="!showWithoutDate">
-          {{ member.other_date }}
-        </td>
-
-        <td>
-          <button class="btn btn-success btn-sm me-2"
-                  (click)="updateBooking(member)">
-            Save
-          </button>
-
-          <button class="btn btn-secondary btn-sm"
-                  (click)="cancelEdit()">
-            Cancel
-          </button>
-        </td>
-
-      </ng-container>
-
-      <!-- VIEW MODE -->
-      <ng-template #viewMode>
-
-        <td>{{ member.name }}</td>
-
-        <td>{{ member.mobile }}</td>
-
-        <!-- Show only in WITH DATE mode -->
-        <td *ngIf="!showWithoutDate">
-          {{ member.other_date | date:'yyyy-MM-dd' }}
-        </td>
-
-        <td>
-
-          <button class="btn btn-primary btn-sm me-2"
-                  (click)="editBooking(member)">
-            Edit
-          </button>
-
-          <button class="btn btn-danger btn-sm"
-                  (click)="deleteBooking(member.id)">
-            Delete
-          </button>
-
-        </td>
-
-      </ng-template>
-
-    </tr>
-
-  </tbody>
-
-</table>
-
-
   </div>
-
 </div>
-
-  </div>
-
-</div>
-
-
-
