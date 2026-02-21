@@ -31,6 +31,8 @@ export class PatientDataComponent implements OnInit {
   totalTreatmentDays;
   presentDays;
 
+filteredPatients: any[] = [];
+
   clinic:any =  [
     { name: 'Aaram' },
     { name: 'MaiClinic' },
@@ -274,6 +276,7 @@ export class PatientDataComponent implements OnInit {
         this.data = response['data'];
         this.filter = this.data;
         this.fData = this.data;
+        this.filteredPatients = this.data; // Initialize filteredPatients with the full data
         // console.log(this.data)
         // let valueArray= Object.values(this.data).filter(e=>{
         //   let value=Object.values(e)
@@ -357,4 +360,22 @@ export class PatientDataComponent implements OnInit {
   updatePatient(id) {
     this.router.navigate(['/patient'], { queryParams: { id: id } });
   }
+  
+
+applySearch() {
+
+  if (!this.searchText || this.searchText.trim() === '') {
+    this.filteredPatients = this.data;
+  } else {
+
+    const search = this.searchText.toLowerCase();
+
+    this.filteredPatients = this.data.filter(patient =>
+      patient.name?.toLowerCase().includes(search) ||
+      patient.casePaperNO?.toString().toLowerCase().includes(search)
+    );
+  }
+
+  this.p = 1; // reset pagination
+}
 }

@@ -84,7 +84,8 @@
           <input
             type="text"
             [(ngModel)]="searchText"
-            placeholder="enter name"
+            (input)="applySearch()"
+            placeholder="Enter Name or Case Paper No"
             class="form-control"
             aria-label="Default"
             aria-describedby="inputGroup-sizing-default"
@@ -215,8 +216,7 @@
       <div
         class="card col-md-4"
         *ngFor="
-          let address of data
-            | filter : searchText
+          let address of filteredPatients
             | paginate : { itemsPerPage: 6, currentPage: p };
           let index = index
         "
