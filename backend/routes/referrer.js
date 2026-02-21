@@ -115,7 +115,7 @@ router.get("/monthIncomeReferrer/:month/:rId", (request, response) => {
       response.send(utils.createResult(error, dbResult));
     });
   } else if (m == "02") {
-    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {
       end = request.params.month + "-29";
 
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
@@ -177,7 +177,7 @@ router.get("/monthPatientReferrer/:month/:rId", (request, response) => {
       response.send(utils.createResult(error, dbResult));
     });
   } else if (m == "02") {
-    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {
       end = request.params.month + "-29";
 
       // const statement = `select sum(amount) as count from attendance where day between '${start}' and DATE_ADD('${end}',INTERVAL 0 DAY);`;
